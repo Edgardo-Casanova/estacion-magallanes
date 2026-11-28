@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : app.py (Centro de Operaciones, Ciencia Abierta y Telemetría)
-VERSIÓN    : 24.0 (REDISEÑO INTEGRAL: 5 VISTAS + CIELO MAGALLANES + RADIOGRAFÍA)
+VERSIÓN    : 24.1 (SELECTOR DE FUENTE + 5 VISTAS + CIELO MAGALLANES + RADIOGRAFÍA)
 =============================================================================
 """
 
@@ -25,40 +25,67 @@ st.set_page_config(
 )
 
 # =====================================================================
-# ESTILO VISUAL INSTITUCIONAL (OBSIDIANA / CIAN / MAGENTA + ALTA LEGIBILIDAD)
+# ESTILO VISUAL INSTITUCIONAL + SELECTOR DINÁMICO DE TAMAÑO DE LETRA
 # =====================================================================
+if "cfg_fuente" not in st.session_state:
+    st.session_state["cfg_fuente"] = "Normal"
+
+ESCALA_FUENTE = {
+    "Pequeña": {"html": "15px", "sidebar": "14px", "code": "13px", "metric": "1.55rem"},
+    "Normal":  {"html": "18px", "sidebar": "16px", "code": "15.5px", "metric": "1.80rem"},
+    "Grande":  {"html": "21px", "sidebar": "18px", "code": "18px", "metric": "2.00rem"},
+}
+_fs = ESCALA_FUENTE.get(st.session_state["cfg_fuente"], ESCALA_FUENTE["Normal"])
+
 st.markdown(
-    """
+    f"""
     <style>
-    .stApp {
+    html {{
+        font-size: {_fs['html']} !important;
+    }}
+    .stApp {{
         background-color: #090c12;
         color: #dbe4ee;
-        font-size: 1.08rem;
-    }
-    section[data-testid="stSidebar"] {
+        font-size: 1rem;
+    }}
+    .stMarkdown p, .stMarkdown li {{
+        font-size: 1rem !important;
+        line-height: 1.55;
+    }}
+    section[data-testid="stSidebar"] {{
         background-color: #0d121b;
         border-right: 1px solid #1e293b;
-        font-size: 1.03rem;
-    }
-    h1, h2, h3, h4 {
+        font-size: {_fs['sidebar']} !important;
+    }}
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] label {{
+        font-size: {_fs['sidebar']} !important;
+    }}
+    div[data-testid="stCodeBlock"] pre,
+    div[data-testid="stCodeBlock"] code,
+    .stCode pre, .stCode code {{
+        font-size: {_fs['code']} !important;
+        line-height: 1.5 !important;
+    }}
+    h1, h2, h3, h4 {{
         color: #f1f5f9 !important;
         letter-spacing: -0.01em;
-    }
-    div[data-testid="stMetric"] {
+    }}
+    div[data-testid="stMetric"] {{
         background: linear-gradient(180deg, #111827 0%, #0d1320 100%);
         border: 1px solid #1f2d42;
         border-radius: 10px;
         padding: 12px 14px;
-    }
-    div[data-testid="stMetricLabel"] {
-        font-size: 0.96rem !important;
+    }}
+    div[data-testid="stMetricLabel"] {{
+        font-size: 0.92rem !important;
         color: #94a3b8 !important;
-    }
-    div[data-testid="stMetricValue"] {
-        font-size: 1.85rem !important;
+    }}
+    div[data-testid="stMetricValue"] {{
+        font-size: {_fs['metric']} !important;
         color: #f8fafc !important;
-    }
-    .em-hero {
+    }}
+    .em-hero {{
         background: radial-gradient(circle at 12% 18%, rgba(0, 229, 255, 0.12), transparent 45%),
                     radial-gradient(circle at 88% 20%, rgba(255, 42, 157, 0.12), transparent 45%),
                     #0f1623;
@@ -66,35 +93,35 @@ st.markdown(
         border-radius: 12px;
         padding: 18px 22px;
         margin-bottom: 16px;
-    }
-    .em-hero-top {
+    }}
+    .em-hero-top {{
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
         gap: 12px;
-    }
-    .em-hero-title {
-        font-size: 1.7rem;
+    }}
+    .em-hero-title {{
+        font-size: 1.65rem;
         font-weight: 800;
         color: #f8fafc;
         margin: 0;
         line-height: 1.2;
-    }
-    .em-hero-sub {
-        font-size: 1.02rem;
+    }}
+    .em-hero-sub {{
+        font-size: 1rem;
         color: #9fb0c7;
         margin: 6px 0 0 0;
         max-width: 820px;
-        line-height: 1.45;
-    }
-    .em-pills {
+        line-height: 1.48;
+    }}
+    .em-pills {{
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         align-items: center;
-    }
-    .em-pill {
+    }}
+    .em-pill {{
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -102,17 +129,17 @@ st.markdown(
         border: 1px solid #263650;
         border-radius: 999px;
         padding: 5px 12px;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         font-weight: 600;
         color: #e2e8f0;
-    }
-    .em-pill-ok { border-color: rgba(34, 197, 94, 0.55); }
-    .em-pill-err { border-color: rgba(239, 68, 68, 0.65); }
-    .em-pill-time {
+    }}
+    .em-pill-ok {{ border-color: rgba(34, 197, 94, 0.55); }}
+    .em-pill-err {{ border-color: rgba(239, 68, 68, 0.65); }}
+    .em-pill-time {{
         border-color: rgba(0, 229, 255, 0.45);
         color: #7eeeff;
-    }
-    .em-card {
+    }}
+    .em-card {{
         background: #101724;
         border: 1px solid #223047;
         border-top: 3px solid #00e5ff;
@@ -120,98 +147,98 @@ st.markdown(
         padding: 14px 16px;
         min-height: 158px;
         margin-bottom: 10px;
-    }
-    .em-card-magenta { border-top-color: #ff2a9d; }
-    .em-card-green { border-top-color: #22c55e; }
-    .em-card-kicker {
-        font-size: 0.82rem;
+    }}
+    .em-card-magenta {{ border-top-color: #ff2a9d; }}
+    .em-card-green {{ border-top-color: #22c55e; }}
+    .em-card-kicker {{
+        font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: #7eeeff;
         font-weight: 700;
         margin-bottom: 5px;
-    }
-    .em-card-magenta .em-card-kicker { color: #ff7ec3; }
-    .em-card-green .em-card-kicker { color: #6ee7b7; }
-    .em-card-title {
-        font-size: 1.2rem;
+    }}
+    .em-card-magenta .em-card-kicker {{ color: #ff7ec3; }}
+    .em-card-green .em-card-kicker {{ color: #6ee7b7; }}
+    .em-card-title {{
+        font-size: 1.15rem;
         font-weight: 700;
         color: #ffffff;
         margin-bottom: 6px;
-    }
-    .em-card-body {
-        font-size: 0.96rem;
+    }}
+    .em-card-body {{
+        font-size: 0.94rem;
         color: #cbd5e1;
-        line-height: 1.45;
-    }
-    .em-summary-box {
+        line-height: 1.48;
+    }}
+    .em-summary-box {{
         background: linear-gradient(90deg, rgba(0, 229, 255, 0.09) 0%, rgba(16, 23, 36, 0.96) 100%);
         border: 1px solid #1f3b52;
         border-left: 4px solid #00e5ff;
         border-radius: 10px;
         padding: 14px 18px;
         margin: 10px 0 16px 0;
-        font-size: 1.03rem;
-        line-height: 1.55;
+        font-size: 1rem;
+        line-height: 1.58;
         color: #e6f0fa;
-    }
-    .em-summary-title {
-        font-size: 0.84rem;
+    }}
+    .em-summary-title {{
+        font-size: 0.82rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.07em;
         color: #67e8f9;
         margin-bottom: 4px;
-    }
-    .em-pipeline {
+    }}
+    .em-pipeline {{
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
         gap: 12px;
         margin: 14px 0 20px 0;
-    }
-    .em-stage {
+    }}
+    .em-stage {{
         background: #101724;
         border: 1px solid #24334b;
         border-radius: 10px;
         padding: 14px;
         position: relative;
-    }
-    .em-stage-num {
+    }}
+    .em-stage-num {{
         display: inline-block;
         background: rgba(0, 229, 255, 0.14);
         color: #67e8f9;
         border: 1px solid rgba(0, 229, 255, 0.35);
         border-radius: 6px;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 700;
         padding: 2px 8px;
         margin-bottom: 8px;
-    }
-    .em-stage-title {
-        font-size: 1.02rem;
+    }}
+    .em-stage-title {{
+        font-size: 1rem;
         font-weight: 700;
         color: #f8fafc;
         margin-bottom: 6px;
-    }
-    .em-stage-desc {
-        font-size: 0.92rem;
+    }}
+    .em-stage-desc {{
+        font-size: 0.9rem;
         color: #9fb0c7;
-        line-height: 1.42;
-    }
-    .em-tax-card {
+        line-height: 1.45;
+    }}
+    .em-tax-card {{
         background: #101724;
         border: 1px solid #223047;
         border-radius: 10px;
         padding: 16px 18px;
         height: 100%;
-    }
-    .em-tax-card h4 {
+    }}
+    .em-tax-card h4 {{
         margin-top: 0;
         color: #7eeeff !important;
         border-bottom: 1px solid #1e2d44;
         padding-bottom: 8px;
         margin-bottom: 10px;
-    }
+    }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -1363,7 +1390,7 @@ def cb_ir_a_expediente(oid_objetivo):
 
 
 # =====================================================================
-# BARRA LATERAL: IDENTIDAD, NAVEGACIÓN Y FILTROS CONTEXTUALES
+# BARRA LATERAL: IDENTIDAD, TAMAÑO DE LETRA, NAVEGACIÓN Y FILTROS
 # =====================================================================
 try:
     st.sidebar.image("logo.jpeg", width="stretch")
@@ -1380,6 +1407,15 @@ st.sidebar.markdown("[⬅️ Portada Estación Magallanes](https://www.estacionm
 if st.sidebar.button("🔄 Sincronizar Radar", width="stretch"):
     st.cache_data.clear()
     st.rerun()
+
+st.sidebar.markdown("**🔤 Tamaño de letra**")
+st.sidebar.radio(
+    "Tamaño de letra:",
+    ["Pequeña", "Normal", "Grande"],
+    key="cfg_fuente",
+    horizontal=True,
+    label_visibility="collapsed",
+)
 
 st.sidebar.divider()
 st.sidebar.markdown("### 🧭 Navegación")
