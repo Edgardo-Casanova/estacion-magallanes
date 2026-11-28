@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : app.py (Centro de Operaciones, Ciencia Abierta y Telemetría)
-VERSIÓN    : 24.1 (SELECTOR DE FUENTE + 5 VISTAS + CIELO MAGALLANES + RADIOGRAFÍA)
+VERSIÓN    : 24.2 (ENLACE DIRECTO ?oid= + FUENTE DINÁMICA + 5 VISTAS)
 =============================================================================
 """
 
@@ -1087,6 +1087,15 @@ def mjd_a_local(mjd_val):
         return None
 
 
+def limpiar_analisis_evento(ev):
+    raw = str(ev.get("analisis", "")).strip()
+    if str(ev.get("survey", "")) == "TNS_GLOBAL" and str(ev.get("tipo", "")).lower().strip() == "supernova":
+        low = raw.lower()
+        if not raw or "esperando confirmación" in low or "interceptado por tns" in low or low.startswith("candidata"):
+            return "Confirmada espectroscópicamente en TNS (IAU)"
+    return raw
+
+
 def clasificar_categoria_ui(ev):
     t = str(ev.get("tipo", "")).lower().strip()
     survey = str(ev.get("survey", "")).strip()
@@ -1145,6 +1154,7 @@ def leer_catalogo_maestro():
                 item["_fecha_local"] = dt_local.date() if dt_local else None
                 item["_cat_ui"] = clasificar_categoria_ui(item)
                 item["_cat_mapa"] = clasificar_categoria_mapa(item)
+                item["_analisis_limpio"] = limpiar_analisis_evento(item)
                 oid_txt = str(item.get("oid", ""))
                 texto_busqueda = " ".join(
                     [
@@ -1255,10 +1265,11 @@ def generar_sintesis_ciudadana(ev, obs_pa, escudo, z_val, dist_val, dist_mly):
     oid = str(ev.get("oid", "Objeto"))
     tipo = str(ev.get("tipo", "")).lower().strip()
     survey = str(ev.get("survey", "")).strip()
-    analisis = str(ev.get("analisis", "")).strip()
+    analisis_limpio = ev.get("_analisis_limpio") or limpiar_analisis_evento(ev)
 
     if tipo == "supernova" and survey == "TNS_GLOBAL":
-        sub = f" ({analisis})" if analisis else ""
+        es_generico = "confirmada espectroscópicamente" in analisis_limpio.lower()
+        sub = f" ({analisis_limpio})" if (analisis_limpio and not es_generico) else ""
         desc_fenomeno = f"<strong>{oid}</strong> es una <strong>supernova confirmada oficialmente por la Unión Astronómica Internacional</strong>{sub}: la explosión terminal de una estrella en otra galaxia."
     elif tipo == "supernova":
         desc_fenomeno = f"<strong>{oid}</strong> es una <strong>candidata a supernova</strong> detectada por la red {survey} y clasificada mediante el motor de inteligencia artificial ALeRCE; permanece en seguimiento para confirmación espectroscópica."
@@ -1301,7 +1312,7 @@ def generar_sintesis_ciudadana(ev, obs_pa, escudo, z_val, dist_val, dist_mly):
 
 
 # =====================================================================
-# ESTADO PERSISTENTE Y CALLBACKS DE NAVEGACIÓN / ATAJOS
+# ESTADO PERSISTENTE, ENLACE DIRECTO (?oid=) Y CALLBACKS DE NAVEGACIÓN
 # =====================================================================
 hora_magallanes = (datetime.now(timezone.utc) - timedelta(hours=3)).replace(tzinfo=None)
 hoy_local = hora_magallanes.date()
@@ -1322,6 +1333,28 @@ if "cfg_tipo" not in st.session_state:
     st.session_state["cfg_tipo"] = OPCIONES_TIPO[0]
 if "cfg_red" not in st.session_state:
     st.session_state["cfg_red"] = OPCIONES_RED[0]
+if "ultimo_oid_url" not in st.session_state:
+    st.session_state["ultimo_oid_url"] = ""
+
+# Lectura de parámetro directo ?oid=... desde la portada web
+try:
+    _oid_raw = st.query_params.get("oid", "")
+    if isinstance(_oid_raw, list):
+        _oid_url = str(_oid_raw[0]).strip() if _oid_raw else ""
+    else:
+        _oid_url = str(_oid_raw).strip()
+except Exception:
+    _oid_url = ""
+
+if _oid_url and _oid_url != st.session_state["ultimo_oid_url"]:
+    st.session_state["ultimo_oid_url"] = _oid_url
+    st.session_state["cfg_vista"] = "Alertas y Expedientes"
+    st.session_state["cfg_busqueda"] = _oid_url
+    st.session_state["w_busqueda"] = _oid_url
+    st.session_state["cfg_tipo"] = OPCIONES_TIPO[0]
+    st.session_state["w_tipo"] = OPCIONES_TIPO[0]
+    st.session_state["cfg_red"] = OPCIONES_RED[0]
+    st.session_state["w_red"] = OPCIONES_RED[0]
 
 
 def _actualizar_filtro(clave_corta):
@@ -1344,7 +1377,17 @@ def _aplicar_valores_filtro(modo=None, fecha=None, inicio=None, fin=None, busque
             st.session_state[f"w_{k}"] = v
 
 
+def _limpiar_parametro_url():
+    try:
+        if "oid" in st.query_params:
+            del st.query_params["oid"]
+    except Exception:
+        pass
+    st.session_state["ultimo_oid_url"] = ""
+
+
 def cb_preset_hoy():
+    _limpiar_parametro_url()
     _aplicar_valores_filtro(
         modo="Día específico",
         fecha=hoy_local,
@@ -1355,6 +1398,7 @@ def cb_preset_hoy():
 
 
 def cb_preset_7dias():
+    _limpiar_parametro_url()
     _aplicar_valores_filtro(
         modo="Rango de fechas",
         inicio=hoy_local - timedelta(days=7),
@@ -1366,6 +1410,7 @@ def cb_preset_7dias():
 
 
 def cb_preset_tns():
+    _limpiar_parametro_url()
     _aplicar_valores_filtro(
         modo="Rango de fechas",
         inicio=hoy_local - timedelta(days=7),
@@ -1426,7 +1471,6 @@ vista = st.sidebar.radio(
     label_visibility="collapsed",
 )
 
-# Mostrar búsqueda y filtros solo en vistas que operan sobre el catálogo filtrado
 if vista in VISTAS_CON_FILTROS:
     for sufijo in ["modo", "fecha", "inicio", "fin", "busqueda", "tipo", "red"]:
         if f"w_{sufijo}" not in st.session_state:
@@ -1447,7 +1491,7 @@ if vista in VISTAS_CON_FILTROS:
         key="w_busqueda",
         on_change=_actualizar_filtro,
         args=("busqueda",),
-        placeholder="Ej: 2026akle, TDE, SN Ia, ZTF18...",
+        placeholder="Ej: 2026afqd, TDE, SN Ia, ZTF18...",
         help="Al escribir un término, busca en todo el historial ignorando el filtro de fecha.",
     )
 
@@ -1546,7 +1590,17 @@ for ev in catalogo_datos:
 
     catalogo_filtrado.append(ev)
 
-catalogo_filtrado.sort(key=lambda x: float(x.get("mjd_deteccion") or 0.0), reverse=True)
+if busqueda_global:
+    q_exact = busqueda_global.lower()
+    catalogo_filtrado.sort(
+        key=lambda x: (
+            1 if str(x.get("oid", "")).strip().lower() == q_exact else 0,
+            float(x.get("mjd_deteccion") or 0.0),
+        ),
+        reverse=True,
+    )
+else:
+    catalogo_filtrado.sort(key=lambda x: float(x.get("mjd_deteccion") or 0.0), reverse=True)
 
 if busqueda_global:
     etiqueta_alcance = f'Búsqueda global: "{busqueda_global}"'
@@ -1663,7 +1717,7 @@ if vista == "Centro de Operaciones":
                         "dec": round(float(dec_v), 5),
                         "oid": str(ev.get("oid", "")),
                         "survey": str(ev.get("survey", "")),
-                        "analisis": str(ev.get("analisis", "")),
+                        "analisis": str(ev.get("_analisis_limpio") or ev.get("analisis", "")),
                         "fecha": fecha_txt,
                         "coords": f"RA {float(ra_v):.4f}° | Dec {float(dec_v):.4f}°",
                         "escudo": escudo,
@@ -1725,7 +1779,7 @@ if vista == "Centro de Operaciones":
 
                 hover_txt = (
                     f"<b>{ev.get('oid')}</b> [{survey}]<br>"
-                    f"{ev.get('analisis')}<br>"
+                    f"{ev.get('_analisis_limpio') or ev.get('analisis')}<br>"
                     f"Fecha: {fecha_txt} | {mjd_str}<br>"
                     f"RA: {float(ra_v):.4f}° | Dec: {float(dec_v):.4f}°{extra_info}"
                 )
@@ -1810,14 +1864,13 @@ if vista == "Centro de Operaciones":
             )
             st.plotly_chart(fig, use_container_width=True)
 
-        # ----- BLOQUE DE DESTACADOS DEL PERÍODO (PUENTE PÚBLICO GENERAL + TÉCNICO) -----
+        # ----- BLOQUE DE DESTACADOS DEL PERÍODO -----
         st.divider()
         st.subheader("✨ Destacados de la Selección Activa")
 
         usados = set()
         tarjetas = []
 
-        # 1. Última supernova confirmada TNS
         sn_tns = next(
             (e for e in catalogo_filtrado if e.get("survey") == "TNS_GLOBAL" and e.get("tipo") == "supernova"),
             None,
@@ -1833,11 +1886,10 @@ if vista == "Centro de Operaciones":
                     "clase_css": "em-card em-card-green",
                     "kicker": "Confirmación Oficial TNS",
                     "oid": sn_tns.get("oid"),
-                    "cuerpo": f"<strong>{sn_tns.get('analisis') or 'Supernova confirmada'}</strong><br>{info_dist}<br><span style='color:#94a3b8;'>{f_txt}</span>",
+                    "cuerpo": f"<strong>{sn_tns.get('_analisis_limpio') or 'Supernova confirmada'}</strong><br>{info_dist}<br><span style='color:#94a3b8;'>{f_txt}</span>",
                 }
             )
 
-        # 2. Evento prioritario / inusual (TDE > Flare VIP > Candidata > Blazar)
         prioridad = None
         for crit in [
             lambda e: e.get("tipo") == "tde",
@@ -1858,11 +1910,10 @@ if vista == "Centro de Operaciones":
                     "clase_css": "em-card em-card-magenta",
                     "kicker": f"Seguimiento Prioritario · {prioridad.get('survey')}",
                     "oid": prioridad.get("oid"),
-                    "cuerpo": f"<strong>{prioridad.get('_cat_mapa') or prioridad.get('tipo', '').upper()}</strong> — {prioridad.get('analisis') or 'Alerta activa'}<br><span style='color:#94a3b8;'>{f_txt}</span>",
+                    "cuerpo": f"<strong>{prioridad.get('_cat_mapa') or prioridad.get('tipo', '').upper()}</strong> — {prioridad.get('_analisis_limpio') or 'Alerta activa'}<br><span style='color:#94a3b8;'>{f_txt}</span>",
                 }
             )
 
-        # 3. Mejor blanco observable desde Punta Arenas en este instante
         ahora_utc_ref = datetime.now(timezone.utc)
         mejor_sur = None
         mejor_score = (-1, -999.0)
@@ -1939,7 +1990,7 @@ elif vista == "Alertas y Expedientes":
                         "Objeto": e.get("oid"),
                         "Red": e.get("survey"),
                         "Tipo": str(e.get("tipo", "")).upper(),
-                        "Clasificación / Análisis": e.get("analisis"),
+                        "Clasificación / Análisis": e.get("_analisis_limpio") or e.get("analisis"),
                         "RA (°)": round(float(e["ra"]), 4) if e.get("ra") is not None else None,
                         "Dec (°)": round(float(e["dec"]), 4) if e.get("dec") is not None else None,
                     }
@@ -1965,7 +2016,7 @@ elif vista == "Alertas y Expedientes":
 
             ruta_espectro_check = f"data/quimica_halfa_{oid_para_check}.png"
             indicador_espectro = " 🌈 [Espectro]" if os.path.exists(ruta_espectro_check) else ""
-            analisis_corto = str(e.get("analisis", "")).strip()
+            analisis_corto = str(e.get("_analisis_limpio") or "").strip()
             etiqueta_clase = analisis_corto if survey_origen == "TNS_GLOBAL" and analisis_corto else str(e.get("tipo", "")).upper()
 
             clave = f"[{fecha_hora_str}] {prefijo} {oid_str} — {etiqueta_clase}{indicador_espectro}"
@@ -2374,7 +2425,6 @@ elif vista == "Arquitectura y Ciencia Abierta":
         "observadores aficionados y público general."
     )
 
-    # ----- RADIOGRAFÍA VIVA DEL CATÁLOGO ACUMULADO -----
     st.subheader("📊 Radiografía Viva del Catálogo Histórico")
 
     total_hist = len(catalogo_datos)
@@ -2462,7 +2512,6 @@ elif vista == "Arquitectura y Ciencia Abierta":
 
     st.divider()
 
-    # ----- ARQUITECTURA OPERATIVA REAL -----
     st.subheader("⚙️ Arquitectura del Flujo Operativo")
     st.markdown(
         """
@@ -2474,8 +2523,8 @@ elif vista == "Arquitectura y Ciencia Abierta":
           </div>
           <div class="em-stage">
             <div class="em-stage-num">ETAPA 2</div>
-            <div class="em-stage-title">Tamizaje en Memoria</div>
-            <div class="em-stage-desc">El motor <code>hunter.py</code> filtra en memoria los objetos ya evaluados para procesar únicamente eventos nuevos o reclasificados sin sobrecargar las redes externas.</div>
+            <div class="em-stage-title">Filtrado en Memoria</div>
+            <div class="em-stage-desc">El motor <code>hunter.py</code> descarta en memoria los objetos ya evaluados para procesar únicamente eventos nuevos o reclasificados sin sobrecargar las redes externas.</div>
           </div>
           <div class="em-stage">
             <div class="em-stage-num">ETAPA 3</div>
@@ -2499,7 +2548,6 @@ elif vista == "Arquitectura y Ciencia Abierta":
 
     st.divider()
 
-    # ----- GUÍA TAXONÓMICA ÚNICA -----
     st.subheader("📖 Guía Taxonómica de Fenómenos Monitoreados")
     t1, t2, t3 = st.columns(3)
 
