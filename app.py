@@ -1,8 +1,8 @@
 """
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
-MÓDULO     : app.py (Visor Web Institucional / Panel de Control)
-VERSIÓN    : 23.2 (URLS HIPS DIRECTAS ANTI-CAÍDA MOCSERVER + FICHA OSCURA)
+MÓDULO     : app.py (Centro de Operaciones, Ciencia Abierta y Telemetría)
+VERSIÓN    : 24.0 (REDISEÑO INTEGRAL: 5 VISTAS + CIELO MAGALLANES + RADIOGRAFÍA)
 =============================================================================
 """
 
@@ -18,26 +18,208 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-st.set_page_config(page_title="Estación Magallanes", layout="wide", page_icon="🔭")
+st.set_page_config(
+    page_title="Estación Magallanes · Observatorio Automatizado",
+    layout="wide",
+    page_icon="🔭",
+)
+
+# =====================================================================
+# ESTILO VISUAL INSTITUCIONAL (OBSIDIANA / CIAN / MAGENTA + ALTA LEGIBILIDAD)
+# =====================================================================
 st.markdown(
     """
     <style>
     .stApp {
-        background-color: #0e1117;
-        color: #c9d1d9;
-        font-size: 1.05rem;
+        background-color: #090c12;
+        color: #dbe4ee;
+        font-size: 1.08rem;
     }
     section[data-testid="stSidebar"] {
-        font-size: 1.02rem;
+        background-color: #0d121b;
+        border-right: 1px solid #1e293b;
+        font-size: 1.03rem;
+    }
+    h1, h2, h3, h4 {
+        color: #f1f5f9 !important;
+        letter-spacing: -0.01em;
+    }
+    div[data-testid="stMetric"] {
+        background: linear-gradient(180deg, #111827 0%, #0d1320 100%);
+        border: 1px solid #1f2d42;
+        border-radius: 10px;
+        padding: 12px 14px;
+    }
+    div[data-testid="stMetricLabel"] {
+        font-size: 0.96rem !important;
+        color: #94a3b8 !important;
     }
     div[data-testid="stMetricValue"] {
-        font-size: 1.8rem;
+        font-size: 1.85rem !important;
+        color: #f8fafc !important;
+    }
+    .em-hero {
+        background: radial-gradient(circle at 12% 18%, rgba(0, 229, 255, 0.12), transparent 45%),
+                    radial-gradient(circle at 88% 20%, rgba(255, 42, 157, 0.12), transparent 45%),
+                    #0f1623;
+        border: 1px solid #223047;
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin-bottom: 16px;
+    }
+    .em-hero-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+    .em-hero-title {
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: #f8fafc;
+        margin: 0;
+        line-height: 1.2;
+    }
+    .em-hero-sub {
+        font-size: 1.02rem;
+        color: #9fb0c7;
+        margin: 6px 0 0 0;
+        max-width: 820px;
+        line-height: 1.45;
+    }
+    .em-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
+    .em-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #131c2c;
+        border: 1px solid #263650;
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #e2e8f0;
+    }
+    .em-pill-ok { border-color: rgba(34, 197, 94, 0.55); }
+    .em-pill-err { border-color: rgba(239, 68, 68, 0.65); }
+    .em-pill-time {
+        border-color: rgba(0, 229, 255, 0.45);
+        color: #7eeeff;
+    }
+    .em-card {
+        background: #101724;
+        border: 1px solid #223047;
+        border-top: 3px solid #00e5ff;
+        border-radius: 10px;
+        padding: 14px 16px;
+        min-height: 158px;
+        margin-bottom: 10px;
+    }
+    .em-card-magenta { border-top-color: #ff2a9d; }
+    .em-card-green { border-top-color: #22c55e; }
+    .em-card-kicker {
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #7eeeff;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    .em-card-magenta .em-card-kicker { color: #ff7ec3; }
+    .em-card-green .em-card-kicker { color: #6ee7b7; }
+    .em-card-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+    }
+    .em-card-body {
+        font-size: 0.96rem;
+        color: #cbd5e1;
+        line-height: 1.45;
+    }
+    .em-summary-box {
+        background: linear-gradient(90deg, rgba(0, 229, 255, 0.09) 0%, rgba(16, 23, 36, 0.96) 100%);
+        border: 1px solid #1f3b52;
+        border-left: 4px solid #00e5ff;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 10px 0 16px 0;
+        font-size: 1.03rem;
+        line-height: 1.55;
+        color: #e6f0fa;
+    }
+    .em-summary-title {
+        font-size: 0.84rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #67e8f9;
+        margin-bottom: 4px;
+    }
+    .em-pipeline {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+        margin: 14px 0 20px 0;
+    }
+    .em-stage {
+        background: #101724;
+        border: 1px solid #24334b;
+        border-radius: 10px;
+        padding: 14px;
+        position: relative;
+    }
+    .em-stage-num {
+        display: inline-block;
+        background: rgba(0, 229, 255, 0.14);
+        color: #67e8f9;
+        border: 1px solid rgba(0, 229, 255, 0.35);
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        margin-bottom: 8px;
+    }
+    .em-stage-title {
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: #f8fafc;
+        margin-bottom: 6px;
+    }
+    .em-stage-desc {
+        font-size: 0.92rem;
+        color: #9fb0c7;
+        line-height: 1.42;
+    }
+    .em-tax-card {
+        background: #101724;
+        border: 1px solid #223047;
+        border-radius: 10px;
+        padding: 16px 18px;
+        height: 100%;
+    }
+    .em-tax-card h4 {
+        margin-top: 0;
+        color: #7eeeff !important;
+        border-bottom: 1px solid #1e2d44;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
+# =====================================================================
+# CONSTANTES ASTROFÍSICAS, GEOGRÁFICAS Y RUTAS HIPS DIRECTAS
+# =====================================================================
 EPOCA_MJD = datetime(1858, 11, 17, tzinfo=timezone.utc)
 LAT_PUNTA_ARENAS = -53.1500   # 53° 09' S
 LON_PUNTA_ARENAS = -70.9000   # 70° 54' W
@@ -48,6 +230,22 @@ HIPS_DSS2 = "https://alasky.cds.unistra.fr/DSS/DSSColor"
 HIPS_2MASS = "https://alasky.cds.unistra.fr/2MASS/Color"
 HIPS_LEGACY = "https://alasky.cds.unistra.fr/DESI-legacy-surveys/DR10/CDS_P_DESI-Legacy-Surveys_DR10_color"
 HIPS_PANSTARRS = "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-z-zg-g"
+
+VISTAS = [
+    "Centro de Operaciones",
+    "Alertas y Expedientes",
+    "Cielo sobre Punta Arenas",
+    "Bitácoras del Sistema",
+    "Arquitectura y Ciencia Abierta",
+]
+
+VISTAS_CON_FILTROS = {
+    "Centro de Operaciones",
+    "Alertas y Expedientes",
+    "Bitácoras del Sistema",
+}
+
+MODOS_TEMPORALES = ["Día específico", "Rango de fechas", "Todo el historial"]
 
 OPCIONES_TIPO = [
     "👁️ Todos los tipos",
@@ -122,12 +320,13 @@ def calcular_curva_galactica(b_deg, paso=2):
     return ras, decs
 
 
-def calcular_observabilidad_magallanes(ra_deg, dec_deg):
+def calcular_observabilidad_magallanes(ra_deg, dec_deg, ahora_utc=None):
     """
     Calcula en tiempo real la geometría de observación desde Punta Arenas
     (53° 09' S, 70° 54' W, UTC-3) sin llamadas externas.
     """
-    ahora_utc = datetime.now(timezone.utc)
+    if ahora_utc is None:
+        ahora_utc = datetime.now(timezone.utc)
     ahora_local = (ahora_utc - timedelta(hours=3)).replace(tzinfo=None)
     mjd_ahora = (ahora_utc - EPOCA_MJD).total_seconds() / 86400.0
 
@@ -156,12 +355,17 @@ def calcular_observabilidad_magallanes(ra_deg, dec_deg):
         az_deg = 0.0
 
     cardinal = azimut_a_cardinal(az_deg)
-    estado_alt = "Sobre horiz." if alt_deg > 0.0 else "Bajo horiz."
+    sobre_horizonte = alt_deg > 0.0
+    estado_alt = "Sobre horiz." if sobre_horizonte else "Bajo horiz."
 
     alt_max = 90.0 - abs(LAT_PUNTA_ARENAS - dec_deg)
     alt_min = math.degrees(math.asin(max(-1.0, min(1.0, -math.cos(phi + dec)))))
 
-    if alt_max <= 0.0:
+    es_observable = alt_max > 0.0
+    es_circumpolar = es_observable and (alt_min > 0.0)
+    masa_aire_num = None
+
+    if not es_observable:
         condicion = "⛔ Inobservable"
         detalle_cond = "Solo hemisferio Norte"
         transito_str = "No visible"
@@ -169,7 +373,7 @@ def calcular_observabilidad_magallanes(ra_deg, dec_deg):
         alt_max_str = f"{alt_max:.1f}°"
         masa_aire = "No culmina"
     else:
-        if alt_min > 0.0:
+        if es_circumpolar:
             condicion = "♾️ Circumpolar"
             detalle_cond = "Visible todo el año"
         else:
@@ -191,26 +395,38 @@ def calcular_observabilidad_magallanes(ra_deg, dec_deg):
 
         transito_detalle = f"Local · Hacia el {dir_culm}"
         alt_max_str = f"{alt_max:.1f}°"
-        masa_aire = f"X = {1.0 / math.sin(math.radians(alt_max)):.2f}" if alt_max > 5.0 else "Muy baja (<5°)"
+        if alt_max > 5.0:
+            masa_aire_num = 1.0 / math.sin(math.radians(alt_max))
+            masa_aire = f"X = {masa_aire_num:.2f}"
+        else:
+            masa_aire = "Muy baja (<5°)"
 
     return {
         "condicion": condicion,
         "detalle_cond": detalle_cond,
         "alt_actual_str": f"{alt_deg:+.1f}°",
+        "alt_actual_num": alt_deg,
+        "az_deg": az_deg,
+        "cardinal": cardinal,
         "alt_actual_detalle": f"{estado_alt} · Az {az_deg:.0f}° ({cardinal})",
         "transito_str": transito_str,
         "transito_detalle": transito_detalle,
         "alt_max_str": alt_max_str,
+        "alt_max_num": alt_max,
         "masa_aire": masa_aire,
+        "masa_aire_num": masa_aire_num,
+        "es_observable": es_observable,
+        "es_circumpolar": es_circumpolar,
+        "sobre_horizonte": sobre_horizonte,
     }
 
 
-def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
+def renderizar_mapa_universo_aladin(capas_aladin, altura_px=640):
     """
     Mapa interactivo de todo el cielo en Aladin Lite v3 con:
     - URLs HiPS directas (sin dependencia de MocServer).
     - Leyenda con iconos SVG idénticos a la simbología del mapa y activación por clic.
-    - Ficha técnica flotante en modo oscuro (reemplaza el popup blanco nativo).
+    - Ficha técnica flotante en modo oscuro.
     """
     capas_json = json.dumps(capas_aladin, ensure_ascii=False).replace("</", "<\\/")
     altura_mapa = altura_px - 96
@@ -225,12 +441,11 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
         html, body {
           margin: 0;
           padding: 0;
-          background-color: #0e1117;
-          color: #c9d1d9;
+          background-color: #090c12;
+          color: #dbe4ee;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           overflow: hidden;
         }
-        /* Bloquea el popup blanco nativo de Aladin */
         .aladin-popup-container {
           display: none !important;
         }
@@ -240,41 +455,41 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           gap: 6px;
           align-items: center;
           padding: 8px 10px;
-          background: #161b22;
-          border: 1px solid #30363d;
+          background: #101724;
+          border: 1px solid #223047;
           border-bottom: none;
-          border-radius: 8px 8px 0 0;
+          border-radius: 10px 10px 0 0;
         }
         .sep {
           width: 1px;
           height: 18px;
-          background: #30363d;
+          background: #24334b;
           margin: 0 3px;
         }
         .btn {
-          background: #21262d;
-          color: #c9d1d9;
-          border: 1px solid #30363d;
-          border-radius: 5px;
-          padding: 4px 9px;
-          font-size: 12px;
+          background: #162033;
+          color: #dbe4ee;
+          border: 1px solid #263650;
+          border-radius: 6px;
+          padding: 4px 10px;
+          font-size: 12.5px;
           cursor: pointer;
           transition: all 0.15s ease;
         }
         .btn:hover:not(:disabled) {
-          background: #30363d;
+          background: #22314a;
           color: #ffffff;
         }
         .btn.active {
-          background: #0d419d;
-          border-color: #58a6ff;
+          background: #0b4a6f;
+          border-color: #00e5ff;
           color: #ffffff;
           font-weight: 600;
         }
         .hint-toolbar {
           margin-left: auto;
-          font-size: 11.5px;
-          color: #8b949e;
+          font-size: 12px;
+          color: #94a3b8;
         }
         .legend-bar {
           display: flex;
@@ -282,11 +497,11 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           gap: 8px 14px;
           align-items: center;
           padding: 7px 12px;
-          background: #12161d;
-          border-left: 1px solid #30363d;
-          border-right: 1px solid #30363d;
+          background: #0d131f;
+          border-left: 1px solid #223047;
+          border-right: 1px solid #223047;
           font-size: 12.5px;
-          color: #c9d1d9;
+          color: #dbe4ee;
         }
         .legend-item {
           display: inline-flex;
@@ -300,8 +515,8 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           transition: opacity 0.15s ease, background 0.15s ease;
         }
         .legend-item:hover {
-          background: #1f2630;
-          border-color: #30363d;
+          background: #172234;
+          border-color: #263650;
         }
         .legend-item.hidden-layer {
           opacity: 0.35;
@@ -320,25 +535,24 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
         #aladin-allsky {
           width: 100%;
           height: 100%;
-          border: 1px solid #30363d;
-          border-radius: 0 0 8px 8px;
+          border: 1px solid #223047;
+          border-radius: 0 0 10px 10px;
           background: #000000;
         }
-        /* Ficha técnica flotante en modo oscuro */
         .info-card {
           display: none;
           position: absolute;
           bottom: 40px;
           left: 14px;
           z-index: 30;
-          width: 365px;
+          width: 370px;
           max-width: calc(100% - 28px);
-          background: rgba(18, 22, 29, 0.96);
-          border: 1px solid #30363d;
-          border-left: 4px solid #58a6ff;
-          border-radius: 8px;
-          box-shadow: 0 8px 26px rgba(0, 0, 0, 0.72);
-          padding: 12px 14px;
+          background: rgba(13, 19, 31, 0.96);
+          border: 1px solid #263650;
+          border-left: 4px solid #00e5ff;
+          border-radius: 10px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.78);
+          padding: 13px 15px;
           color: #e6edf3;
           backdrop-filter: blur(6px);
         }
@@ -351,10 +565,10 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           gap: 8px;
           padding-bottom: 8px;
           margin-bottom: 8px;
-          border-bottom: 1px solid #2a313c;
+          border-bottom: 1px solid #223047;
         }
         .card-title {
-          font-size: 14.5px;
+          font-size: 15px;
           font-weight: 700;
           color: #ffffff;
           word-break: break-word;
@@ -362,18 +576,18 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
         .card-badge {
           font-size: 11px;
           font-weight: 600;
-          padding: 2px 7px;
+          padding: 2px 8px;
           border-radius: 999px;
-          background: #21262d;
-          border: 1px solid #3d444d;
-          color: #c9d1d9;
+          background: #162033;
+          border: 1px solid #334663;
+          color: #cbd5e1;
           white-space: nowrap;
         }
         .card-close {
           margin-left: auto;
           background: transparent;
           border: none;
-          color: #8b949e;
+          color: #94a3b8;
           font-size: 16px;
           line-height: 1;
           cursor: pointer;
@@ -381,22 +595,22 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           border-radius: 4px;
         }
         .card-close:hover {
-          background: #21262d;
+          background: #1f2d42;
           color: #ffffff;
         }
         .card-grid {
           display: grid;
-          grid-template-columns: 96px 1fr;
+          grid-template-columns: 98px 1fr;
           gap: 5px 10px;
-          font-size: 12.5px;
-          line-height: 1.38;
+          font-size: 12.8px;
+          line-height: 1.4;
         }
         .card-label {
-          color: #8b949e;
+          color: #94a3b8;
           font-weight: 600;
         }
         .card-val {
-          color: #e6edf3;
+          color: #f1f5f9;
           overflow-wrap: anywhere;
         }
         .card-val.escudo {
@@ -408,34 +622,34 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           gap: 8px;
           margin-top: 11px;
           padding-top: 9px;
-          border-top: 1px solid #2a313c;
+          border-top: 1px solid #223047;
         }
         .btn-card-primary {
           flex: 1;
-          background: #143625;
-          border: 1px solid #2ea043;
-          color: #d2fedb;
-          border-radius: 5px;
+          background: #0d3a4d;
+          border: 1px solid #00e5ff;
+          color: #d8faff;
+          border-radius: 6px;
           padding: 6px 10px;
-          font-size: 12px;
+          font-size: 12.5px;
           font-weight: 600;
           cursor: pointer;
         }
         .btn-card-primary:hover {
-          background: #1c4d34;
+          background: #12526d;
           color: #ffffff;
         }
         .btn-card-sec {
-          background: #21262d;
-          border: 1px solid #30363d;
-          color: #c9d1d9;
-          border-radius: 5px;
+          background: #162033;
+          border: 1px solid #263650;
+          color: #cbd5e1;
+          border-radius: 6px;
           padding: 6px 10px;
-          font-size: 12px;
+          font-size: 12.5px;
           cursor: pointer;
         }
         .btn-card-sec:hover {
-          background: #30363d;
+          background: #22314a;
           color: #ffffff;
         }
       </style>
@@ -452,7 +666,7 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
         <button class="btn btn-frame active" id="btn-icrs" title="Coordenadas Ecuatoriales (RA/Dec)" onclick="cambiarMarco('ICRS', 'btn-icrs')">Ecuatorial</button>
         <button class="btn btn-frame" id="btn-gal" title="Coordenadas Galácticas (Vía Láctea horizontal)" onclick="cambiarMarco('galactic', 'btn-gal')">Galáctico</button>
         <button class="btn" title="Restaurar vista de cielo completo" onclick="vistaCompleta()">🔄 Cielo Completo</button>
-        <span class="hint-toolbar">Haz clic en un marcador para ver su ficha · clic en la leyenda para filtrar</span>
+        <span class="hint-toolbar">Clic en un marcador para ver su ficha · clic en la leyenda para filtrar</span>
       </div>
       <div class="legend-bar" id="legend-bar"></div>
       <div class="map-wrapper">
@@ -510,7 +724,6 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           return '<svg class="legend-svg" width="' + s + '" height="' + s + '" viewBox="0 0 16 16">' + figura + '</svg>';
         }
 
-        // Construir leyenda con simbología exacta y filtro interactivo por clic
         const legendBar = document.getElementById('legend-bar');
         capasData.forEach(capa => {
           if (!capa.eventos || capa.eventos.length === 0) return;
@@ -551,8 +764,8 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           };
 
           const card = document.getElementById('info-card');
-          card.style.borderLeftColor = d.color || '#58a6ff';
-          document.getElementById('card-icon').innerHTML = crearIconoSvg(d.shape || 'circle', d.color || '#58a6ff', 17);
+          card.style.borderLeftColor = d.color || '#00e5ff';
+          document.getElementById('card-icon').innerHTML = crearIconoSvg(d.shape || 'circle', d.color || '#00e5ff', 17);
           document.getElementById('card-title').textContent = d.oid || 'Evento';
           document.getElementById('card-survey').textContent = d.survey || '';
 
@@ -633,7 +846,7 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
           });
         } else {
           document.getElementById('aladin-allsky').innerHTML =
-            '<div style="padding:24px;color:#8b949e;text-align:center;">No se pudo cargar el mapa del universo desde el CDS. Usa la vista "Grilla Analítica".</div>';
+            '<div style="padding:24px;color:#94a3b8;text-align:center;">No se pudo cargar el mapa del universo desde el CDS. Usa la vista "Grilla Analítica".</div>';
         }
 
         function cambiarSurvey(hipsUrl, btnId) {
@@ -700,9 +913,8 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=650):
 
 def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=470):
     """
-    Incrustación interactiva de Aladin Lite v3 (CDS Estrasburgo) para un objeto
-    individual con URLs HiPS directas (sin dependencia de MocServer), retícula
-    y círculo hueco de 15".
+    Incrustación interactiva de Aladin Lite v3 para un objeto individual
+    con URLs HiPS directas, retícula cian y círculo hueco de 15".
     """
     oid_js = json.dumps(str(oid_str))
     html_aladin = f"""
@@ -714,8 +926,8 @@ def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=470):
         html, body {{
           margin: 0;
           padding: 0;
-          background-color: #0e1117;
-          color: #c9d1d9;
+          background-color: #090c12;
+          color: #dbe4ee;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           overflow: hidden;
         }}
@@ -725,42 +937,42 @@ def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=470):
           gap: 6px;
           align-items: center;
           padding: 8px 10px;
-          background: #161b22;
-          border: 1px solid #30363d;
+          background: #101724;
+          border: 1px solid #223047;
           border-bottom: none;
-          border-radius: 8px 8px 0 0;
+          border-radius: 10px 10px 0 0;
         }}
         .btn-survey {{
-          background: #21262d;
-          color: #c9d1d9;
-          border: 1px solid #30363d;
-          border-radius: 5px;
-          padding: 4px 9px;
-          font-size: 12px;
+          background: #162033;
+          color: #dbe4ee;
+          border: 1px solid #263650;
+          border-radius: 6px;
+          padding: 4px 10px;
+          font-size: 12.5px;
           cursor: pointer;
           transition: all 0.15s ease;
         }}
         .btn-survey:hover {{
-          background: #30363d;
+          background: #22314a;
           color: #ffffff;
         }}
         .btn-survey.active {{
-          background: #0d419d;
-          border-color: #58a6ff;
+          background: #0b4a6f;
+          border-color: #00e5ff;
           color: #ffffff;
           font-weight: 600;
         }}
         .coords-badge {{
           margin-left: auto;
-          font-size: 11.5px;
-          color: #8b949e;
+          font-size: 12px;
+          color: #94a3b8;
           font-family: monospace;
         }}
         #aladin-lite-div {{
           width: 100%;
           height: {altura_px - 46}px;
-          border: 1px solid #30363d;
-          border-radius: 0 0 8px 8px;
+          border: 1px solid #223047;
+          border-radius: 0 0 10px 10px;
           background: #000000;
         }}
       </style>
@@ -812,7 +1024,7 @@ def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=470):
           }});
         }} else {{
           document.getElementById('aladin-lite-div').innerHTML =
-            '<div style="padding:20px;color:#8b949e;text-align:center;">No se pudo cargar Aladin Lite desde el servidor del CDS.</div>';
+            '<div style="padding:20px;color:#94a3b8;text-align:center;">No se pudo cargar Aladin Lite desde el servidor del CDS.</div>';
         }}
 
         function setSurvey(hipsUrl, btnId) {{
@@ -836,7 +1048,7 @@ def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=470):
 
 
 # =====================================================================
-# FUNCIONES DE LECTURA LOCAL Y NORMALIZACIÓN EN CACHÉ
+# LECTURA LOCAL, CLASIFICACIÓN Y SÍNTESIS EN LENGUAJE CLARO
 # =====================================================================
 def mjd_a_local(mjd_val):
     if mjd_val is None:
@@ -905,6 +1117,7 @@ def leer_catalogo_maestro():
                 item["_dt_local"] = dt_local
                 item["_fecha_local"] = dt_local.date() if dt_local else None
                 item["_cat_ui"] = clasificar_categoria_ui(item)
+                item["_cat_mapa"] = clasificar_categoria_mapa(item)
                 oid_txt = str(item.get("oid", ""))
                 texto_busqueda = " ".join(
                     [
@@ -938,9 +1151,9 @@ def leer_archivo_texto(ruta):
 def extraer_metadatos_circular(oid):
     oid_limpio = str(oid).replace(" ", "_").replace("/", "-")
     cont_circ = leer_archivo_texto(f"alertas/CIRCULAR_{oid_limpio}.txt")
-    escudo, z_val, dist_val = "", "", ""
+    escudo, z_val, dist_val, dist_mly = "", "", "", ""
     if not cont_circ:
-        return escudo, z_val, dist_val
+        return escudo, z_val, dist_val, dist_mly
 
     match_escudo = re.search(r"Nombre Oficial Asignado\s*:\s*(.*)", cont_circ)
     if match_escudo:
@@ -960,26 +1173,38 @@ def extraer_metadatos_circular(oid):
     elif match_dist_local and "Desconocida" not in match_dist_local.group(1):
         dist_val = match_dist_local.group(1).strip()
 
-    return escudo, z_val, dist_val
+    match_mly = re.search(r"\(Aprox\.\s*([0-9.,]+\s*a\s*[0-9.,]+\s*M\s*Años luz)\)", cont_circ, re.IGNORECASE)
+    if match_mly:
+        dist_mly = match_mly.group(1).strip()
+
+    return escudo, z_val, dist_val, dist_mly
 
 
 def obtener_estado_red(ruta_log):
     contenido = leer_archivo_texto(ruta_log)
     if not contenido:
-        return "Desconocido", "⚪"
+        return "Desconocido", "⚪", None
 
     lineas = contenido.split("\n")
     sesion_actual = []
+    ultima_hora_local = None
+
     for linea in reversed(lineas):
         if not linea.strip():
             continue
+        if ultima_hora_local is None and linea.startswith("[") and len(linea) >= 20:
+            try:
+                dt_utc = datetime.strptime(linea[1:20], "%Y-%m-%d %H:%M:%S")
+                ultima_hora_local = dt_utc - timedelta(hours=3)
+            except Exception:
+                pass
         sesion_actual.insert(0, linea)
         if "APUNTANDO TELESCOPIO" in linea:
             break
 
     texto_final = "\n".join(sesion_actual)
     if "Error" in texto_final or "Timeout" in texto_final:
-        return "Error / Caída", "🔴"
+        return "Error / Caída", "🔴", ultima_hora_local
     elif any(
         x in texto_final
         for x in [
@@ -991,77 +1216,271 @@ def obtener_estado_red(ruta_log):
             "Procesamiento TNS finalizado",
         ]
     ):
-        return "Operativa", "🟢"
-    return "En reposo", "🟡"
+        return "Operativa", "🟢", ultima_hora_local
+    return "En reposo", "🟡", ultima_hora_local
+
+
+def generar_sintesis_ciudadana(ev, obs_pa, escudo, z_val, dist_val, dist_mly):
+    """
+    Traduce los parámetros técnicos del evento en 2-3 líneas claras para
+    público general y ciencia ciudadana sin perder rigor astrofísico.
+    """
+    oid = str(ev.get("oid", "Objeto"))
+    tipo = str(ev.get("tipo", "")).lower().strip()
+    survey = str(ev.get("survey", "")).strip()
+    analisis = str(ev.get("analisis", "")).strip()
+
+    if tipo == "supernova" and survey == "TNS_GLOBAL":
+        sub = f" ({analisis})" if analisis else ""
+        desc_fenomeno = f"<strong>{oid}</strong> es una <strong>supernova confirmada oficialmente por la Unión Astronómica Internacional</strong>{sub}: la explosión terminal de una estrella en otra galaxia."
+    elif tipo == "supernova":
+        desc_fenomeno = f"<strong>{oid}</strong> es una <strong>candidata a supernova</strong> detectada por la red {survey} y clasificada mediante el motor de inteligencia artificial ALeRCE; permanece en seguimiento para confirmación espectroscópica."
+    elif tipo == "tde":
+        desc_fenomeno = f"<strong>{oid}</strong> corresponde a un posible <strong>evento de disrupción de marea (TDE)</strong>, un fenómeno poco frecuente en el que un agujero negro supermasivo desgarra una estrella que se aproxima demasiado."
+    elif tipo == "blazar":
+        desc_fenomeno = f"<strong>{oid}</strong> es un <strong>blazar</strong>, un núcleo galáctico activo cuyo chorro de plasma relativista apunta casi directamente hacia la Tierra, produciendo variaciones bruscas de brillo."
+    elif tipo == "agn":
+        desc_fenomeno = f"<strong>{oid}</strong> es un <strong>núcleo galáctico activo (AGN / cuásar)</strong> alimentado por la acreción de materia en torno a un agujero negro supermasivo en el centro de su galaxia."
+    elif tipo == "nova":
+        desc_fenomeno = f"<strong>{oid}</strong> es una <strong>nova o variable cataclísmica</strong>: un sistema binario cercano donde una enana blanca acumula gas de su compañera y genera erupciones periódicas sin destruirse."
+    elif tipo == "flare":
+        desc_fenomeno = f"<strong>{oid}</strong> registra una <strong>llamarada magnética intensa (flare)</strong> en una estrella enana roja, relevante para estudiar el entorno de radiación en posibles exoplanetas."
+    else:
+        desc_fenomeno = f"<strong>{oid}</strong> es un evento astronómico transitorio monitoreado por la Estación Magallanes desde la red {survey}."
+
+    partes_extra = []
+    if dist_mly:
+        z_txt = f" (corrimiento al rojo z = {z_val})" if z_val else ""
+        partes_extra.append(f"Se estima a una distancia de <strong>{dist_mly}</strong>{z_txt}.")
+    elif dist_val:
+        z_txt = f" (z = {z_val})" if z_val else ""
+        partes_extra.append(f"Distancia estimada: <strong>{dist_val}</strong>{z_txt}.")
+    elif z_val:
+        partes_extra.append(f"Registra un corrimiento al rojo cosmológico de <strong>z = {z_val}</strong>.")
+
+    if obs_pa is not None:
+        if not obs_pa["es_observable"]:
+            partes_extra.append("Por su declinación boreal, permanece <strong>bajo el horizonte de Punta Arenas</strong> (observable únicamente desde latitudes más al norte).")
+        elif obs_pa["es_circumpolar"]:
+            partes_extra.append(f"Desde Punta Arenas es <strong>circumpolar</strong> (visible todo el año), con altura actual de {obs_pa['alt_actual_str']} y culminación máxima a {obs_pa['alt_max_str']}.")
+        else:
+            estado_ahora = "actualmente sobre el horizonte" if obs_pa["sobre_horizonte"] else "actualmente bajo el horizonte"
+            partes_extra.append(f"Es <strong>observable estacionalmente desde Magallanes</strong> ({estado_ahora}; culmina {obs_pa['transito_str'].lower()} a {obs_pa['alt_max_str']} de altura).")
+
+    if escudo:
+        partes_extra.append(f"El Escudo TNS detectó registro previo bajo la designación <strong>{escudo}</strong>.")
+
+    return " ".join([desc_fenomeno] + partes_extra)
 
 
 # =====================================================================
-# BARRA LATERAL DE NAVEGACIÓN, BÚSQUEDA GLOBAL Y FILTROS UNIFICADOS
+# ESTADO PERSISTENTE Y CALLBACKS DE NAVEGACIÓN / ATAJOS
+# =====================================================================
+hora_magallanes = (datetime.now(timezone.utc) - timedelta(hours=3)).replace(tzinfo=None)
+hoy_local = hora_magallanes.date()
+
+if "cfg_vista" not in st.session_state:
+    st.session_state["cfg_vista"] = VISTAS[0]
+if "cfg_modo" not in st.session_state:
+    st.session_state["cfg_modo"] = "Día específico"
+if "cfg_fecha" not in st.session_state:
+    st.session_state["cfg_fecha"] = hoy_local
+if "cfg_inicio" not in st.session_state:
+    st.session_state["cfg_inicio"] = hoy_local - timedelta(days=7)
+if "cfg_fin" not in st.session_state:
+    st.session_state["cfg_fin"] = hoy_local
+if "cfg_busqueda" not in st.session_state:
+    st.session_state["cfg_busqueda"] = ""
+if "cfg_tipo" not in st.session_state:
+    st.session_state["cfg_tipo"] = OPCIONES_TIPO[0]
+if "cfg_red" not in st.session_state:
+    st.session_state["cfg_red"] = OPCIONES_RED[0]
+
+
+def _actualizar_filtro(clave_corta):
+    st.session_state[f"cfg_{clave_corta}"] = st.session_state[f"w_{clave_corta}"]
+
+
+def _aplicar_valores_filtro(modo=None, fecha=None, inicio=None, fin=None, busqueda=None, tipo=None, red=None):
+    cambios = {
+        "modo": modo,
+        "fecha": fecha,
+        "inicio": inicio,
+        "fin": fin,
+        "busqueda": busqueda,
+        "tipo": tipo,
+        "red": red,
+    }
+    for k, v in cambios.items():
+        if v is not None:
+            st.session_state[f"cfg_{k}"] = v
+            st.session_state[f"w_{k}"] = v
+
+
+def cb_preset_hoy():
+    _aplicar_valores_filtro(
+        modo="Día específico",
+        fecha=hoy_local,
+        busqueda="",
+        tipo=OPCIONES_TIPO[0],
+        red=OPCIONES_RED[0],
+    )
+
+
+def cb_preset_7dias():
+    _aplicar_valores_filtro(
+        modo="Rango de fechas",
+        inicio=hoy_local - timedelta(days=7),
+        fin=hoy_local,
+        busqueda="",
+        tipo=OPCIONES_TIPO[0],
+        red=OPCIONES_RED[0],
+    )
+
+
+def cb_preset_tns():
+    _aplicar_valores_filtro(
+        modo="Rango de fechas",
+        inicio=hoy_local - timedelta(days=7),
+        fin=hoy_local,
+        busqueda="",
+        tipo="✅ Supernovas Confirmadas (TNS)",
+        red=OPCIONES_RED[0],
+    )
+
+
+def cb_preset_limpiar():
+    cb_preset_hoy()
+
+
+def cb_ir_a_expediente(oid_objetivo):
+    st.session_state["cfg_vista"] = "Alertas y Expedientes"
+    _aplicar_valores_filtro(
+        busqueda=str(oid_objetivo),
+        tipo=OPCIONES_TIPO[0],
+        red=OPCIONES_RED[0],
+    )
+
+
+# =====================================================================
+# BARRA LATERAL: IDENTIDAD, NAVEGACIÓN Y FILTROS CONTEXTUALES
 # =====================================================================
 try:
     st.sidebar.image("logo.jpeg", width="stretch")
 except Exception:
     pass
-st.sidebar.markdown("[⬅️ Volver a la Estación Magallanes](https://www.estacionmagallanes.org)")
-st.sidebar.divider()
+
+st.sidebar.markdown(
+    "<div style='text-align:center;font-size:0.9rem;color:#94a3b8;margin-bottom:8px;'>"
+    "Punta Arenas · 53°09' S, 70°54' W</div>",
+    unsafe_allow_html=True,
+)
+st.sidebar.markdown("[⬅️ Portada Estación Magallanes](https://www.estacionmagallanes.org)")
 
 if st.sidebar.button("🔄 Sincronizar Radar", width="stretch"):
     st.cache_data.clear()
     st.rerun()
 
-st.sidebar.title("Panel de Control")
-vista = st.sidebar.selectbox(
-    "Selecciona una vista:",
-    [
-        "Dashboard Principal (Telemetría)",
-        "Feed de Alertas y Circulares",
-        "Bitácoras del Sistema",
-        "Acerca del Observatorio",
-    ],
-)
-
 st.sidebar.divider()
-st.sidebar.markdown("### 🔎 Búsqueda y Filtros")
-
-busqueda_global = st.sidebar.text_input(
-    "Buscar objeto, subtipo o red:",
-    value="",
-    placeholder="Ej: 2026akbp, TDE, SN Ia, ZTF18...",
-    help="Al escribir un término, la consulta busca automáticamente en todo el historial ignorando el filtro de fecha.",
-).strip()
-
-hora_magallanes = (datetime.now(timezone.utc) - timedelta(hours=3)).replace(tzinfo=None)
-hoy_local = hora_magallanes.date()
-
-modo_temporal = st.sidebar.radio(
-    "📅 Alcance Temporal (Hora Magallanes):",
-    ["Día específico", "Rango de fechas", "Todo el historial"],
-    index=0,
+st.sidebar.markdown("### 🧭 Navegación")
+vista = st.sidebar.radio(
+    "Sección activa:",
+    VISTAS,
+    key="cfg_vista",
+    label_visibility="collapsed",
 )
 
-fecha_seleccionada = hoy_local
-fecha_inicio = hoy_local - timedelta(days=7)
-fecha_fin = hoy_local
+# Mostrar búsqueda y filtros solo en vistas que operan sobre el catálogo filtrado
+if vista in VISTAS_CON_FILTROS:
+    for sufijo in ["modo", "fecha", "inicio", "fin", "busqueda", "tipo", "red"]:
+        if f"w_{sufijo}" not in st.session_state:
+            st.session_state[f"w_{sufijo}"] = st.session_state[f"cfg_{sufijo}"]
 
-if modo_temporal == "Día específico":
-    fecha_seleccionada = st.sidebar.date_input("Fecha:", hoy_local)
-elif modo_temporal == "Rango de fechas":
-    fecha_inicio = st.sidebar.date_input("Desde:", hoy_local - timedelta(days=7))
-    fecha_fin = st.sidebar.date_input("Hasta:", hoy_local)
-    if fecha_inicio > fecha_fin:
-        fecha_inicio, fecha_fin = fecha_fin, fecha_inicio
-        st.sidebar.warning("Se invirtió el rango porque la fecha inicial era mayor que la final.")
+    st.sidebar.divider()
+    st.sidebar.markdown("### ⚡ Atajos Rápidos")
+    c_p1, c_p2 = st.sidebar.columns(2)
+    c_p1.button("Hoy", on_click=cb_preset_hoy, use_container_width=True)
+    c_p2.button("7 días", on_click=cb_preset_7dias, use_container_width=True)
+    c_p3, c_p4 = st.sidebar.columns(2)
+    c_p3.button("TNS (7d)", on_click=cb_preset_tns, use_container_width=True)
+    c_p4.button("Limpiar", on_click=cb_preset_limpiar, use_container_width=True)
 
-if busqueda_global:
-    st.sidebar.caption("🌐 Búsqueda global activa: consultando todo el historial.")
+    st.sidebar.markdown("### 🔎 Búsqueda y Filtros")
+    st.sidebar.text_input(
+        "Buscar objeto, subtipo o red:",
+        key="w_busqueda",
+        on_change=_actualizar_filtro,
+        args=("busqueda",),
+        placeholder="Ej: 2026akle, TDE, SN Ia, ZTF18...",
+        help="Al escribir un término, busca en todo el historial ignorando el filtro de fecha.",
+    )
 
-filtro_tipo_global = st.sidebar.selectbox("Clasificación Astrofísica:", OPCIONES_TIPO)
-filtro_red_global = st.sidebar.selectbox("Red de Origen:", OPCIONES_RED)
+    st.sidebar.radio(
+        "📅 Alcance Temporal (Hora Magallanes):",
+        MODOS_TEMPORALES,
+        key="w_modo",
+        on_change=_actualizar_filtro,
+        args=("modo",),
+    )
+
+    if st.session_state["cfg_modo"] == "Día específico":
+        st.sidebar.date_input(
+            "Fecha:",
+            key="w_fecha",
+            on_change=_actualizar_filtro,
+            args=("fecha",),
+        )
+    elif st.session_state["cfg_modo"] == "Rango de fechas":
+        st.sidebar.date_input(
+            "Desde:",
+            key="w_inicio",
+            on_change=_actualizar_filtro,
+            args=("inicio",),
+        )
+        st.sidebar.date_input(
+            "Hasta:",
+            key="w_fin",
+            on_change=_actualizar_filtro,
+            args=("fin",),
+        )
+
+    if st.session_state["cfg_busqueda"].strip():
+        st.sidebar.caption("🌐 Búsqueda global activa sobre todo el historial.")
+
+    st.sidebar.selectbox(
+        "Clasificación Astrofísica:",
+        OPCIONES_TIPO,
+        key="w_tipo",
+        on_change=_actualizar_filtro,
+        args=("tipo",),
+    )
+    st.sidebar.selectbox(
+        "Red de Origen:",
+        OPCIONES_RED,
+        key="w_red",
+        on_change=_actualizar_filtro,
+        args=("red",),
+    )
+else:
+    st.sidebar.divider()
+    st.sidebar.info(
+        "Esta vista utiliza controles propios o estadísticas globales de todo el catálogo acumulado."
+    )
 
 # =====================================================================
-# MOTOR DE FILTRADO UNIFICADO EN RAM
+# LECTURA GLOBAL DEL CATÁLOGO Y FILTRADO UNIFICADO EN RAM
 # =====================================================================
 catalogo_datos = leer_catalogo_maestro()
+
+busqueda_global = st.session_state["cfg_busqueda"].strip()
+modo_temporal = st.session_state["cfg_modo"]
+fecha_seleccionada = st.session_state["cfg_fecha"]
+fecha_inicio = st.session_state["cfg_inicio"]
+fecha_fin = st.session_state["cfg_fin"]
+if fecha_inicio > fecha_fin:
+    fecha_inicio, fecha_fin = fecha_fin, fecha_inicio
+filtro_tipo_global = st.session_state["cfg_tipo"]
+filtro_red_global = st.session_state["cfg_red"]
 
 tokens_busqueda = [tok for tok in busqueda_global.lower().split() if tok]
 catalogo_filtrado = []
@@ -1111,21 +1530,45 @@ sufijo_filtros = f" | {' · '.join(filtros_extra)}" if filtros_extra else ""
 
 
 # =====================================================================
-# VISTA 1: DASHBOARD PRINCIPAL Y MAPA ESTELAR DUAL
+# VISTA 1: CENTRO DE OPERACIONES
 # =====================================================================
-if vista == "Dashboard Principal (Telemetría)":
-    st.title("🛰️ Estación Magallanes - Telemetría")
+if vista == "Centro de Operaciones":
+    estado_ztf, icono_ztf, t_ztf = obtener_estado_red("bitacoras/bitacora_ZTF.log")
+    estado_lsst, icono_lsst, t_lsst = obtener_estado_red("bitacoras/bitacora_LSST.log")
+    estado_tns, icono_tns, t_tns = obtener_estado_red("bitacoras/bitacora_TNS_GLOBAL.log")
 
-    estado_ztf, icono_ztf = obtener_estado_red("bitacoras/bitacora_ZTF.log")
-    estado_lsst, icono_lsst = obtener_estado_red("bitacoras/bitacora_LSST.log")
-    estado_tns, icono_tns = obtener_estado_red("bitacoras/bitacora_TNS_GLOBAL.log")
+    tiempos_validos = [t for t in [t_ztf, t_lsst, t_tns] if t is not None]
+    ultimo_pulso = max(tiempos_validos).strftime("%Y-%m-%d %H:%M Local") if tiempos_validos else "Sin registro"
 
-    col_red1, col_red2, col_red3 = st.columns(3)
-    col_red1.metric("ZTF (Norte)", estado_ztf, icono_ztf)
-    col_red2.metric("LSST / Rubin (Sur)", estado_lsst, icono_lsst)
-    col_red3.metric("TNS (IAU Global)", estado_tns, icono_tns)
+    def clase_pill(est):
+        if est == "Operativa":
+            return "em-pill em-pill-ok"
+        if "Error" in est:
+            return "em-pill em-pill-err"
+        return "em-pill"
 
-    st.divider()
+    st.markdown(
+        f"""
+        <div class="em-hero">
+          <div class="em-hero-top">
+            <div>
+              <div class="em-hero-title">🛰️ Estación Magallanes · Centro de Operaciones</div>
+              <p class="em-hero-sub">
+                Broker astrofísico independiente y ciencia abierta desde Punta Arenas. Monitoreo automatizado
+                de supernovas, núcleos galácticos activos y eventos extremos en las redes ZTF, Vera C. Rubin (LSST) y TNS.
+              </p>
+            </div>
+            <div class="em-pills">
+              <span class="{clase_pill(estado_ztf)}">{icono_ztf} ZTF: {estado_ztf}</span>
+              <span class="{clase_pill(estado_lsst)}">{icono_lsst} LSST: {estado_lsst}</span>
+              <span class="{clase_pill(estado_tns)}">{icono_tns} TNS: {estado_tns}</span>
+              <span class="em-pill em-pill-time">🕒 Último ciclo: {ultimo_pulso}</span>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     total_tns = sum(1 for e in catalogo_filtrado if e.get("survey") == "TNS_GLOBAL" and e.get("tipo") == "supernova")
     total_cand = sum(1 for e in catalogo_filtrado if e.get("survey") != "TNS_GLOBAL" and e.get("tipo") == "supernova")
@@ -1134,29 +1577,14 @@ if vista == "Dashboard Principal (Telemetría)":
     total_tdes = sum(1 for e in catalogo_filtrado if e.get("tipo") == "tde")
     total_flares = sum(1 for e in catalogo_filtrado if e.get("tipo") == "flare" and e.get("vip", False))
 
-    st.subheader(f"📊 Resumen del Catálogo Activo ({etiqueta_alcance}{sufijo_filtros})")
-    col_det1, col_det2, col_det3, col_det4, col_det5, col_det6 = st.columns(6)
-    col_det1.metric("✅ Supernovas (TNS)", str(total_tns), "Confirmadas", delta_color="normal")
-    col_det2.metric("🚨 Candidatas (ZTF/LSST)", str(total_cand), "Requiere ATel", delta_color="inverse")
-    col_det3.metric("💥 Novas", str(total_novas), "Erupción", delta_color="normal")
-    col_det4.metric("🕳️ AGN/Blazar", str(total_agn), "Extragaláctico", delta_color="normal")
-    col_det5.metric("🌀 Agujeros Negros", str(total_tdes), "Disrupción TDE", delta_color="normal")
-    col_det6.metric("🔥 Flares VIP", str(total_flares), "Estelar", delta_color="normal")
-
-    with st.expander("📖 Glosario de Terminología Astrofísica"):
-        st.markdown(
-            """
-- **TNS (Transient Name Server):** Nodo oficial de la IAU para reportar supernovas y transitorios confirmados.
-- **ZTF (Zwicky Transient Facility):** Observatorio robótico en el hemisferio norte (Palomar).
-- **LSST (Legacy Survey of Space and Time):** Observatorio Vera C. Rubin (hemisferio sur).
-- **SN (Supernova):** Explosión termonuclear o colapso de núcleo de una estrella.
-- **TDE (Tidal Disruption Event):** Evento de disrupción de marea donde un agujero negro supermasivo destroza y devora una estrella.
-- **AGN (Active Galactic Nucleus) / Cuásar:** Núcleo galáctico activo alimentado por un agujero negro supermasivo.
-- **Blazar:** Tipo de AGN cuyo chorro relativista apunta directamente hacia la Tierra.
-- **Nova / CV (Variable Cataclísmica):** Erupción superficial en una enana blanca por acreción de materia.
-- **Flare VIP (Enana M):** Erupción estelar violenta en estrellas frías y pequeñas (Alta prioridad local).
-            """
-        )
+    st.caption(f"Catálogo activo: **{etiqueta_alcance}{sufijo_filtros}** — **{len(catalogo_filtrado)}** evento(s) en vista.")
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
+    c1.metric("✅ Supernovas TNS", str(total_tns), "Confirmadas")
+    c2.metric("🚨 Candidatas", str(total_cand), "ZTF / LSST", delta_color="inverse")
+    c3.metric("💥 Novas", str(total_novas), "Erupción")
+    c4.metric("🕳️ AGN / Blazar", str(total_agn), "Extragaláctico")
+    c5.metric("🌀 Agujeros Negros", str(total_tdes), "Disrupción TDE")
+    c6.metric("🔥 Flares VIP", str(total_flares), "Estelar")
 
     st.subheader(f"🌌 Mapa Celeste de Detecciones ({len(catalogo_filtrado)} eventos en vista)")
 
@@ -1184,14 +1612,14 @@ if vista == "Dashboard Principal (Telemetría)":
             agrupados_aladin = {nombre: [] for nombre in CONFIG_CATEGORIAS_MAPA}
 
             for ev in eventos_para_aladin:
-                cat = clasificar_categoria_mapa(ev)
+                cat = ev.get("_cat_mapa")
                 ra_v, dec_v = ev.get("ra"), ev.get("dec")
                 if not cat or ra_v is None or dec_v is None:
                     continue
 
                 dt_local = ev.get("_dt_local")
                 fecha_txt = dt_local.strftime("%Y-%m-%d %H:%M Local") if dt_local else "Fecha no disp."
-                escudo, z_val, dist_val = extraer_metadatos_circular(ev.get("oid")) if enriquecer else ("", "", "")
+                escudo, z_val, dist_val, _ = extraer_metadatos_circular(ev.get("oid")) if enriquecer else ("", "", "", "")
 
                 agrupados_aladin[cat].append(
                     {
@@ -1221,7 +1649,7 @@ if vista == "Dashboard Principal (Telemetría)":
                         }
                     )
 
-            renderizar_mapa_universo_aladin(capas_aladin, altura_px=650)
+            renderizar_mapa_universo_aladin(capas_aladin, altura_px=640)
 
         else:
             datos_plotly = {
@@ -1238,7 +1666,7 @@ if vista == "Dashboard Principal (Telemetría)":
             enriquecer_con_circulares = len(catalogo_filtrado) <= 600
 
             for ev in catalogo_filtrado:
-                cat = clasificar_categoria_mapa(ev)
+                cat = ev.get("_cat_mapa")
                 ra_v, dec_v = ev.get("ra"), ev.get("dec")
                 if not cat or ra_v is None or dec_v is None:
                     continue
@@ -1251,7 +1679,7 @@ if vista == "Dashboard Principal (Telemetría)":
 
                 extra_info = ""
                 if enriquecer_con_circulares:
-                    escudo, z_val, dist_val = extraer_metadatos_circular(ev.get("oid"))
+                    escudo, z_val, dist_val, _ = extraer_metadatos_circular(ev.get("oid"))
                     if escudo:
                         extra_info += f"<br><b style='color:#ff3333;'>🛡️ Escudo TNS: {escudo}</b>"
                     if z_val:
@@ -1271,9 +1699,7 @@ if vista == "Dashboard Principal (Telemetría)":
                 datos_plotly[cat]["text"].append(hover_txt)
 
             total_puntos_mapa = sum(len(d["ra"]) for d in datos_plotly.values())
-            usar_webgl = total_puntos_mapa > 1000
-            clase_traza = go.Scattergl if usar_webgl else go.Scatter
-
+            clase_traza = go.Scattergl if total_puntos_mapa > 1000 else go.Scatter
             fig = go.Figure()
 
             ra_g0, dec_g0 = calcular_curva_galactica(0.0)
@@ -1288,7 +1714,7 @@ if vista == "Dashboard Principal (Telemetría)":
                     name="Plano Galáctico (b=0°, ±10°)",
                     legendgroup="plano_galactico",
                     hoverinfo="skip",
-                    line=dict(color="rgba(140, 195, 255, 0.55)", width=1.6, dash="dash"),
+                    line=dict(color="rgba(0, 229, 255, 0.5)", width=1.6, dash="dash"),
                 )
             )
             for rx, dy in [(ra_gp, dec_gp), (ra_gm, dec_gm)]:
@@ -1300,24 +1726,19 @@ if vista == "Dashboard Principal (Telemetría)":
                         legendgroup="plano_galactico",
                         showlegend=False,
                         hoverinfo="skip",
-                        line=dict(color="rgba(140, 195, 255, 0.25)", width=1.0, dash="dot"),
+                        line=dict(color="rgba(0, 229, 255, 0.22)", width=1.0, dash="dot"),
                     )
                 )
 
-            fig.add_hrect(
-                y0=DEC_LIMITE_NORTE_PA,
-                y1=90,
-                fillcolor="rgba(255, 190, 0, 0.05)",
-                line_width=0,
-            )
+            fig.add_hrect(y0=DEC_LIMITE_NORTE_PA, y1=90, fillcolor="rgba(255, 190, 0, 0.05)", line_width=0)
             fig.add_hline(
                 y=DEC_LIMITE_NORTE_PA,
                 line_dash="dot",
                 line_color="rgba(255, 204, 0, 0.65)",
                 annotation_text="Horizonte Norte Punta Arenas (+36.85°) · Superior no visible desde Magallanes",
                 annotation_position="top left",
-                annotation_font_color="rgba(255, 214, 102, 0.85)",
-                annotation_font_size=11,
+                annotation_font_color="rgba(255, 214, 102, 0.9)",
+                annotation_font_size=12,
             )
 
             for nombre_cat, datos in datos_plotly.items():
@@ -1334,33 +1755,141 @@ if vista == "Dashboard Principal (Telemetría)":
                                 symbol=datos["symbol"],
                                 size=14 if ("Candidata" in nombre_cat or "TDE" in nombre_cat) else 11,
                                 color=datos["color"],
-                                opacity=0.82,
+                                opacity=0.84,
                                 line=dict(width=1, color="white"),
                             ),
                         )
                     )
 
             fig.update_layout(
-                plot_bgcolor="#0e1117",
-                paper_bgcolor="#0e1117",
-                font=dict(color="lightgray", size=13),
+                plot_bgcolor="#090c12",
+                paper_bgcolor="#090c12",
+                font=dict(color="#cbd5e1", size=13),
                 height=600,
-                xaxis=dict(title="Ascensión Recta (Grados)", range=[0, 360], gridcolor="rgba(255,255,255,0.1)"),
-                yaxis=dict(title="Declinación (Grados)", range=[-90, 90], gridcolor="rgba(255,255,255,0.1)"),
+                xaxis=dict(title="Ascensión Recta (Grados)", range=[0, 360], gridcolor="rgba(255,255,255,0.09)"),
+                yaxis=dict(title="Declinación (Grados)", range=[-90, 90], gridcolor="rgba(255,255,255,0.09)"),
                 legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="left", x=0),
                 margin=dict(l=40, r=40, t=58, b=40),
                 hovermode="closest",
             )
             st.plotly_chart(fig, use_container_width=True)
+
+        # ----- BLOQUE DE DESTACADOS DEL PERÍODO (PUENTE PÚBLICO GENERAL + TÉCNICO) -----
+        st.divider()
+        st.subheader("✨ Destacados de la Selección Activa")
+
+        usados = set()
+        tarjetas = []
+
+        # 1. Última supernova confirmada TNS
+        sn_tns = next(
+            (e for e in catalogo_filtrado if e.get("survey") == "TNS_GLOBAL" and e.get("tipo") == "supernova"),
+            None,
+        )
+        if sn_tns:
+            usados.add(sn_tns.get("oid"))
+            _, z_v, d_v, d_mly = extraer_metadatos_circular(sn_tns.get("oid"))
+            info_dist = f"Distancia aprox.: {d_mly}" if d_mly else (f"z = {z_v}" if z_v else "Confirmación oficial IAU")
+            dt_t = sn_tns.get("_dt_local")
+            f_txt = dt_t.strftime("%Y-%m-%d %H:%M Local") if dt_t else ""
+            tarjetas.append(
+                {
+                    "clase_css": "em-card em-card-green",
+                    "kicker": "Confirmación Oficial TNS",
+                    "oid": sn_tns.get("oid"),
+                    "cuerpo": f"<strong>{sn_tns.get('analisis') or 'Supernova confirmada'}</strong><br>{info_dist}<br><span style='color:#94a3b8;'>{f_txt}</span>",
+                }
+            )
+
+        # 2. Evento prioritario / inusual (TDE > Flare VIP > Candidata > Blazar)
+        prioridad = None
+        for crit in [
+            lambda e: e.get("tipo") == "tde",
+            lambda e: e.get("tipo") == "flare" and e.get("vip", False),
+            lambda e: e.get("tipo") == "supernova" and e.get("survey") != "TNS_GLOBAL",
+            lambda e: e.get("tipo") == "blazar",
+        ]:
+            prioridad = next((e for e in catalogo_filtrado if e.get("oid") not in usados and crit(e)), None)
+            if prioridad:
+                break
+
+        if prioridad:
+            usados.add(prioridad.get("oid"))
+            dt_p = prioridad.get("_dt_local")
+            f_txt = dt_p.strftime("%Y-%m-%d %H:%M Local") if dt_p else ""
+            tarjetas.append(
+                {
+                    "clase_css": "em-card em-card-magenta",
+                    "kicker": f"Seguimiento Prioritario · {prioridad.get('survey')}",
+                    "oid": prioridad.get("oid"),
+                    "cuerpo": f"<strong>{prioridad.get('_cat_mapa') or prioridad.get('tipo', '').upper()}</strong> — {prioridad.get('analisis') or 'Alerta activa'}<br><span style='color:#94a3b8;'>{f_txt}</span>",
+                }
+            )
+
+        # 3. Mejor blanco observable desde Punta Arenas en este instante
+        ahora_utc_ref = datetime.now(timezone.utc)
+        mejor_sur = None
+        mejor_score = (-1, -999.0)
+        for e in catalogo_filtrado[:500]:
+            if e.get("oid") in usados:
+                continue
+            ra_e, dec_e = e.get("ra"), e.get("dec")
+            if ra_e is None or dec_e is None:
+                continue
+            obs = calcular_observabilidad_magallanes(float(ra_e), float(dec_e), ahora_utc_ref)
+            if not obs["es_observable"]:
+                continue
+            score = (1 if obs["sobre_horizonte"] else 0, obs["alt_actual_num"] if obs["sobre_horizonte"] else obs["alt_max_num"])
+            if score > mejor_score:
+                mejor_score = score
+                mejor_sur = (e, obs)
+
+        if mejor_sur:
+            ev_s, obs_s = mejor_sur
+            usados.add(ev_s.get("oid"))
+            tarjetas.append(
+                {
+                    "clase_css": "em-card",
+                    "kicker": "Mejor Blanco desde Punta Arenas",
+                    "oid": ev_s.get("oid"),
+                    "cuerpo": (
+                        f"<strong>{ev_s.get('_cat_mapa') or ev_s.get('tipo', '').upper()}</strong> [{ev_s.get('survey')}]<br>"
+                        f"{obs_s['condicion']} · Altura actual: <strong>{obs_s['alt_actual_str']}</strong><br>"
+                        f"Culminación: {obs_s['transito_str']} (Máx. {obs_s['alt_max_str']} · {obs_s['masa_aire']})"
+                    ),
+                }
+            )
+
+        if tarjetas:
+            cols_t = st.columns(len(tarjetas))
+            for idx, (col_t, t_info) in enumerate(zip(cols_t, tarjetas)):
+                with col_t:
+                    st.markdown(
+                        f"""
+                        <div class="{t_info['clase_css']}">
+                          <div class="em-card-kicker">{t_info['kicker']}</div>
+                          <div class="em-card-title">{t_info['oid']}</div>
+                          <div class="em-card-body">{t_info['cuerpo']}</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                    st.button(
+                        f"Abrir expediente de {t_info['oid']} →",
+                        key=f"btn_dest_{idx}_{t_info['oid']}",
+                        on_click=cb_ir_a_expediente,
+                        args=(t_info["oid"],),
+                        use_container_width=True,
+                    )
     else:
         st.info(f"No hay eventos astronómicos registrados para la selección actual ({etiqueta_alcance}{sufijo_filtros}).")
 
 
 # =====================================================================
-# VISTA 2: FEED DE ALERTAS Y CIRCULARES
+# VISTA 2: ALERTAS Y EXPEDIENTES
 # =====================================================================
-elif vista == "Feed de Alertas y Circulares":
-    st.title("📋 Alertas y Circulares de Detecciones")
+elif vista == "Alertas y Expedientes":
+    st.title("📋 Alertas y Expedientes de Detecciones")
     st.caption(f"Consulta activa: **{etiqueta_alcance}{sufijo_filtros}** — **{len(catalogo_filtrado)}** evento(s) coincidente(s).")
 
     if catalogo_filtrado:
@@ -1414,10 +1943,27 @@ elif vista == "Feed de Alertas y Circulares":
         ra_obj = evento_actual.get("ra")
         dec_obj = evento_actual.get("dec")
 
-        st.info(
-            "💡 **Nota sobre sincronización temporal:** La fecha y hora mostradas en el catálogo corresponden al instante "
-            "en que la luz del evento impactó el espejo del observatorio (o la época oficial de actualización en TNS si no "
-            "hay fotometría pública). Las bitácoras de la Estación Magallanes reflejan la hora de procesamiento local."
+        obs_pa = (
+            calcular_observabilidad_magallanes(float(ra_obj), float(dec_obj))
+            if (ra_obj is not None and dec_obj is not None)
+            else None
+        )
+        escudo, z_val, dist_val, dist_mly = extraer_metadatos_circular(evento_actual.get("oid"))
+        texto_sintesis = generar_sintesis_ciudadana(evento_actual, obs_pa, escudo, z_val, dist_val, dist_mly)
+
+        st.markdown(
+            f"""
+            <div class="em-summary-box">
+              <div class="em-summary-title">🔭 Síntesis del Evento</div>
+              {texto_sintesis}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        st.caption(
+            "💡 Nota temporal: La fecha del catálogo corresponde al instante de detección en el telescopio (o actualización oficial en TNS). "
+            "Las bitácoras reflejan la hora local de procesamiento en Estación Magallanes."
         )
 
         ruta_circular = f"alertas/CIRCULAR_{oid_limpio}.txt"
@@ -1463,8 +2009,7 @@ elif vista == "Feed de Alertas y Circulares":
         with col2:
             st.subheader("📊 Evidencia y Contexto Celeste")
 
-            if ra_obj is not None and dec_obj is not None:
-                obs_pa = calcular_observabilidad_magallanes(float(ra_obj), float(dec_obj))
+            if obs_pa is not None:
                 m1, m2, m3, m4 = st.columns(4)
                 m1.metric("Punta Arenas", obs_pa["condicion"], obs_pa["detalle_cond"])
                 m2.metric("Altura Actual", obs_pa["alt_actual_str"], obs_pa["alt_actual_detalle"])
@@ -1512,11 +2057,127 @@ elif vista == "Feed de Alertas y Circulares":
 
 
 # =====================================================================
-# VISTA 3: BITÁCORAS DEL SISTEMA
+# VISTA 3: CIELO SOBRE PUNTA ARENAS (OBSERVABILIDAD AUSTRAL EN VIVO)
+# =====================================================================
+elif vista == "Cielo sobre Punta Arenas":
+    st.title("🧭 Cielo sobre Punta Arenas (53° 09' S)")
+    st.markdown(
+        "Agenda dinámica de eventos transitorios físicamente observables desde la Región de Magallanes "
+        "(declinación inferior a **+36.85°**). Útil tanto para divulgación del cielo austral como para "
+        "planificación de seguimiento fotométrico y espectroscópico en el hemisferio sur."
+    )
+
+    f1, f2, f3 = st.columns([1.1, 1.3, 1.2])
+    ventana_pa = f1.selectbox(
+        "Ventana de detecciones:",
+        ["Últimas 24 horas", "Últimos 7 días", "Últimos 30 días", "Todo el historial"],
+        index=1,
+    )
+    condicion_pa = f2.selectbox(
+        "Condición sobre el horizonte:",
+        ["Todos los observables desde Magallanes", "Sobre el horizonte ahora mismo", "Solo Circumpolares (todo el año)"],
+        index=0,
+    )
+    clase_pa = f3.selectbox("Tipo de fenómeno:", OPCIONES_TIPO, index=0)
+
+    ahora_utc_pa = datetime.now(timezone.utc)
+    limite_dias = {"Últimas 24 horas": 1, "Últimos 7 días": 7, "Últimos 30 días": 30}.get(ventana_pa)
+    fecha_corte_pa = (hora_magallanes - timedelta(days=limite_dias)) if limite_dias else None
+
+    visibles_pa = []
+    for ev in catalogo_datos:
+        ra_e, dec_e = ev.get("ra"), ev.get("dec")
+        if ra_e is None or dec_e is None:
+            continue
+        if fecha_corte_pa is not None:
+            dt_ev = ev.get("_dt_local")
+            if not dt_ev or dt_ev < fecha_corte_pa:
+                continue
+        if clase_pa != "👁️ Todos los tipos" and ev.get("_cat_ui") != clase_pa:
+            continue
+
+        obs = calcular_observabilidad_magallanes(float(ra_e), float(dec_e), ahora_utc_pa)
+        if not obs["es_observable"]:
+            continue
+        if condicion_pa == "Sobre el horizonte ahora mismo" and not obs["sobre_horizonte"]:
+            continue
+        if condicion_pa == "Solo Circumpolares (todo el año)" and not obs["es_circumpolar"]:
+            continue
+
+        visibles_pa.append((ev, obs))
+
+    visibles_pa.sort(
+        key=lambda par: (
+            1 if par[1]["sobre_horizonte"] else 0,
+            par[1]["alt_actual_num"] if par[1]["sobre_horizonte"] else par[1]["alt_max_num"],
+        ),
+        reverse=True,
+    )
+
+    n_visibles = len(visibles_pa)
+    n_ahora = sum(1 for _, o in visibles_pa if o["sobre_horizonte"])
+    n_circ = sum(1 for _, o in visibles_pa if o["es_circumpolar"])
+    masas_validas = [o["masa_aire_num"] for _, o in visibles_pa if o["masa_aire_num"] is not None]
+    mejor_x = f"X = {min(masas_validas):.2f}" if masas_validas else "—"
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Objetos Observables", str(n_visibles), ventana_pa)
+    k2.metric("Sobre el Horizonte Ahora", str(n_ahora), f"Hora local {hora_magallanes.strftime('%H:%M')}")
+    k3.metric("Circumpolares Australes", str(n_circ), "Visibles todo el año")
+    k4.metric("Mejor Masa de Aire", mejor_x, "Menor extinción atmosférica")
+
+    st.divider()
+
+    if visibles_pa:
+        limite_tabla = 250
+        if len(visibles_pa) > limite_tabla:
+            st.caption(f"Mostrando los {limite_tabla} blancos prioritarios de {len(visibles_pa)} observables.")
+
+        filas_pa = []
+        for ev, obs in visibles_pa[:limite_tabla]:
+            filas_pa.append(
+                {
+                    "Objeto": ev.get("oid"),
+                    "Fenómeno": ev.get("_cat_mapa") or str(ev.get("tipo", "")).upper(),
+                    "Red": ev.get("survey"),
+                    "Visibilidad": obs["condicion"],
+                    "Altura Actual": f"{obs['alt_actual_str']} ({obs['cardinal']})",
+                    "Culminación": f"{obs['transito_str']} · {obs['transito_detalle'].split('·')[-1].strip()}",
+                    "Altura Máx.": obs["alt_max_str"],
+                    "Masa de Aire": obs["masa_aire"],
+                    "Dec (°)": round(float(ev["dec"]), 2),
+                }
+            )
+
+        st.dataframe(filas_pa, use_container_width=True, hide_index=True)
+
+        st.subheader("🔎 Inspección Directa de un Blanco Austral")
+        opciones_salto = {
+            f"{ev.get('oid')} — {ev.get('_cat_mapa') or str(ev.get('tipo', '')).upper()} | Alt. actual {obs['alt_actual_str']} | Máx. {obs['alt_max_str']}": ev.get("oid")
+            for ev, obs in visibles_pa[:150]
+        }
+        col_sel, col_btn = st.columns([3, 1])
+        etiqueta_sel = col_sel.selectbox("Selecciona un blanco de la agenda:", list(opciones_salto.keys()))
+        oid_sel = opciones_salto[etiqueta_sel]
+        col_btn.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
+        col_btn.button(
+            "Abrir expediente →",
+            on_click=cb_ir_a_expediente,
+            args=(oid_sel,),
+            use_container_width=True,
+        )
+    else:
+        st.info("No se encontraron objetos observables desde Punta Arenas con la combinación de filtros actual.")
+
+
+# =====================================================================
+# VISTA 4: BITÁCORAS DEL SISTEMA
 # =====================================================================
 elif vista == "Bitácoras del Sistema":
-    st.title("📜 Monitoreo de Operaciones en Tiempo Real")
-    st.info("🕒 **Sincronización:** El sistema de búsqueda opera en UTC. La visualización ha sido convertida a hora local (Punta Arenas: UTC-3).")
+    st.title("📜 Bitácoras y Salud del Sistema")
+    st.caption(
+        "El motor de patrullaje opera en tiempo universal (UTC). Esta vista convierte automáticamente cada registro a hora local de Punta Arenas (UTC-3)."
+    )
 
     def parse_logs_con_timezone(ruta_log, red_name, red_code):
         parsed = []
@@ -1627,10 +2288,10 @@ elif vista == "Bitácoras del Sistema":
     col1, col2, col3 = st.columns(3)
     col1.metric("📡 Ciclos de Patrullaje", str(total_patrullajes))
     col2.metric("🌌 Alertas Analizadas", str(total_candidatos))
-    col3.metric("🚨 Errores de Red", str(total_errores))
+    col3.metric("🚨 Incidentes de Red", str(total_errores))
     st.divider()
 
-    st.subheader("⏱️ Secuencia de Eventos (Timeline)")
+    st.subheader("⏱️ Secuencia Operativa")
     limite_visualizacion = 80
     if len(ciclos_filtrados) > limite_visualizacion:
         st.caption(f"Mostrando los {limite_visualizacion} ciclos más recientes de {len(ciclos_filtrados)} encontrados.")
@@ -1638,32 +2299,27 @@ elif vista == "Bitácoras del Sistema":
     if ciclos_filtrados:
         for ciclo in ciclos_filtrados[:limite_visualizacion]:
             with st.container():
-                if "ZTF" in ciclo["red"]:
-                    color_red = "🔵"
-                elif "LSST" in ciclo["red"]:
-                    color_red = "🟠"
-                else:
-                    color_red = "🟣"
-
+                color_red = "🔵" if "ZTF" in ciclo["red"] else ("🟠" if "LSST" in ciclo["red"] else "🟣")
                 st.markdown(
                     f"#### {color_red} [{ciclo['fecha_local']} · {ciclo['inicio_local']} Local | {ciclo['inicio_utc']} UTC] {ciclo['red']}"
                 )
 
                 if ciclo["errores"] > 0:
                     st.error(
-                        f"⚠️ **Atención:** Se detectaron {ciclo['errores']} incidentes/errores de conexión. | ⚡ {ciclo['candidatos']} alertas evaluadas."
+                        f"⚠️ **Incidentes detectados:** {ciclo['errores']} aviso(s) de conexión | ⚡ {ciclo['candidatos']} alertas evaluadas."
                     )
                 elif ciclo["candidatos"] > 0:
                     st.success(
-                        f"✅ Ciclo operativo y sin errores. | ⚡ **{ciclo['candidatos']} anomalías astrofísicas** procesadas."
+                        f"✅ Ciclo operativo sin errores | ⚡ **{ciclo['candidatos']} eventos procesados**."
                     )
                 else:
-                    st.info("💤 Ciclo completado sin anomalías detectadas ni errores.")
+                    st.info("💤 Ciclo completado sin nuevos eventos ni errores.")
 
                 with st.expander("👨‍💻 Auditar Registro Técnico (Modo Terminal)"):
-                    log_text = ""
-                    for log in ciclo["logs"]:
-                        log_text += f"[{log['hora_local']} Local | {log['hora_utc']} UTC] {log['msg']}\n"
+                    log_text = "".join(
+                        f"[{log['hora_local']} Local | {log['hora_utc']} UTC] {log['msg']}\n"
+                        for log in ciclo["logs"]
+                    )
                     st.code(log_text, language="text")
                 st.write("---")
     else:
@@ -1671,99 +2327,196 @@ elif vista == "Bitácoras del Sistema":
 
 
 # =====================================================================
-# VISTA 4: ACERCA DE
+# VISTA 5: ARQUITECTURA Y CIENCIA ABIERTA (RADIOGRAFÍA VIVA)
 # =====================================================================
-elif vista == "Acerca del Observatorio":
-    st.title("🔭 Estación Magallanes")
-    st.subheader("Laboratorio de Astrofísica y Ciencia Ciudadana")
+elif vista == "Arquitectura y Ciencia Abierta":
+    st.title("🔭 Arquitectura y Ciencia Abierta")
+    st.markdown(
+        "**Estación Magallanes** es un nodo independiente de monitoreo astrofísico y ciencia ciudadana que opera de manera "
+        "automatizada desde **Punta Arenas, Chile (53° 09' S, 70° 54' W)**. Su propósito es transformar corrientes de alertas "
+        "de grandes sondeos internacionales en expedientes verificados, cartas ópticas y telemetría abierta para investigadores, "
+        "observadores aficionados y público general."
+    )
+
+    # ----- RADIOGRAFÍA VIVA DEL CATÁLOGO ACUMULADO -----
+    st.subheader("📊 Radiografía Viva del Catálogo Histórico")
+
+    total_hist = len(catalogo_datos)
+    total_tns_hist = sum(1 for e in catalogo_datos if e.get("survey") == "TNS_GLOBAL" and e.get("tipo") == "supernova")
+    total_obs_sur = sum(
+        1
+        for e in catalogo_datos
+        if e.get("dec") is not None and float(e["dec"]) <= DEC_LIMITE_NORTE_PA
+    )
+    pct_sur = (100.0 * total_obs_sur / total_hist) if total_hist > 0 else 0.0
+
+    fechas_validas = [e["_fecha_local"] for e in catalogo_datos if e.get("_fecha_local") is not None]
+    rango_hist = (
+        f"{min(fechas_validas).strftime('%Y-%m-%d')} → {max(fechas_validas).strftime('%Y-%m-%d')}"
+        if fechas_validas
+        else "Sin datos"
+    )
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Eventos Registrados", f"{total_hist:,}".replace(",", "."), "Catálogo maestro acumulado")
+    m2.metric("Supernovas Confirmadas", f"{total_tns_hist:,}".replace(",", "."), "Validadas en TNS / IAU")
+    m3.metric("Observables desde Magallanes", f"{pct_sur:.1f}%", f"{total_obs_sur:,} eventos (Dec ≤ +36.85°)".replace(",", "."))
+    m4.metric("Cobertura Temporal", f"{len(set(fechas_validas))} días", rango_hist)
+
+    if total_hist > 0:
+        col_g1, col_g2 = st.columns([1.25, 1])
+
+        conteo_clases = {}
+        for e in catalogo_datos:
+            et = e.get("_cat_mapa") or "Otros"
+            conteo_clases[et] = conteo_clases.get(et, 0) + 1
+        clases_ord = sorted(conteo_clases.items(), key=lambda x: x[1])
+
+        fig_clases = go.Figure(
+            go.Bar(
+                x=[v for _, v in clases_ord],
+                y=[k for k, _ in clases_ord],
+                orientation="h",
+                marker=dict(
+                    color=[CONFIG_CATEGORIAS_MAPA.get(k, {}).get("color", "#38bdf8") for k, _ in clases_ord],
+                    line=dict(color="#090c12", width=1),
+                ),
+                text=[f"{v:,}".replace(",", ".") for _, v in clases_ord],
+                textposition="outside",
+            )
+        )
+        fig_clases.update_layout(
+            title="Distribución Acumulada por Fenómeno",
+            plot_bgcolor="#0e1420",
+            paper_bgcolor="#0e1420",
+            font=dict(color="#dbe4ee", size=13),
+            height=330,
+            margin=dict(l=20, r=45, t=48, b=30),
+            xaxis=dict(gridcolor="rgba(255,255,255,0.08)", title="Cantidad de eventos"),
+            yaxis=dict(gridcolor="rgba(255,255,255,0.04)"),
+        )
+        col_g1.plotly_chart(fig_clases, use_container_width=True)
+
+        conteo_redes = {}
+        for e in catalogo_datos:
+            r = str(e.get("survey", "OTRA"))
+            conteo_redes[r] = conteo_redes.get(r, 0) + 1
+        redes_ord = sorted(conteo_redes.items(), key=lambda x: x[1], reverse=True)
+        colores_redes = {"ZTF": "#00e5ff", "LSST": "#ff2a9d", "TNS_GLOBAL": "#22c55e"}
+
+        fig_redes = go.Figure(
+            go.Pie(
+                labels=[k for k, _ in redes_ord],
+                values=[v for _, v in redes_ord],
+                hole=0.52,
+                marker=dict(colors=[colores_redes.get(k, "#94a3b8") for k, _ in redes_ord]),
+                textinfo="label+percent",
+            )
+        )
+        fig_redes.update_layout(
+            title="Participación por Red de Origen",
+            plot_bgcolor="#0e1420",
+            paper_bgcolor="#0e1420",
+            font=dict(color="#dbe4ee", size=13),
+            height=330,
+            margin=dict(l=20, r=20, t=48, b=20),
+            showlegend=False,
+        )
+        col_g2.plotly_chart(fig_redes, use_container_width=True)
+
     st.divider()
 
-    st.header("Explorando el Universo Dinámico desde el Fin del Mundo")
+    # ----- ARQUITECTURA OPERATIVA REAL -----
+    st.subheader("⚙️ Arquitectura del Flujo Operativo")
     st.markdown(
         """
-    La **Estación Magallanes** es un nodo de investigación independiente y de ciencia ciudadana astrofísica. Operando ininterrumpidamente desde Punta Arenas, en la Patagonia Chilena, nuestro objetivo es transformar inmensos volúmenes de datos crudos en información a disposición de toda la comunidad.
-    
-    Nuestro motor principal es un algoritmo de minería de datos que actúa como un **Broker Astrofísico local**. Integrando modelos de Inteligencia Artificial de frontera (como ALeRCE), procesamos "ríos de datos" masivos para interceptar alertas astronómicas en tiempo real, cazando eventos cósmicos catastróficos y transitorios milisegundos después de ser detectados, antes de que se desvanezcan en el cielo nocturno.
-    """
+        <div class="em-pipeline">
+          <div class="em-stage">
+            <div class="em-stage-num">ETAPA 1</div>
+            <div class="em-stage-title">Sondeos Globales</div>
+            <div class="em-stage-desc">Consulta automatizada hora a hora sobre alertas de <strong>ZTF</strong> (hemisferio norte), <strong>Vera C. Rubin / LSST</strong> (hemisferio sur) y confirmaciones oficiales <strong>TNS / IAU</strong>.</div>
+          </div>
+          <div class="em-stage">
+            <div class="em-stage-num">ETAPA 2</div>
+            <div class="em-stage-title">Tamizaje en Memoria</div>
+            <div class="em-stage-desc">El motor <code>hunter.py</code> filtra en memoria los objetos ya evaluados para procesar únicamente eventos nuevos o reclasificados sin sobrecargar las redes externas.</div>
+          </div>
+          <div class="em-stage">
+            <div class="em-stage-num">ETAPA 3</div>
+            <div class="em-stage-title">IA y Cinética</div>
+            <div class="em-stage-desc">Integración con el clasificador chileno <strong>ALeRCE</strong>, evaluación de cinética de curva de luz, cálculo de distancia cosmológica y análisis espectroscópico cuando existe información disponible.</div>
+          </div>
+          <div class="em-stage">
+            <div class="em-stage-num">ETAPA 4</div>
+            <div class="em-stage-title">Escudo TNS</div>
+            <div class="em-stage-desc">Verificación cruzada automática contra registros oficiales de la IAU para impedir alertas duplicadas y proteger el rigor técnico de los borradores comunitarios (ATel / AAVSO).</div>
+          </div>
+          <div class="em-stage">
+            <div class="em-stage-num">ETAPA 5</div>
+            <div class="em-stage-title">Difusión Abierta</div>
+            <div class="em-stage-desc">Generación de circulares técnicas, cartas ópticas <strong>DSS2</strong>, cálculo de observabilidad para Magallanes y publicación continua en el visor interactivo <strong>Aladin Lite v3</strong>.</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
+
     st.divider()
 
-    st.header("Nuestros Objetivos Científicos")
-    st.markdown(
-        """
-- **Física Estelar y Habitabilidad Exoplanetaria:** Monitoreamos las llamaradas magnéticas extremas (*Flares*) en estrellas Enanas Rojas (Tipo M). Analizamos en tiempo real cómo estas violentas inyecciones de radiación UV impactan la atmósfera, viabilidad y habitabilidad de los sistemas exoplanetarios confirmados que orbitan estos soles.
-- **Evolución y Destrucción Estelar Masiva:** El laboratorio automatizado rastrea y procesa sin descanso alertas de Supernovas (Colapso de núcleo y termonucleares) y Variables Cataclísmicas. Para garantizar la máxima precisión, cruzamos nuestra telemetría extragaláctica directamente con el Servidor de Nombres de Transitorios (TNS), aportando al seguimiento de eventos que actúan como "candelas estándar" para medir la expansión del universo.
-- **Astrofísica de Altas Energías (Agujeros Negros Supermasivos):** Monitoreamos los confines del universo observable detectando variabilidad en Núcleos Galácticos Activos (AGN). Nuestro algoritmo aísla y clasifica Cuásares hiperluminosos y Blazares, eventos extremos donde agujeros negros supermasivos devoran materia y emiten chorros de radiación relativista que apuntan directamente hacia la Tierra.
-- **Democratización de Datos y Ciencia Ciudadana:** Más allá de la observación pura, nuestro objetivo es actuar como un **Broker Astrofísico local**. Utilizamos Inteligencia Artificial para filtrar el "ruido cósmico", transformando terabytes de datos crudos de observatorios profesionales en conocimiento accesible para astrónomos aficionados, educadores y la comunidad científica independiente.
-    """
-    )
-    st.divider()
+    # ----- GUÍA TAXONÓMICA ÚNICA -----
+    st.subheader("📖 Guía Taxonómica de Fenómenos Monitoreados")
+    t1, t2, t3 = st.columns(3)
 
-    st.header("Arquitectura del Flujo de Datos")
-    st.markdown(
-        "Nuestros radares barren las corrientes de alertas de las instituciones más prestigiosas del mundo, conectándonos directamente a los grandes sondeos para democratizar el seguimiento astronómico:"
-    )
-    st.markdown(
-        """
-- **Zwicky Transient Facility (ZTF):** Captura de explosiones en el hemisferio norte (Palomar, California).
-- **ALeRCE:** Nuestra principal red neuronal de clasificación predictiva, desarrollada en Chile.
-- **Transient Name Server (TNS) / IAU:** Nuestro radar global oficial de descubrimientos de supernovas.
-- **Observatorio Vera C. Rubin (LSST):** En preparación para el aluvión de datos astronómicos más grande de la historia humana (Cerro Pachón, Chile).
-    """
-    )
-    st.info(
-        "*Este sistema de automatización de código abierto fue construido para tender un puente sólido entre la ciencia de frontera y la observación independiente. Si deseas integrar nuestra telemetría a tu observatorio o colaborar en el análisis espectroscópico de nuestros candidatos, la puerta está abierta.*"
-    )
-    st.divider()
-
-    st.header("Glosario Taxonómico: Clasificación de Alertas")
-    st.markdown(
-        "Los eventos que detectamos siguen una clasificación oficial. Aquí detallamos cada categoría para que puedas interpretar nuestra telemetría de forma independiente:"
-    )
-
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        st.subheader("Eventos Estelares")
+    with t1:
         st.markdown(
             """
-- **Mdwarf-flare (Llamarada de Enana Roja):** Eventos de extrema inestabilidad magnética en estrellas de baja masa (Tipo M). Son el objetivo principal de la Estación Magallanes para estudiar el impacto de la radiación UV en posibles exoplanetas.
-- **CV / Nova (Variable Cataclísmica):** Un sistema estelar binario donde una enana blanca "roba" material de una estrella compañera, generando explosiones termonucleares periódicas **en su superficie sin destruir la estrella.**
-- **VS (Variable Star):** Clasificación genérica para cualquier tipo de fluctuación lumínica de origen estelar (utilizado en sondeos iniciales).
-        """
+            <div class="em-tax-card">
+              <h4>🌟 Eventos Estelares</h4>
+              <p><strong>Nova / Variable Cataclísmica (CV):</strong> Sistema binario donde una enana blanca acumula gas de su compañera y produce erupciones termonucleares periódicas en su superficie sin destruirse.</p>
+              <p><strong>Flare VIP (Enana Roja):</strong> Llamarada magnética extrema en estrellas de baja masa (tipo M), clave para evaluar la radiación recibida por eventuales exoplanetas cercanos.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-    with col2:
-        st.subheader("Eventos Extragalácticos")
+
+    with t2:
         st.markdown(
             """
-- **SN Ia (Supernova Tipo Ia):** La explosión termonuclear completa de una enana blanca. Son fundamentales en cosmología como "candelas estándar" para medir la expansión del universo.
-- **SN II / SN Ibc (Supernovas de Colapso de Núcleo):** La muerte violenta de estrellas supermasivas que agotan su combustible, colapsando bajo su propia gravedad.
-- **SLSN (Supernova Superluminosa):** Explosiones estelares extremadamente raras y energéticas, hasta 100 veces más brillantes que una supernova normal.
-- **TDE (Tidal Disruption Event):** Evento donde un agujero negro supermasivo destroza y devora una estrella por fuerzas de marea.
-        """
+            <div class="em-tax-card">
+              <h4>💥 Explosiones Extragalácticas</h4>
+              <p><strong>Supernova (SN Ia / SN II / SN Ibc):</strong> Destrucción explosiva de una estrella por detonación termonuclear de una enana blanca o por colapso gravitacional de una estrella masiva.</p>
+              <p><strong>Disrupción de Marea (TDE):</strong> Destrucción de una estrella al cruzar demasiado cerca del horizonte de eventos de un agujero negro supermasivo.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-    with col3:
-        st.subheader("Núcleos Galácticos Activos")
+
+    with t3:
         st.markdown(
             """
-- **AGN / QSO (Cuásar):** Un núcleo galáctico extremadamente luminoso impulsado por un agujero negro supermasivo devorando materia.
-- **Blazar:** Un tipo de cuásar cuyo chorro de radiación relativista apunta directamente hacia la Tierra.
-        """
+            <div class="em-tax-card">
+              <h4>🕳️ Núcleos Galácticos Activos</h4>
+              <p><strong>AGN / Cuásar:</strong> Región central extremadamente luminosa de una galaxia alimentada por la caída de materia hacia un agujero negro supermasivo.</p>
+              <p><strong>Blazar:</strong> Núcleo galáctico activo cuyo chorro relativista apunta casi en dirección a la Tierra, generando variaciones rápidas y energéticas.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
     st.divider()
 
-    col_foot1, col_foot2 = st.columns(2)
+    col_foot1, col_foot2 = st.columns([1.4, 1])
     with col_foot1:
-        st.markdown("**Estación Magallanes | Punta Arenas, Chile** (53° 09' S, 70° 54' W)")
-        st.markdown("Contacto: contacto@estacionmagallanes.org")
+        st.markdown("**Estación Magallanes · Punta Arenas, Chile** (`53° 09' S, 70° 54' W`)")
+        st.markdown("Contacto científico y divulgación: `contacto@estacionmagallanes.org`")
     with col_foot2:
         st.link_button(
-            "💻 Ver Repositorio en GitHub",
+            "💻 Repositorio Abierto en GitHub",
             "https://github.com/Edgardo-Casanova/estacion-magallanes",
             use_container_width=True,
         )
         st.link_button(
-            "🌐 Visitar Sitio Web Oficial",
+            "🌐 Portal Web Estación Magallanes",
             "https://www.estacionmagallanes.org",
             use_container_width=True,
         )
