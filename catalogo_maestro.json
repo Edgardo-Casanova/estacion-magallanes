@@ -914,13 +914,13 @@
     },
     {
         "oid": "ZTF19abegshb",
-        "ra": 37.07899347240392,
-        "dec": 22.596414947928515,
+        "ra": 37.07899365801704,
+        "dec": 22.596413366709367,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61369.29895830015,
+        "mjd_deteccion": 61373.2589699002,
         "img_url": "data/curva_luz_ZTF19abegshb.png"
     },
     {
@@ -11265,13 +11265,13 @@
     },
     {
         "oid": "ZTF18adomypa",
-        "ra": 36.72749873265752,
-        "dec": 23.799665729801358,
+        "ra": 36.72749921618908,
+        "dec": 23.799665404404507,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61369.29895830015,
+        "mjd_deteccion": 61373.2589699002,
         "img_url": "data/curva_luz_ZTF18adomypa.png"
     },
     {
@@ -62107,13 +62107,13 @@
     },
     {
         "oid": "ZTF17aabvinb",
-        "ra": 39.4683461529451,
-        "dec": 28.80249560957337,
+        "ra": 39.46834595053845,
+        "dec": 28.8024953413546,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61369.29895830015,
+        "mjd_deteccion": 61373.2589699002,
         "img_url": "data/curva_luz_ZTF17aabvinb.png"
     },
     {
@@ -138653,5 +138653,27 @@
         "vip": false,
         "mjd_deteccion": 61371.22437500022,
         "img_url": "data/curva_luz_SN_2026ajdq.png"
+    },
+    {
+        "oid": "SN 2021yaz",
+        "ra": 37.654249021527505,
+        "dec": 25.435376547907108,
+        "tipo": "agn",
+        "survey": "TNS_GLOBAL",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta) [Interceptado por TNS]",
+        "vip": false,
+        "mjd_deteccion": 61373.2589699002,
+        "img_url": "data/curva_luz_SN_2021yaz.png"
+    },
+    {
+        "oid": "SN 2026akoc",
+        "ra": 206.308654,
+        "dec": 47.863817,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ia",
+        "vip": false,
+        "mjd_deteccion": 61373.231400462966,
+        "img_url": "data/curva_luz_SN_2026akoc.png"
     }
 ]
