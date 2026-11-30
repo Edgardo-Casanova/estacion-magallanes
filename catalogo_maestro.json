@@ -59555,13 +59555,13 @@
     },
     {
         "oid": "171167586545303617",
-        "ra": 52.13089405061902,
-        "dec": -28.880508605279537,
+        "ra": 52.13089294934948,
+        "dec": -28.88050687600912,
         "tipo": "supernova",
         "survey": "LSST",
         "analisis": "Candidata (Esperando confirmación TNS)",
         "vip": false,
-        "mjd_deteccion": 61358.27535109078,
+        "mjd_deteccion": 61374.22702557257,
         "img_url": "data/curva_luz_171167586545303617.png"
     },
     {
@@ -59808,13 +59808,13 @@
     },
     {
         "oid": "313967751882342463",
-        "ra": 52.212576299012774,
-        "dec": -28.820346871040993,
+        "ra": 52.21257508847343,
+        "dec": -28.8203468734805,
         "tipo": "nova",
         "survey": "LSST",
         "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
         "vip": false,
-        "mjd_deteccion": 61358.27535109078,
+        "mjd_deteccion": 61374.22702557257,
         "img_url": "data/curva_luz_313967751882342463.png"
     },
     {
@@ -60336,13 +60336,13 @@
     },
     {
         "oid": "171167586555265036",
-        "ra": 54.086341747003615,
-        "dec": -28.405188048457003,
-        "tipo": "blazar",
+        "ra": 54.086350746333,
+        "dec": -28.405203946743175,
+        "tipo": "agn",
         "survey": "LSST",
-        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61349.11168920368,
+        "mjd_deteccion": 61374.22714011749,
         "img_url": "data/curva_luz_171167586555265036.png"
     },
     {
@@ -141106,5 +141106,27 @@
         "vip": false,
         "mjd_deteccion": 61235.41427825198,
         "img_url": "data/curva_luz_313756671688048816.png"
+    },
+    {
+        "oid": "314002968326701281",
+        "ra": 53.26462633557784,
+        "dec": -28.969755346387547,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "mjd_deteccion": 61374.224747680244,
+        "img_url": "data/curva_luz_314002968326701281.png"
+    },
+    {
+        "oid": "171194008113512572",
+        "ra": 53.27737174644612,
+        "dec": -28.92652229619899,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "mjd_deteccion": 61374.224747680244,
+        "img_url": "data/curva_luz_171194008113512572.png"
     }
 ]
