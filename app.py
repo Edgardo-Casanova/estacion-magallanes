@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : app.py (Centro de Operaciones, Ciencia Abierta y Telemetría)
-VERSIÓN    : 24.2 (ENLACE DIRECTO ?oid= + FUENTE DINÁMICA + 5 VISTAS)
+VERSIÓN    : 25.0 (CLASIFICACIÓN ÚNICA, EXPEDIENTE ANCHO COMPLETO Y FICHA JSON)
 =============================================================================
 """
 
@@ -133,8 +133,10 @@ st.markdown(
         font-weight: 600;
         color: #e2e8f0;
     }}
-    .em-pill-ok {{ border-color: rgba(34, 197, 94, 0.55); }}
-    .em-pill-err {{ border-color: rgba(239, 68, 68, 0.65); }}
+    .em-pill-ok {{ border-color: rgba(34, 197, 94, 0.55); color: #86efac; }}
+    .em-pill-err {{ border-color: rgba(239, 68, 68, 0.65); color: #fca5a5; }}
+    .em-pill-vip {{ border-color: rgba(255, 42, 157, 0.65); color: #ff85c8; background: rgba(255, 42, 157, 0.12); }}
+    .em-pill-warn {{ border-color: rgba(250, 204, 21, 0.55); color: #fde047; }}
     .em-pill-time {{
         border-color: rgba(0, 229, 255, 0.45);
         color: #7eeeff;
@@ -177,7 +179,7 @@ st.markdown(
         border-left: 4px solid #00e5ff;
         border-radius: 10px;
         padding: 14px 18px;
-        margin: 10px 0 16px 0;
+        margin: 10px 0 14px 0;
         font-size: 1rem;
         line-height: 1.58;
         color: #e6f0fa;
@@ -189,6 +191,71 @@ st.markdown(
         letter-spacing: 0.07em;
         color: #67e8f9;
         margin-bottom: 4px;
+    }}
+    .em-ficha-panel {{
+        background: #0f1623;
+        border: 1px solid #223047;
+        border-radius: 10px;
+        padding: 15px 18px;
+        height: 100%;
+        margin-bottom: 12px;
+    }}
+    .em-ficha-panel h4 {{
+        margin: 0 0 10px 0;
+        font-size: 1rem !important;
+        color: #7eeeff !important;
+        border-bottom: 1px solid #1e2d44;
+        padding-bottom: 6px;
+    }}
+    .em-kv-grid {{
+        display: grid;
+        grid-template-columns: minmax(135px, 42%) 1fr;
+        gap: 6px 12px;
+        font-size: 0.92rem;
+        line-height: 1.42;
+    }}
+    .em-kv-k {{
+        color: #94a3b8;
+        font-weight: 600;
+    }}
+    .em-kv-v {{
+        color: #f1f5f9;
+        overflow-wrap: anywhere;
+    }}
+    .em-tag-row {{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+    }}
+    .em-tag-em {{
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        background: rgba(255, 92, 92, 0.14);
+        border: 1px solid rgba(255, 92, 92, 0.55);
+        color: #ff9999;
+    }}
+    .em-tag-abs {{
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        background: rgba(245, 176, 65, 0.14);
+        border: 1px solid rgba(245, 176, 65, 0.55);
+        color: #fcd34d;
+    }}
+    .em-tag-exp {{
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        background: rgba(148, 163, 184, 0.10);
+        border: 1px solid rgba(148, 163, 184, 0.32);
+        color: #94a3b8;
     }}
     .em-pipeline {{
         display: grid;
@@ -225,14 +292,14 @@ st.markdown(
         color: #9fb0c7;
         line-height: 1.45;
     }}
-    .em-tax-card {{
+    .em-cat-card {{
         background: #101724;
         border: 1px solid #223047;
         border-radius: 10px;
         padding: 16px 18px;
         height: 100%;
     }}
-    .em-tax-card h4 {{
+    .em-cat-card h4 {{
         margin-top: 0;
         color: #7eeeff !important;
         border-bottom: 1px solid #1e2d44;
@@ -245,7 +312,7 @@ st.markdown(
 )
 
 # =====================================================================
-# CONSTANTES ASTROFÍSICAS, GEOGRÁFICAS Y RUTAS HIPS DIRECTAS
+# CONSTANTES ASTROFÍSICAS, GEOGRÁFICAS Y CLASIFICACIÓN CANÓNICA ÚNICA
 # =====================================================================
 EPOCA_MJD = datetime(1858, 11, 17, tzinfo=timezone.utc)
 LAT_PUNTA_ARENAS = -53.1500   # 53° 09' S
@@ -274,15 +341,94 @@ VISTAS_CON_FILTROS = {
 
 MODOS_TEMPORALES = ["Día específico", "Rango de fechas", "Todo el historial"]
 
+# Fuente única de verdad para tarjetas, selectores y capas del mapa
+DEFINICION_CATEGORIAS = {
+    "SN_TNS": {
+        "ui": "✅ Supernovas Confirmadas (TNS)",
+        "mapa": "Confirmada TNS",
+        "color": "#00FF00",
+        "symbol": "star-diamond",
+        "aladin_shape": "rhomb",
+        "aladin_size": 13,
+    },
+    "CANDIDATA": {
+        "ui": "🚨 Supernovas Candidatas (ZTF/LSST)",
+        "mapa": "Candidata",
+        "color": "#FF3333",
+        "symbol": "cross",
+        "aladin_shape": "plus",
+        "aladin_size": 15,
+    },
+    "TDE": {
+        "ui": "🌀 Agujeros Negros (TDE)",
+        "mapa": "Agujero Negro (TDE)",
+        "color": "#FFD700",
+        "symbol": "x",
+        "aladin_shape": "cross",
+        "aladin_size": 15,
+    },
+    "NOVA": {
+        "ui": "💥 Novas / Cataclísmicas",
+        "mapa": "Nova / Cataclísmica",
+        "color": "#00BFFF",
+        "symbol": "star",
+        "aladin_shape": "circle",
+        "aladin_size": 10,
+    },
+    "BLAZAR": {
+        "ui": "🚀 Blazares",
+        "mapa": "Blazar (Chorro)",
+        "color": "#FF00FF",
+        "symbol": "triangle-down",
+        "aladin_shape": "triangle",
+        "aladin_size": 12,
+    },
+    "AGN": {
+        "ui": "🕳️ AGN (Cuásar)",
+        "mapa": "AGN (Cuásar)",
+        "color": "#FF9900",
+        "symbol": "triangle-up",
+        "aladin_shape": "square",
+        "aladin_size": 10,
+    },
+    "FLARE": {
+        "ui": "🔥 Flares Estelares",
+        "mapa": "Flare Estelar",
+        "color": "#FF0055",
+        "symbol": "hexagon",
+        "aladin_shape": "rhomb",
+        "aladin_size": 14,
+    },
+    "OTROS": {
+        "ui": "⚠️ Otros / Revisar",
+        "mapa": "Otros / Revisar",
+        "color": "#94A3B8",
+        "symbol": "circle-open",
+        "aladin_shape": "circle",
+        "aladin_size": 10,
+    },
+}
+
+ORDEN_CAPAS_MAPA = [
+    "SN_TNS",
+    "CANDIDATA",
+    "BLAZAR",
+    "AGN",
+    "TDE",
+    "NOVA",
+    "FLARE",
+    "OTROS",
+]
+
 OPCIONES_TIPO = [
     "👁️ Todos los tipos",
-    "✅ Supernovas Confirmadas (TNS)",
-    "🚨 Supernovas Candidatas (ZTF/LSST)",
-    "🌀 Agujeros Negros (TDE)",
-    "💥 Novas / Cataclísmicas",
-    "🚀 Blazares",
-    "🕳️ AGN (Cuásar)",
-    "🔥 Flares VIP",
+    DEFINICION_CATEGORIAS["SN_TNS"]["ui"],
+    DEFINICION_CATEGORIAS["CANDIDATA"]["ui"],
+    DEFINICION_CATEGORIAS["TDE"]["ui"],
+    DEFINICION_CATEGORIAS["NOVA"]["ui"],
+    DEFINICION_CATEGORIAS["BLAZAR"]["ui"],
+    DEFINICION_CATEGORIAS["AGN"]["ui"],
+    DEFINICION_CATEGORIAS["FLARE"]["ui"],
 ]
 
 OPCIONES_RED = [
@@ -292,15 +438,31 @@ OPCIONES_RED = [
     "ZTF",
 ]
 
-CONFIG_CATEGORIAS_MAPA = {
-    "Confirmada TNS": {"color": "#00FF00", "symbol": "star-diamond", "aladin_shape": "rhomb", "aladin_size": 13},
-    "Candidata": {"color": "#FF3333", "symbol": "cross", "aladin_shape": "plus", "aladin_size": 15},
-    "Blazar (Chorro)": {"color": "#FF00FF", "symbol": "triangle-down", "aladin_shape": "triangle", "aladin_size": 12},
-    "AGN (Cuásar)": {"color": "#FF9900", "symbol": "triangle-up", "aladin_shape": "square", "aladin_size": 10},
-    "Agujero Negro (TDE)": {"color": "#FFD700", "symbol": "x", "aladin_shape": "cross", "aladin_size": 15},
-    "Nova / Cataclísmica": {"color": "#00BFFF", "symbol": "star", "aladin_shape": "circle", "aladin_size": 10},
-    "Flare (Enana M VIP)": {"color": "#FF0055", "symbol": "hexagon", "aladin_shape": "rhomb", "aladin_size": 14},
-}
+
+def clasificar_evento_canonico(ev):
+    """
+    Fuente única de verdad: asigna a cada evento exactamente una categoría
+    canónica. Garantiza prioridad de TDE antes de Supernovas TNS y agrupa
+    todos los eventos flare en FLARE (Opción A).
+    """
+    t = str(ev.get("tipo", "")).lower().strip()
+    survey = str(ev.get("survey", "")).strip()
+
+    if t == "tde":
+        return "TDE"
+    if t == "nova":
+        return "NOVA"
+    if t == "blazar":
+        return "BLAZAR"
+    if t == "agn":
+        return "AGN"
+    if t == "flare":
+        return "FLARE"
+    if t == "supernova" and survey == "TNS_GLOBAL":
+        return "SN_TNS"
+    if t == "supernova":
+        return "CANDIDATA"
+    return "OTROS"
 
 
 # =====================================================================
@@ -383,7 +545,7 @@ def calcular_observabilidad_magallanes(ra_deg, dec_deg, ahora_utc=None):
 
     cardinal = azimut_a_cardinal(az_deg)
     sobre_horizonte = alt_deg > 0.0
-    estado_alt = "Sobre horiz." if sobre_horizonte else "Bajo horiz."
+    estado_alt = "Sobre horizonte" if sobre_horizonte else "Bajo horizonte"
 
     alt_max = 90.0 - abs(LAT_PUNTA_ARENAS - dec_deg)
     alt_min = math.degrees(math.asin(max(-1.0, min(1.0, -math.cos(phi + dec)))))
@@ -420,11 +582,11 @@ def calcular_observabilidad_magallanes(ra_deg, dec_deg, ahora_utc=None):
         else:
             dir_culm = "Sur"
 
-        transito_detalle = f"Local · Hacia el {dir_culm}"
+        transito_detalle = f"Hora local · Hacia el {dir_culm}"
         alt_max_str = f"{alt_max:.1f}°"
         if alt_max > 5.0:
             masa_aire_num = 1.0 / math.sin(math.radians(alt_max))
-            masa_aire = f"X = {masa_aire_num:.2f}"
+            masa_aire = f"Masa de aire X = {masa_aire_num:.2f}"
         else:
             masa_aire = "Muy baja (<5°)"
 
@@ -450,10 +612,8 @@ def calcular_observabilidad_magallanes(ra_deg, dec_deg, ahora_utc=None):
 
 def renderizar_mapa_universo_aladin(capas_aladin, altura_px=640):
     """
-    Mapa interactivo de todo el cielo en Aladin Lite v3 con:
-    - URLs HiPS directas (sin dependencia de MocServer).
-    - Leyenda con iconos SVG idénticos a la simbología del mapa y activación por clic.
-    - Ficha técnica flotante en modo oscuro.
+    Mapa interactivo de todo el cielo en Aladin Lite v3 con URLs HiPS directas,
+    leyenda interactiva por categoría y ficha flotante en modo oscuro.
     """
     capas_json = json.dumps(capas_aladin, ensure_ascii=False).replace("</", "<\\/")
     altura_mapa = altura_px - 96
@@ -850,7 +1010,7 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=640):
               const fuentes = capa.eventos.map(ev => A.source(ev.ra, ev.dec, {
                 oid: ev.oid,
                 survey: ev.survey,
-                categoria: capa.nombre,
+                categoria: capa.nombre + (ev.vip ? ' · VIP (Exoplanetas)' : ''),
                 color: capa.color,
                 shape: capa.shape,
                 analisis: ev.analisis,
@@ -938,7 +1098,7 @@ def renderizar_mapa_universo_aladin(capas_aladin, altura_px=640):
     components.html(html_final, height=altura_px)
 
 
-def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=470):
+def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=540):
     """
     Incrustación interactiva de Aladin Lite v3 para un objeto individual
     con URLs HiPS directas, retícula cian y círculo hueco de 15".
@@ -1075,14 +1235,28 @@ def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=470):
 
 
 # =====================================================================
-# LECTURA LOCAL, CLASIFICACIÓN Y SÍNTESIS EN LENGUAJE CLARO
+# LECTURA DE CATÁLOGO, FICHAS JSON Y COMPATIBILIDAD RETROACTIVA (.TXT)
 # =====================================================================
+def sanitizar_oid(oid):
+    return str(oid).strip().replace(" ", "_").replace("/", "-")
+
+
 def mjd_a_local(mjd_val):
     if mjd_val is None:
         return None
     try:
         dt_utc = EPOCA_MJD + timedelta(days=float(mjd_val))
         return (dt_utc - timedelta(hours=3)).replace(tzinfo=None)
+    except Exception:
+        return None
+
+
+def mjd_a_utc_str(mjd_val):
+    if mjd_val is None:
+        return None
+    try:
+        dt_utc = EPOCA_MJD + timedelta(days=float(mjd_val))
+        return dt_utc.strftime("%Y-%m-%d %H:%M UTC")
     except Exception:
         return None
 
@@ -1096,48 +1270,213 @@ def limpiar_analisis_evento(ev):
     return raw
 
 
-def clasificar_categoria_ui(ev):
-    t = str(ev.get("tipo", "")).lower().strip()
-    survey = str(ev.get("survey", "")).strip()
-    vip = bool(ev.get("vip", False))
-
-    if t == "tde":
-        return "🌀 Agujeros Negros (TDE)"
-    if t == "nova":
-        return "💥 Novas / Cataclísmicas"
-    if t == "blazar":
-        return "🚀 Blazares"
-    if t == "agn":
-        return "🕳️ AGN (Cuásar)"
-    if t == "flare":
-        return "🔥 Flares VIP" if vip else None
-    if t == "supernova" and survey == "TNS_GLOBAL":
-        return "✅ Supernovas Confirmadas (TNS)"
-    if t == "supernova":
-        return "🚨 Supernovas Candidatas (ZTF/LSST)"
+@st.cache_data(ttl=300)
+def leer_archivo_texto(ruta):
+    if os.path.exists(ruta):
+        try:
+            with open(ruta, "r", encoding="utf-8") as f:
+                return f.read()
+        except Exception:
+            pass
     return None
 
 
-def clasificar_categoria_mapa(ev):
-    t = str(ev.get("tipo", "")).lower().strip()
-    survey = str(ev.get("survey", "")).strip()
-    vip = bool(ev.get("vip", False))
-
-    if t == "tde":
-        return "Agujero Negro (TDE)"
-    if t == "nova":
-        return "Nova / Cataclísmica"
-    if t == "blazar":
-        return "Blazar (Chorro)"
-    if t == "agn":
-        return "AGN (Cuásar)"
-    if t == "flare":
-        return "Flare (Enana M VIP)" if vip else None
-    if t == "supernova" and survey == "TNS_GLOBAL":
-        return "Confirmada TNS"
-    if t == "supernova":
-        return "Candidata"
+@st.cache_data(ttl=300)
+def leer_archivo_json(ruta):
+    if os.path.exists(ruta):
+        try:
+            with open(ruta, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
     return None
+
+
+def _parsear_float_seguro(texto):
+    if texto is None:
+        return None
+    m = re.search(r"-?\d+(?:\.\d+)?", str(texto))
+    if not m:
+        return None
+    try:
+        return float(m.group(0))
+    except ValueError:
+        return None
+
+
+def _construir_ficha_desde_txt(ev, cont_circ):
+    """
+    Reconstruye una Ficha Técnica estructurada a partir de una circular
+    histórica (.txt) para ofrecer una interfaz unificada y limpia sin
+    necesidad de mostrar bloques de texto plano.
+    """
+    oid = str(ev.get("oid", ""))
+    survey = str(ev.get("survey", ""))
+    tipo = str(ev.get("tipo", "")).lower().strip()
+
+    def buscar_campo(patron):
+        m = re.search(patron, cont_circ, re.MULTILINE)
+        return m.group(1).strip() if m else None
+
+    escudo_nom = buscar_campo(r"Nombre Oficial Asignado\s*:\s*(.*)")
+    url_tns = buscar_campo(r"(https://www\.wis-tns\.org/object/[^\s]+)")
+    if not url_tns and survey == "TNS_GLOBAL":
+        cod = oid.strip().split()[-1]
+        url_tns = f"https://www.wis-tns.org/object/{cod}"
+
+    fecha_desc = buscar_campo(r"Fecha Descubrimiento\s*:\s*(.*)")
+    fecha_mod = buscar_campo(r"Actualización TNS\s*:\s*(.*)")
+    mjd_txt = _parsear_float_seguro(buscar_campo(r"MJD ÚLTIMA DETEC\.\s*:\s*(.*)"))
+
+    clase_ia_raw = buscar_campo(r"CLASE IA \(ALeRCE\)\s*:\s*(.*)")
+    clase_ia, prob_ia = None, None
+    if clase_ia_raw:
+        m_ia = re.match(r"([^\(]+?)(?:\s*\(Confianza:\s*([0-9.]+)%\))?$", clase_ia_raw)
+        if m_ia:
+            clase_ia = m_ia.group(1).strip()
+            if m_ia.group(2):
+                prob_ia = round(float(m_ia.group(2)) / 100.0, 4)
+
+    reclasif = buscar_campo(r"RECLASIFICACIÓN\s*:\s*(.*)")
+    edad_dias = _parsear_float_seguro(buscar_campo(r"EDAD HISTÓRICA\s*:\s*(.*)"))
+    salto_mag = _parsear_float_seguro(buscar_campo(r"SALTO LUMINOSIDAD\s*:\s*(.*)"))
+    tasa_hist = _parsear_float_seguro(buscar_campo(r"TASA ACEL\. HISTÓRICA\s*:\s*(.*)"))
+    tasa_rec = _parsear_float_seguro(buscar_campo(r"TASA ACEL\. RECIENTE\s*:\s*(.*)"))
+    red_desc = buscar_campo(r"Red de Descubrimiento\s*:\s*(.*)")
+
+    galaxia = buscar_campo(r"OBJETO CENTRAL / ANFITRIONA\s*:\s*(.*)")
+    z_raw = buscar_campo(r"REDSHIFT \(z\)\s*:\s*(.*)")
+    if not z_raw:
+        m_zt = re.search(r"z = ([^\)]+)\)", cont_circ)
+        if m_zt:
+            z_raw = m_zt.group(1).strip()
+    z_val = None
+    if z_raw and "desconocido" not in z_raw.lower() and "none" not in z_raw.lower():
+        z_val = _parsear_float_seguro(z_raw)
+
+    m_mpc = re.search(r"(Entre \d+\.\d+ y \d+\.\d+ Megaparsecs)", cont_circ)
+    dist_mpc = m_mpc.group(1).replace("Megaparsecs", "Mpc") if m_mpc else None
+    m_mly = re.search(r"\(Aprox\.\s*([0-9.,]+\s*a\s*[0-9.,]+\s*M\s*Años luz)\)", cont_circ, re.IGNORECASE)
+    dist_mly = m_mly.group(1).strip() if m_mly else None
+
+    dist_est = buscar_campo(r"^DISTANCIA\s*:\s*(.*)")
+    sed_est = buscar_campo(r"FIRMA TÉRMICA\s*:\s*(.*)")
+    quim_est = buscar_campo(r"ESTADO QUÍMICO\s*:\s*(.*)")
+    planetas_lista = []
+    for m_pl in re.finditer(r"\*\s*([^|]+)\|\s*Masa:\s*([^|]+)\|\s*Órbita:\s*([^\n]+)", cont_circ):
+        planetas_lista.append(
+            {
+                "nombre": m_pl.group(1).strip(),
+                "masa_m_tierra": m_pl.group(2).replace("M_Tierra", "").strip(),
+                "periodo_dias": m_pl.group(3).replace("días", "").strip(),
+            }
+        )
+    tiene_planetas = True if planetas_lista else (False if "SISTEMA AISLADO" in cont_circ else None)
+
+    return {
+        "version_ficha": "1.0-retro",
+        "oid": oid,
+        "red_origen": survey,
+        "red_descubrimiento": red_desc if (red_desc and red_desc != "None") else None,
+        "categoria_final": tipo,
+        "clasificacion_detalle": ev.get("_analisis_limpio") or reclasif or ev.get("analisis", ""),
+        "vip_exoplanetas": bool(ev.get("vip", False)),
+        "coordenadas": {
+            "ra_deg": round(float(ev["ra"]), 6) if ev.get("ra") is not None else None,
+            "dec_deg": round(float(ev["dec"]), 6) if ev.get("dec") is not None else None,
+        },
+        "fechas": {
+            "emision_ficha_utc": buscar_campo(r"FECHA DE EMISIÓN\s*:\s*(.*)"),
+            "descubrimiento_utc": fecha_desc,
+            "actualizacion_tns_utc": fecha_mod,
+            "mjd_ultima_fotometria": mjd_txt if mjd_txt is not None else ev.get("mjd_deteccion"),
+            "mjd_catalogo": ev.get("mjd_deteccion"),
+        },
+        "clasificacion_ia": {
+            "clase_alerce": clase_ia,
+            "probabilidad": prob_ia,
+            "regla_aplicada": reclasif if reclasif else ("Confirmación oficial TNS" if survey == "TNS_GLOBAL" else None),
+        },
+        "cinetica": {
+            "n_detecciones_reales": None,
+            "banda_evaluada": None,
+            "edad_historica_dias": edad_dias,
+            "salto_magnitud": salto_mag,
+            "tasa_historica_mag_dia": tasa_hist,
+            "tasa_reciente_mag_dia": tasa_rec,
+            "decaimiento_rapido_detectado": False,
+            "mag_pico": None,
+        },
+        "escudo_tns": {
+            "interceptado": bool(escudo_nom),
+            "nombre_oficial": escudo_nom or (oid if survey == "TNS_GLOBAL" else None),
+            "url_tns": url_tns,
+        },
+        "entorno_cosmologico": {
+            "galaxia_anfitriona": galaxia or ("Ver registro TNS" if survey == "TNS_GLOBAL" else "Desconocida"),
+            "separacion_galaxia_arcsec": None,
+            "redshift": z_val,
+            "fuente_redshift": "TNS / Archivo histórico" if z_val is not None else None,
+            "distancia_hubble_mpc": dist_mpc,
+            "distancia_hubble_mly": dist_mly,
+        },
+        "entorno_estelar": {
+            "distancia_estelar": dist_est or "Desconocida",
+            "contraparte_catalogo": None,
+            "tiene_exoplanetas": tiene_planetas,
+            "exoplanetas": planetas_lista,
+            "sed_enana_roja": True if (sed_est and "Infrarroja" in sed_est) else None,
+            "sed_estado": sed_est or "Sin evaluación SED",
+        },
+        "espectroscopia": {
+            "disponible": os.path.exists(f"data/quimica_halfa_{sanitizar_oid(oid)}.png"),
+            "fuente": "SDSS (registro histórico)" if os.path.exists(f"data/quimica_halfa_{sanitizar_oid(oid)}.png") else "Ninguna",
+            "nota": quim_est or "Sin detalle espectroscópico estructurado en registro histórico.",
+            "lineas_detectadas": [],
+            "lineas_esperadas_sin_senal": [],
+        },
+    }
+
+
+def cargar_ficha_evento(ev):
+    """
+    Carga la Ficha Técnica del evento priorizando alertas/FICHA_{oid}.json
+    y cayendo de forma transparente en el archivo histórico alertas/CIRCULAR_{oid}.txt
+    si el registro es anterior a la versión 2.0.
+    """
+    oid_limpio = sanitizar_oid(ev.get("oid", ""))
+    ficha_json = leer_archivo_json(f"alertas/FICHA_{oid_limpio}.json")
+    if isinstance(ficha_json, dict):
+        return ficha_json
+
+    cont_circ = leer_archivo_texto(f"alertas/CIRCULAR_{oid_limpio}.txt")
+    if cont_circ:
+        return _construir_ficha_desde_txt(ev, cont_circ)
+
+    return _construir_ficha_desde_txt(ev, "")
+
+
+def extraer_resumen_ficha(ev):
+    """
+    Devuelve (escudo, z_str, dist_val, dist_mly) leyendo FICHA JSON o CIRCULAR TXT
+    de forma liviana para tooltips del mapa y síntesis ciudadana.
+    """
+    ficha = cargar_ficha_evento(ev)
+    esc = ficha.get("escudo_tns", {})
+    escudo = esc.get("nombre_oficial", "") if esc.get("interceptado") else ""
+
+    cosmo = ficha.get("entorno_cosmologico", {})
+    est = ficha.get("entorno_estelar", {})
+
+    z_num = cosmo.get("redshift")
+    z_str = f"{z_num:.5f}" if isinstance(z_num, (int, float)) else (str(z_num) if z_num else "")
+
+    dist_mpc = cosmo.get("distancia_hubble_mpc") or ""
+    dist_mly = cosmo.get("distancia_hubble_mly") or ""
+    dist_est = est.get("distancia_estelar") or ""
+    dist_val = dist_mpc if dist_mpc else (dist_est if dist_est and "desconocida" not in dist_est.lower() else "")
+
+    return escudo, z_str, dist_val, dist_mly
 
 
 @st.cache_data(ttl=300)
@@ -1150,10 +1489,13 @@ def leer_catalogo_maestro():
             for ev in datos:
                 item = dict(ev)
                 dt_local = mjd_a_local(item.get("mjd_deteccion"))
+                cat_key = clasificar_evento_canonico(item)
+                cfg_cat = DEFINICION_CATEGORIAS[cat_key]
                 item["_dt_local"] = dt_local
                 item["_fecha_local"] = dt_local.date() if dt_local else None
-                item["_cat_ui"] = clasificar_categoria_ui(item)
-                item["_cat_mapa"] = clasificar_categoria_mapa(item)
+                item["_cat_key"] = cat_key
+                item["_cat_ui"] = cfg_cat["ui"]
+                item["_cat_mapa"] = cfg_cat["mapa"]
                 item["_analisis_limpio"] = limpiar_analisis_evento(item)
                 oid_txt = str(item.get("oid", ""))
                 texto_busqueda = " ".join(
@@ -1163,7 +1505,8 @@ def leer_catalogo_maestro():
                         str(item.get("analisis", "")),
                         str(item.get("tipo", "")),
                         str(item.get("survey", "")),
-                        str(item["_cat_ui"] or ""),
+                        str(item["_cat_ui"]),
+                        "vip exoplaneta" if item.get("vip") else "",
                     ]
                 ).lower()
                 item["_search_blob"] = texto_busqueda
@@ -1172,49 +1515,6 @@ def leer_catalogo_maestro():
         except Exception:
             pass
     return []
-
-
-@st.cache_data(ttl=300)
-def leer_archivo_texto(ruta):
-    if os.path.exists(ruta):
-        try:
-            with open(ruta, "r", encoding="utf-8") as f:
-                return f.read()
-        except Exception:
-            pass
-    return None
-
-
-def extraer_metadatos_circular(oid):
-    oid_limpio = str(oid).replace(" ", "_").replace("/", "-")
-    cont_circ = leer_archivo_texto(f"alertas/CIRCULAR_{oid_limpio}.txt")
-    escudo, z_val, dist_val, dist_mly = "", "", "", ""
-    if not cont_circ:
-        return escudo, z_val, dist_val, dist_mly
-
-    match_escudo = re.search(r"Nombre Oficial Asignado\s*:\s*(.*)", cont_circ)
-    if match_escudo:
-        escudo = match_escudo.group(1).strip()
-
-    match_z_lab = re.search(r"REDSHIFT \(z\)\s*:\s*(.*)", cont_circ)
-    match_z_tns = re.search(r"z = (.*?)\)", cont_circ)
-    if match_z_lab and "Desconocido" not in match_z_lab.group(1):
-        z_val = match_z_lab.group(1).strip()
-    elif match_z_tns and "None" not in str(match_z_tns.group(1)) and "Desconocido" not in str(match_z_tns.group(1)):
-        z_val = match_z_tns.group(1).strip()
-
-    match_mpc = re.search(r"(Entre \d+\.\d+ y \d+\.\d+ Megaparsecs)", cont_circ)
-    match_dist_local = re.search(r"^DISTANCIA\s*:\s*(.*)", cont_circ, re.MULTILINE)
-    if match_mpc:
-        dist_val = match_mpc.group(1).replace("Megaparsecs", "Mpc")
-    elif match_dist_local and "Desconocida" not in match_dist_local.group(1):
-        dist_val = match_dist_local.group(1).strip()
-
-    match_mly = re.search(r"\(Aprox\.\s*([0-9.,]+\s*a\s*[0-9.,]+\s*M\s*Años luz)\)", cont_circ, re.IGNORECASE)
-    if match_mly:
-        dist_mly = match_mly.group(1).strip()
-
-    return escudo, z_val, dist_val, dist_mly
 
 
 def obtener_estado_red(ruta_log):
@@ -1260,29 +1560,56 @@ def obtener_estado_red(ruta_log):
 def generar_sintesis_ciudadana(ev, obs_pa, escudo, z_val, dist_val, dist_mly):
     """
     Traduce los parámetros técnicos del evento en 2-3 líneas claras para
-    público general y ciencia ciudadana sin perder rigor astrofísico.
+    investigadores y divulgación pública sin perder rigor astrofísico.
     """
     oid = str(ev.get("oid", "Objeto"))
-    tipo = str(ev.get("tipo", "")).lower().strip()
+    cat_key = ev.get("_cat_key") or clasificar_evento_canonico(ev)
     survey = str(ev.get("survey", "")).strip()
     analisis_limpio = ev.get("_analisis_limpio") or limpiar_analisis_evento(ev)
 
-    if tipo == "supernova" and survey == "TNS_GLOBAL":
+    if cat_key == "SN_TNS":
         es_generico = "confirmada espectroscópicamente" in analisis_limpio.lower()
         sub = f" ({analisis_limpio})" if (analisis_limpio and not es_generico) else ""
-        desc_fenomeno = f"<strong>{oid}</strong> es una <strong>supernova confirmada oficialmente por la Unión Astronómica Internacional</strong>{sub}: la explosión terminal de una estrella en otra galaxia."
-    elif tipo == "supernova":
-        desc_fenomeno = f"<strong>{oid}</strong> es una <strong>candidata a supernova</strong> detectada por la red {survey} y clasificada mediante el motor de inteligencia artificial ALeRCE; permanece en seguimiento para confirmación espectroscópica."
-    elif tipo == "tde":
-        desc_fenomeno = f"<strong>{oid}</strong> corresponde a un posible <strong>evento de disrupción de marea (TDE)</strong>, un fenómeno poco frecuente en el que un agujero negro supermasivo desgarra una estrella que se aproxima demasiado."
-    elif tipo == "blazar":
-        desc_fenomeno = f"<strong>{oid}</strong> es un <strong>blazar</strong>, un núcleo galáctico activo cuyo chorro de plasma relativista apunta casi directamente hacia la Tierra, produciendo variaciones bruscas de brillo."
-    elif tipo == "agn":
-        desc_fenomeno = f"<strong>{oid}</strong> es un <strong>núcleo galáctico activo (AGN / cuásar)</strong> alimentado por la acreción de materia en torno a un agujero negro supermasivo en el centro de su galaxia."
-    elif tipo == "nova":
-        desc_fenomeno = f"<strong>{oid}</strong> es una <strong>nova o variable cataclísmica</strong>: un sistema binario cercano donde una enana blanca acumula gas de su compañera y genera erupciones periódicas sin destruirse."
-    elif tipo == "flare":
-        desc_fenomeno = f"<strong>{oid}</strong> registra una <strong>llamarada magnética intensa (flare)</strong> en una estrella enana roja, relevante para estudiar el entorno de radiación en posibles exoplanetas."
+        desc_fenomeno = (
+            f"<strong>{oid}</strong> es una <strong>supernova confirmada oficialmente por la Unión Astronómica Internacional</strong>{sub}: "
+            "la explosión terminal de una estrella en otra galaxia."
+        )
+    elif cat_key == "CANDIDATA":
+        desc_fenomeno = (
+            f"<strong>{oid}</strong> es una <strong>candidata a supernova</strong> detectada por la red {survey} "
+            "y clasificada mediante el motor de inteligencia artificial ALeRCE; permanece en seguimiento a la espera de confirmación espectroscópica."
+        )
+    elif cat_key == "TDE":
+        origen_tde = "confirmado oficialmente en TNS" if survey == "TNS_GLOBAL" else f"candidato detectado en {survey}"
+        desc_fenomeno = (
+            f"<strong>{oid}</strong> corresponde a un <strong>evento de disrupción de marea (TDE)</strong> ({origen_tde}), "
+            "un fenómeno poco frecuente en el que un agujero negro supermasivo desgarra una estrella que se aproxima demasiado."
+        )
+    elif cat_key == "BLAZAR":
+        desc_fenomeno = (
+            f"<strong>{oid}</strong> es un <strong>blazar</strong>, un núcleo galáctico activo cuyo chorro de plasma relativista "
+            "apunta casi directamente hacia la Tierra, produciendo variaciones bruscas de brillo."
+        )
+    elif cat_key == "AGN":
+        desc_fenomeno = (
+            f"<strong>{oid}</strong> es un <strong>núcleo galáctico activo (AGN / cuásar)</strong> alimentado por la acreción "
+            "de materia en torno a un agujero negro supermasivo en el centro de su galaxia."
+        )
+    elif cat_key == "NOVA":
+        desc_fenomeno = (
+            f"<strong>{oid}</strong> es una <strong>nova o variable cataclísmica</strong>: un sistema binario cercano donde "
+            "una enana blanca acumula gas de su compañera y genera erupciones periódicas sin destruirse."
+        )
+    elif cat_key == "FLARE":
+        extra_vip = (
+            " con <strong>exoplanetas confirmados en su sistema (Flare VIP)</strong>"
+            if ev.get("vip", False)
+            else ""
+        )
+        desc_fenomeno = (
+            f"<strong>{oid}</strong> registra una <strong>llamarada magnética intensa (flare estelar)</strong>{extra_vip}, "
+            "relevante para estudiar la actividad cromosférica de estrellas de baja masa y su entorno de radiación."
+        )
     else:
         desc_fenomeno = f"<strong>{oid}</strong> es un evento astronómico transitorio monitoreado por la Estación Magallanes desde la red {survey}."
 
@@ -1298,17 +1625,31 @@ def generar_sintesis_ciudadana(ev, obs_pa, escudo, z_val, dist_val, dist_mly):
 
     if obs_pa is not None:
         if not obs_pa["es_observable"]:
-            partes_extra.append("Por su declinación boreal, permanece <strong>bajo el horizonte de Punta Arenas</strong> (observable únicamente desde latitudes más al norte).")
+            partes_extra.append(
+                "Por su declinación boreal, permanece <strong>bajo el horizonte de Punta Arenas</strong> (observable únicamente desde latitudes más al norte)."
+            )
         elif obs_pa["es_circumpolar"]:
-            partes_extra.append(f"Desde Punta Arenas es <strong>circumpolar</strong> (visible todo el año), con altura actual de {obs_pa['alt_actual_str']} y culminación máxima a {obs_pa['alt_max_str']}.")
+            partes_extra.append(
+                f"Desde Punta Arenas es <strong>circumpolar</strong> (visible todo el año), con altura actual de {obs_pa['alt_actual_str']} y culminación máxima a {obs_pa['alt_max_str']}."
+            )
         else:
             estado_ahora = "actualmente sobre el horizonte" if obs_pa["sobre_horizonte"] else "actualmente bajo el horizonte"
-            partes_extra.append(f"Es <strong>observable estacionalmente desde Magallanes</strong> ({estado_ahora}; culmina {obs_pa['transito_str'].lower()} a {obs_pa['alt_max_str']} de altura).")
+            partes_extra.append(
+                f"Es <strong>observable estacionalmente desde Magallanes</strong> ({estado_ahora}; culmina {obs_pa['transito_str'].lower()} a {obs_pa['alt_max_str']} de altura)."
+            )
 
     if escudo:
-        partes_extra.append(f"El Escudo TNS detectó registro previo bajo la designación <strong>{escudo}</strong>.")
+        partes_extra.append(f"El Escudo TNS vinculó este objeto con la designación oficial <strong>{escudo}</strong>.")
 
     return " ".join([desc_fenomeno] + partes_extra)
+
+
+def _html_kv(filas):
+    bloques = []
+    for k, v in filas:
+        val_txt = "—" if (v is None or str(v).strip() == "") else str(v)
+        bloques.append(f"<div class='em-kv-k'>{k}</div><div class='em-kv-v'>{val_txt}</div>")
+    return f"<div class='em-kv-grid'>{''.join(bloques)}</div>"
 
 
 # =====================================================================
@@ -1329,14 +1670,13 @@ if "cfg_fin" not in st.session_state:
     st.session_state["cfg_fin"] = hoy_local
 if "cfg_busqueda" not in st.session_state:
     st.session_state["cfg_busqueda"] = ""
-if "cfg_tipo" not in st.session_state:
+if "cfg_tipo" not in st.session_state or st.session_state["cfg_tipo"] not in OPCIONES_TIPO:
     st.session_state["cfg_tipo"] = OPCIONES_TIPO[0]
 if "cfg_red" not in st.session_state:
     st.session_state["cfg_red"] = OPCIONES_RED[0]
 if "ultimo_oid_url" not in st.session_state:
     st.session_state["ultimo_oid_url"] = ""
 
-# Lectura de parámetro directo ?oid=... desde la portada web
 try:
     _oid_raw = st.query_params.get("oid", "")
     if isinstance(_oid_raw, list):
@@ -1416,7 +1756,7 @@ def cb_preset_tns():
         inicio=hoy_local - timedelta(days=7),
         fin=hoy_local,
         busqueda="",
-        tipo="✅ Supernovas Confirmadas (TNS)",
+        tipo=DEFINICION_CATEGORIAS["SN_TNS"]["ui"],
         red=OPCIONES_RED[0],
     )
 
@@ -1475,6 +1815,8 @@ if vista in VISTAS_CON_FILTROS:
     for sufijo in ["modo", "fecha", "inicio", "fin", "busqueda", "tipo", "red"]:
         if f"w_{sufijo}" not in st.session_state:
             st.session_state[f"w_{sufijo}"] = st.session_state[f"cfg_{sufijo}"]
+    if st.session_state.get("w_tipo") not in OPCIONES_TIPO:
+        st.session_state["w_tipo"] = OPCIONES_TIPO[0]
 
     st.sidebar.divider()
     st.sidebar.markdown("### ⚡ Atajos Rápidos")
@@ -1491,7 +1833,7 @@ if vista in VISTAS_CON_FILTROS:
         key="w_busqueda",
         on_change=_actualizar_filtro,
         args=("busqueda",),
-        placeholder="Ej: 2026afqd, TDE, SN Ia, ZTF18...",
+        placeholder="Ej: 2026aesr, TDE, SN Ia, ZTF18...",
         help="Al escribir un término, busca en todo el historial ignorando el filtro de fecha.",
     )
 
@@ -1660,21 +2002,36 @@ if vista == "Centro de Operaciones":
         unsafe_allow_html=True,
     )
 
-    total_tns = sum(1 for e in catalogo_filtrado if e.get("survey") == "TNS_GLOBAL" and e.get("tipo") == "supernova")
-    total_cand = sum(1 for e in catalogo_filtrado if e.get("survey") != "TNS_GLOBAL" and e.get("tipo") == "supernova")
-    total_novas = sum(1 for e in catalogo_filtrado if e.get("tipo") == "nova")
-    total_agn = sum(1 for e in catalogo_filtrado if e.get("tipo") in ["agn", "blazar"])
-    total_tdes = sum(1 for e in catalogo_filtrado if e.get("tipo") == "tde")
-    total_flares = sum(1 for e in catalogo_filtrado if e.get("tipo") == "flare" and e.get("vip", False))
+    # Conteo único derivado exclusivamente de la categoría canónica (_cat_key)
+    conteo_canonico = {k: 0 for k in DEFINICION_CATEGORIAS}
+    flares_vip_count = 0
+    for e in catalogo_filtrado:
+        k = e.get("_cat_key") or clasificar_evento_canonico(e)
+        conteo_canonico[k] = conteo_canonico.get(k, 0) + 1
+        if k == "FLARE" and e.get("vip", False):
+            flares_vip_count += 1
 
-    st.caption(f"Catálogo activo: **{etiqueta_alcance}{sufijo_filtros}** — **{len(catalogo_filtrado)}** evento(s) en vista.")
+    total_tns = conteo_canonico["SN_TNS"]
+    total_cand = conteo_canonico["CANDIDATA"]
+    total_novas = conteo_canonico["NOVA"]
+    total_agn_blazar = conteo_canonico["AGN"] + conteo_canonico["BLAZAR"]
+    total_tdes = conteo_canonico["TDE"]
+    total_flares = conteo_canonico["FLARE"]
+    total_otros = conteo_canonico["OTROS"]
+
+    nota_otros = f" · Incluye {total_otros} registro(s) en Otros / Revisar" if total_otros > 0 else ""
+    st.caption(
+        f"Catálogo activo: **{etiqueta_alcance}{sufijo_filtros}** — **{len(catalogo_filtrado)}** evento(s) en vista{nota_otros}."
+    )
+
+    sub_flares = f"{flares_vip_count} VIP (exoplanetas)" if flares_vip_count > 0 else "Actividad estelar"
     c1, c2, c3, c4, c5, c6 = st.columns(6)
-    c1.metric("✅ Supernovas TNS", str(total_tns), "Confirmadas")
-    c2.metric("🚨 Candidatas", str(total_cand), "ZTF / LSST", delta_color="inverse")
-    c3.metric("💥 Novas", str(total_novas), "Erupción")
-    c4.metric("🕳️ AGN / Blazar", str(total_agn), "Extragaláctico")
-    c5.metric("🌀 Agujeros Negros", str(total_tdes), "Disrupción TDE")
-    c6.metric("🔥 Flares VIP", str(total_flares), "Estelar")
+    c1.metric("✅ Supernovas TNS", str(total_tns), "Confirmadas", delta_color="off")
+    c2.metric("🚨 Candidatas", str(total_cand), "ZTF / LSST", delta_color="off")
+    c3.metric("💥 Novas", str(total_novas), "Erupción", delta_color="off")
+    c4.metric("🕳️ AGN / Blazar", str(total_agn_blazar), "Extragaláctico", delta_color="off")
+    c5.metric("🌀 Agujeros Negros", str(total_tdes), "Disrupción TDE", delta_color="off")
+    c6.metric("🔥 Flares Estelares", str(total_flares), sub_flares, delta_color="off")
 
     st.subheader(f"🌌 Mapa Celeste de Detecciones ({len(catalogo_filtrado)} eventos en vista)")
 
@@ -1699,24 +2056,25 @@ if vista == "Centro de Operaciones":
                 )
 
             enriquecer = len(eventos_para_aladin) <= 600
-            agrupados_aladin = {nombre: [] for nombre in CONFIG_CATEGORIAS_MAPA}
+            agrupados_aladin = {k: [] for k in ORDEN_CAPAS_MAPA}
 
             for ev in eventos_para_aladin:
-                cat = ev.get("_cat_mapa")
+                cat_key = ev.get("_cat_key") or clasificar_evento_canonico(ev)
                 ra_v, dec_v = ev.get("ra"), ev.get("dec")
-                if not cat or ra_v is None or dec_v is None:
+                if ra_v is None or dec_v is None:
                     continue
 
                 dt_local = ev.get("_dt_local")
                 fecha_txt = dt_local.strftime("%Y-%m-%d %H:%M Local") if dt_local else "Fecha no disp."
-                escudo, z_val, dist_val, _ = extraer_metadatos_circular(ev.get("oid")) if enriquecer else ("", "", "", "")
+                escudo, z_val, dist_val, _ = extraer_resumen_ficha(ev) if enriquecer else ("", "", "", "")
 
-                agrupados_aladin[cat].append(
+                agrupados_aladin[cat_key].append(
                     {
                         "ra": round(float(ra_v), 5),
                         "dec": round(float(dec_v), 5),
                         "oid": str(ev.get("oid", "")),
                         "survey": str(ev.get("survey", "")),
+                        "vip": bool(ev.get("vip", False)),
                         "analisis": str(ev.get("_analisis_limpio") or ev.get("analisis", "")),
                         "fecha": fecha_txt,
                         "coords": f"RA {float(ra_v):.4f}° | Dec {float(dec_v):.4f}°",
@@ -1727,15 +2085,16 @@ if vista == "Centro de Operaciones":
                 )
 
             capas_aladin = []
-            for nombre_cat, cfg in CONFIG_CATEGORIAS_MAPA.items():
-                if agrupados_aladin[nombre_cat]:
+            for cat_key in ORDEN_CAPAS_MAPA:
+                if agrupados_aladin[cat_key]:
+                    cfg = DEFINICION_CATEGORIAS[cat_key]
                     capas_aladin.append(
                         {
-                            "nombre": nombre_cat,
+                            "nombre": cfg["mapa"],
                             "color": cfg["color"],
                             "shape": cfg["aladin_shape"],
                             "size": cfg["aladin_size"],
-                            "eventos": agrupados_aladin[nombre_cat],
+                            "eventos": agrupados_aladin[cat_key],
                         }
                     )
 
@@ -1743,22 +2102,23 @@ if vista == "Centro de Operaciones":
 
         else:
             datos_plotly = {
-                nombre_cat: {
+                cat_key: {
+                    "nombre": DEFINICION_CATEGORIAS[cat_key]["mapa"],
                     "ra": [],
                     "dec": [],
                     "text": [],
-                    "color": cfg["color"],
-                    "symbol": cfg["symbol"],
+                    "color": DEFINICION_CATEGORIAS[cat_key]["color"],
+                    "symbol": DEFINICION_CATEGORIAS[cat_key]["symbol"],
                 }
-                for nombre_cat, cfg in CONFIG_CATEGORIAS_MAPA.items()
+                for cat_key in ORDEN_CAPAS_MAPA
             }
 
-            enriquecer_con_circulares = len(catalogo_filtrado) <= 600
+            enriquecer_con_fichas = len(catalogo_filtrado) <= 600
 
             for ev in catalogo_filtrado:
-                cat = ev.get("_cat_mapa")
+                cat_key = ev.get("_cat_key") or clasificar_evento_canonico(ev)
                 ra_v, dec_v = ev.get("ra"), ev.get("dec")
-                if not cat or ra_v is None or dec_v is None:
+                if ra_v is None or dec_v is None:
                     continue
 
                 survey = ev.get("survey", "")
@@ -1768,8 +2128,10 @@ if vista == "Centro de Operaciones":
                 mjd_str = f"MJD: {float(mjd_val):.4f}" if mjd_val else "MJD: No disp."
 
                 extra_info = ""
-                if enriquecer_con_circulares:
-                    escudo, z_val, dist_val, _ = extraer_metadatos_circular(ev.get("oid"))
+                if ev.get("vip", False):
+                    extra_info += "<br><b style='color:#ff85c8;'>🌟 Flare VIP (Exoplanetas confirmados)</b>"
+                if enriquecer_con_fichas:
+                    escudo, z_val, dist_val, _ = extraer_resumen_ficha(ev)
                     if escudo:
                         extra_info += f"<br><b style='color:#ff3333;'>🛡️ Escudo TNS: {escudo}</b>"
                     if z_val:
@@ -1784,9 +2146,9 @@ if vista == "Centro de Operaciones":
                     f"RA: {float(ra_v):.4f}° | Dec: {float(dec_v):.4f}°{extra_info}"
                 )
 
-                datos_plotly[cat]["ra"].append(float(ra_v))
-                datos_plotly[cat]["dec"].append(float(dec_v))
-                datos_plotly[cat]["text"].append(hover_txt)
+                datos_plotly[cat_key]["ra"].append(float(ra_v))
+                datos_plotly[cat_key]["dec"].append(float(dec_v))
+                datos_plotly[cat_key]["text"].append(hover_txt)
 
             total_puntos_mapa = sum(len(d["ra"]) for d in datos_plotly.values())
             clase_traza = go.Scattergl if total_puntos_mapa > 1000 else go.Scatter
@@ -1831,19 +2193,20 @@ if vista == "Centro de Operaciones":
                 annotation_font_size=12,
             )
 
-            for nombre_cat, datos in datos_plotly.items():
+            for cat_key in ORDEN_CAPAS_MAPA:
+                datos = datos_plotly[cat_key]
                 if len(datos["ra"]) > 0:
                     fig.add_trace(
                         clase_traza(
                             x=datos["ra"],
                             y=datos["dec"],
                             mode="markers",
-                            name=f"{nombre_cat} ({len(datos['ra'])})",
+                            name=f"{datos['nombre']} ({len(datos['ra'])})",
                             text=datos["text"],
                             hoverinfo="text",
                             marker=dict(
                                 symbol=datos["symbol"],
-                                size=14 if ("Candidata" in nombre_cat or "TDE" in nombre_cat) else 11,
+                                size=14 if cat_key in ("CANDIDATA", "TDE") else 11,
                                 color=datos["color"],
                                 opacity=0.84,
                                 line=dict(width=1, color="white"),
@@ -1872,12 +2235,12 @@ if vista == "Centro de Operaciones":
         tarjetas = []
 
         sn_tns = next(
-            (e for e in catalogo_filtrado if e.get("survey") == "TNS_GLOBAL" and e.get("tipo") == "supernova"),
+            (e for e in catalogo_filtrado if e.get("_cat_key") in ("SN_TNS", "TDE") and e.get("survey") == "TNS_GLOBAL"),
             None,
         )
         if sn_tns:
             usados.add(sn_tns.get("oid"))
-            _, z_v, d_v, d_mly = extraer_metadatos_circular(sn_tns.get("oid"))
+            _, z_v, _, d_mly = extraer_resumen_ficha(sn_tns)
             info_dist = f"Distancia aprox.: {d_mly}" if d_mly else (f"z = {z_v}" if z_v else "Confirmación oficial IAU")
             dt_t = sn_tns.get("_dt_local")
             f_txt = dt_t.strftime("%Y-%m-%d %H:%M Local") if dt_t else ""
@@ -1886,16 +2249,17 @@ if vista == "Centro de Operaciones":
                     "clase_css": "em-card em-card-green",
                     "kicker": "Confirmación Oficial TNS",
                     "oid": sn_tns.get("oid"),
-                    "cuerpo": f"<strong>{sn_tns.get('_analisis_limpio') or 'Supernova confirmada'}</strong><br>{info_dist}<br><span style='color:#94a3b8;'>{f_txt}</span>",
+                    "cuerpo": f"<strong>{sn_tns.get('_analisis_limpio') or sn_tns.get('_cat_mapa')}</strong><br>{info_dist}<br><span style='color:#94a3b8;'>{f_txt}</span>",
                 }
             )
 
         prioridad = None
         for crit in [
-            lambda e: e.get("tipo") == "tde",
-            lambda e: e.get("tipo") == "flare" and e.get("vip", False),
-            lambda e: e.get("tipo") == "supernova" and e.get("survey") != "TNS_GLOBAL",
-            lambda e: e.get("tipo") == "blazar",
+            lambda e: e.get("_cat_key") == "TDE",
+            lambda e: e.get("_cat_key") == "FLARE" and e.get("vip", False),
+            lambda e: e.get("_cat_key") == "CANDIDATA",
+            lambda e: e.get("_cat_key") == "FLARE",
+            lambda e: e.get("_cat_key") == "BLAZAR",
         ]:
             prioridad = next((e for e in catalogo_filtrado if e.get("oid") not in usados and crit(e)), None)
             if prioridad:
@@ -1905,12 +2269,13 @@ if vista == "Centro de Operaciones":
             usados.add(prioridad.get("oid"))
             dt_p = prioridad.get("_dt_local")
             f_txt = dt_p.strftime("%Y-%m-%d %H:%M Local") if dt_p else ""
+            etiqueta_vip = " · VIP" if prioridad.get("vip", False) else ""
             tarjetas.append(
                 {
                     "clase_css": "em-card em-card-magenta",
-                    "kicker": f"Seguimiento Prioritario · {prioridad.get('survey')}",
+                    "kicker": f"Seguimiento Prioritario · {prioridad.get('survey')}{etiqueta_vip}",
                     "oid": prioridad.get("oid"),
-                    "cuerpo": f"<strong>{prioridad.get('_cat_mapa') or prioridad.get('tipo', '').upper()}</strong> — {prioridad.get('_analisis_limpio') or 'Alerta activa'}<br><span style='color:#94a3b8;'>{f_txt}</span>",
+                    "cuerpo": f"<strong>{prioridad.get('_cat_mapa')}</strong> — {prioridad.get('_analisis_limpio') or 'Alerta activa'}<br><span style='color:#94a3b8;'>{f_txt}</span>",
                 }
             )
 
@@ -1940,7 +2305,7 @@ if vista == "Centro de Operaciones":
                     "kicker": "Mejor Blanco desde Punta Arenas",
                     "oid": ev_s.get("oid"),
                     "cuerpo": (
-                        f"<strong>{ev_s.get('_cat_mapa') or ev_s.get('tipo', '').upper()}</strong> [{ev_s.get('survey')}]<br>"
+                        f"<strong>{ev_s.get('_cat_mapa')}</strong> [{ev_s.get('survey')}]<br>"
                         f"{obs_s['condicion']} · Altura actual: <strong>{obs_s['alt_actual_str']}</strong><br>"
                         f"Culminación: {obs_s['transito_str']} (Máx. {obs_s['alt_max_str']} · {obs_s['masa_aire']})"
                     ),
@@ -1973,7 +2338,7 @@ if vista == "Centro de Operaciones":
 
 
 # =====================================================================
-# VISTA 2: ALERTAS Y EXPEDIENTES
+# VISTA 2: ALERTAS Y EXPEDIENTES (ANCHO COMPLETO + FICHA TÉCNICA JSON)
 # =====================================================================
 elif vista == "Alertas y Expedientes":
     st.title("📋 Alertas y Expedientes de Detecciones")
@@ -1989,7 +2354,8 @@ elif vista == "Alertas y Expedientes":
                         "Fecha Local": dt_loc.strftime("%Y-%m-%d %H:%M") if dt_loc else "Desconocida",
                         "Objeto": e.get("oid"),
                         "Red": e.get("survey"),
-                        "Tipo": str(e.get("tipo", "")).upper(),
+                        "Categoría": e.get("_cat_mapa"),
+                        "VIP": "Sí" if e.get("vip") else "No",
                         "Clasificación / Análisis": e.get("_analisis_limpio") or e.get("analisis"),
                         "RA (°)": round(float(e["ra"]), 4) if e.get("ra") is not None else None,
                         "Dec (°)": round(float(e["dec"]), 4) if e.get("dec") is not None else None,
@@ -2001,7 +2367,7 @@ elif vista == "Alertas y Expedientes":
         for e in catalogo_filtrado:
             survey_origen = e.get("survey", "Desconocido")
             oid_str = str(e.get("oid", ""))
-            oid_para_check = oid_str.replace(" ", "_").replace("/", "-")
+            oid_para_check = sanitizar_oid(oid_str)
             dt_local = e.get("_dt_local")
             fecha_hora_str = dt_local.strftime("%Y-%m-%d %H:%M Local") if dt_local else "Fecha desc."
 
@@ -2016,27 +2382,63 @@ elif vista == "Alertas y Expedientes":
 
             ruta_espectro_check = f"data/quimica_halfa_{oid_para_check}.png"
             indicador_espectro = " 🌈 [Espectro]" if os.path.exists(ruta_espectro_check) else ""
+            indicador_vip = " 🌟 [VIP]" if e.get("vip", False) else ""
             analisis_corto = str(e.get("_analisis_limpio") or "").strip()
-            etiqueta_clase = analisis_corto if survey_origen == "TNS_GLOBAL" and analisis_corto else str(e.get("tipo", "")).upper()
+            etiqueta_clase = analisis_corto if survey_origen == "TNS_GLOBAL" and analisis_corto else e.get("_cat_mapa")
 
-            clave = f"[{fecha_hora_str}] {prefijo} {oid_str} — {etiqueta_clase}{indicador_espectro}"
+            clave = f"[{fecha_hora_str}] {prefijo} {oid_str} — {etiqueta_clase}{indicador_vip}{indicador_espectro}"
             opciones[clave] = e
 
         seleccion = st.selectbox(f"Selecciona un evento ({len(opciones)} encontrados):", list(opciones.keys()))
         evento_actual = opciones[seleccion]
 
-        oid_limpio = str(evento_actual.get("oid")).replace(" ", "_").replace("/", "-")
-        survey = evento_actual.get("survey")
+        oid_actual = str(evento_actual.get("oid", ""))
+        oid_limpio = sanitizar_oid(oid_actual)
+        survey = str(evento_actual.get("survey", ""))
         ra_obj = evento_actual.get("ra")
         dec_obj = evento_actual.get("dec")
 
+        ficha = cargar_ficha_evento(evento_actual)
         obs_pa = (
             calcular_observabilidad_magallanes(float(ra_obj), float(dec_obj))
             if (ra_obj is not None and dec_obj is not None)
             else None
         )
-        escudo, z_val, dist_val, dist_mly = extraer_metadatos_circular(evento_actual.get("oid"))
+        escudo, z_val, dist_val, dist_mly = extraer_resumen_ficha(evento_actual)
         texto_sintesis = generar_sintesis_ciudadana(evento_actual, obs_pa, escudo, z_val, dist_val, dist_mly)
+
+        # ----- BLOQUE 1: INSIGNIAS, ENLACES EXTERNOS Y SÍNTESIS -----
+        insignias_html = [
+            f"<span class='em-pill em-pill-time'>{evento_actual.get('_cat_mapa')}</span>",
+            f"<span class='em-pill'>Red: {survey}</span>",
+        ]
+        if survey == "TNS_GLOBAL":
+            insignias_html.append("<span class='em-pill em-pill-ok'>✅ Confirmado IAU / TNS</span>")
+        if evento_actual.get("vip", False):
+            insignias_html.append("<span class='em-pill em-pill-vip'>🌟 Flare VIP · Exoplanetas Confirmados</span>")
+        if ficha.get("escudo_tns", {}).get("interceptado"):
+            insignias_html.append(
+                f"<span class='em-pill em-pill-warn'>🛡️ Escudo TNS: {ficha['escudo_tns'].get('nombre_oficial')}</span>"
+            )
+
+        url_tns = ficha.get("escudo_tns", {}).get("url_tns")
+        url_alerce = None
+        if survey == "ZTF" and oid_actual.startswith("ZTF"):
+            url_alerce = f"https://alerce.online/object/{oid_actual}"
+        elif survey == "LSST" and oid_actual.isdigit():
+            url_alerce = f"https://lsst.alerce.online/object/{oid_actual}"
+
+        col_ins, col_links = st.columns([2.4, 1.2])
+        with col_ins:
+            st.markdown(f"<div class='em-pills' style='margin:6px 0 8px 0;'>{''.join(insignias_html)}</div>", unsafe_allow_html=True)
+        with col_links:
+            l_cols = st.columns(2 if (url_tns and url_alerce) else 1)
+            idx_l = 0
+            if url_tns:
+                l_cols[idx_l].link_button("🔗 Registro Oficial TNS", url_tns, use_container_width=True)
+                idx_l += 1
+            if url_alerce:
+                l_cols[idx_l].link_button("🔭 Explorador ALeRCE", url_alerce, use_container_width=True)
 
         st.markdown(
             f"""
@@ -2049,96 +2451,234 @@ elif vista == "Alertas y Expedientes":
         )
 
         st.caption(
-            "💡 Nota temporal: La fecha del catálogo corresponde al instante de detección en el telescopio (o actualización oficial en TNS). "
-            "Las bitácoras reflejan la hora local de procesamiento en Estación Magallanes."
+            "💡 Nota temporal: En eventos confirmados por TNS la fecha de catálogo refleja el reporte oficial TNS; "
+            "la fecha de descubrimiento y la última detección fotométrica se detallan en la Ficha Técnica."
         )
 
-        ruta_circular = f"alertas/CIRCULAR_{oid_limpio}.txt"
-        ruta_atel = f"alertas_comunidad/ALERTA_ATEL_{oid_limpio}.txt"
-        ruta_aavso = f"alertas_comunidad/ALERTA_AAVSO_{oid_limpio}.txt"
+        # ----- BLOQUE 2: OBSERVABILIDAD DESDE PUNTA ARENAS (ANCHO COMPLETO) -----
+        if obs_pa is not None:
+            st.subheader("🧭 Observabilidad desde Punta Arenas (53° 09' S, 70° 54' W)")
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric("Visibilidad Local", obs_pa["condicion"], obs_pa["detalle_cond"], delta_color="off")
+            m2.metric("Altura Actual", obs_pa["alt_actual_str"], obs_pa["alt_actual_detalle"], delta_color="off")
+            m3.metric("Próxima Culminación", obs_pa["transito_str"], obs_pa["transito_detalle"], delta_color="off")
+            m4.metric("Altura Máxima", obs_pa["alt_max_str"], obs_pa["masa_aire"], delta_color="off")
 
-        col1, col2 = st.columns([1, 1])
+        # ----- BLOQUE 3: EVIDENCIA OBSERVACIONAL A ANCHO COMPLETO -----
+        st.divider()
+        st.subheader("📊 Evidencia Fotométrica, Espectroscópica y Celeste")
 
-        with col1:
-            st.subheader("📄 Documentación y Telegramas")
+        ruta_grafico = f"data/curva_luz_{oid_limpio}.png"
+        ruta_halfa = f"data/quimica_halfa_{oid_limpio}.png"
+        ruta_sed = f"data/espectro_sed_{oid_limpio}.png"
 
-            cont_circ_temp = leer_archivo_texto(ruta_circular)
-            if cont_circ_temp and "INTERVENCIÓN DEL ESCUDO TNS" in cont_circ_temp:
-                st.error(
-                    "🛡️ **BLOQUEO ACTIVO:** El Escudo TNS detectó duplicidad astronómica y abortó automáticamente "
-                    "la emisión del Telegrama (ATel) para proteger la reputación de la Estación Magallanes."
-                )
+        if os.path.exists(ruta_grafico):
+            st.image(ruta_grafico, use_container_width=True)
+        else:
+            st.info("Curva de luz y carta DSS2 no disponibles localmente para este objeto.")
 
-            if evento_actual.get("tipo") == "flare":
-                tab1, tab2 = st.tabs(["Circular Interna (Análisis)", "🚨 Alerta AAVSO (Solicitud)"])
-            elif survey == "TNS_GLOBAL":
-                tab1, tab2 = st.tabs(["Circular Interna (Análisis)", "✅ Registro TNS (Informativo)"])
+        if os.path.exists(ruta_halfa):
+            st.markdown("#### 🌈 Análisis Espectroscópico (Archivo SDSS)")
+            st.image(ruta_halfa, use_container_width=True)
+
+            spec = ficha.get("espectroscopia", {})
+            lineas_det = spec.get("lineas_detectadas") or []
+            lineas_esp = spec.get("lineas_esperadas_sin_senal") or []
+            if lineas_det or lineas_esp or spec.get("clase_sdss"):
+                sp_c1, sp_c2 = st.columns(2)
+                with sp_c1:
+                    tags_det = []
+                    for lin in lineas_det:
+                        cls_tag = "em-tag-em" if lin.get("estado") == "emision" else "em-tag-abs"
+                        etiq = "Emisión" if lin.get("estado") == "emision" else "Absorción"
+                        snr_txt = f" · SNR {lin['snr']:+.1f}" if lin.get("snr") is not None else ""
+                        tags_det.append(
+                            f"<span class='{cls_tag}'>{lin.get('nombre')} ({etiq}{snr_txt})</span>"
+                        )
+                    cuerpo_det = (
+                        f"<div class='em-tag-row'>{''.join(tags_det)}</div>"
+                        if tags_det
+                        else "<span style='color:#94a3b8;'>No se detectaron líneas con significancia |SNR| ≥ 4 en el ajuste.</span>"
+                    )
+                    st.markdown(
+                        f"<div class='em-ficha-panel'><h4>Líneas Detectadas (Señal Real)</h4>{cuerpo_det}</div>",
+                        unsafe_allow_html=True,
+                    )
+                with sp_c2:
+                    tags_esp = [
+                        f"<span class='em-tag-exp'>{lin.get('nombre')} ({lin.get('lam_obs')} Å)</span>"
+                        for lin in lineas_esp
+                    ]
+                    cuerpo_esp = (
+                        f"<div class='em-tag-row'>{''.join(tags_esp)}</div>"
+                        if tags_esp
+                        else "<span style='color:#94a3b8;'>Todas las referencias cubiertas presentaron señal o el redshift no está validado.</span>"
+                    )
+                    st.markdown(
+                        f"<div class='em-ficha-panel'><h4>Referencias Esperadas (Sin Señal Clara)</h4>{cuerpo_esp}</div>",
+                        unsafe_allow_html=True,
+                    )
+
+        if os.path.exists(ruta_sed):
+            with st.expander("📈 Distribución Espectral de Energía Quiescente (SED histórica)"):
+                st.image(ruta_sed, use_container_width=True)
+
+        if ra_obj is not None and dec_obj is not None:
+            st.markdown("#### 🌌 Visor Celeste Interactivo (Aladin Lite)")
+            renderizar_visor_aladin(
+                float(ra_obj),
+                float(dec_obj),
+                oid_actual,
+                altura_px=540,
+            )
+
+        # ----- BLOQUE 4: FICHA TÉCNICA DEL EVENTO ANALIZADO -----
+        st.divider()
+        col_ft_tit, col_ft_btn = st.columns([3, 1])
+        with col_ft_tit:
+            st.subheader("🗂️ Ficha Técnica del Evento Analizado")
+        with col_ft_btn:
+            st.download_button(
+                "⬇️ Descargar Ficha (JSON)",
+                data=json.dumps(ficha, indent=2, ensure_ascii=False),
+                file_name=f"FICHA_{oid_limpio}.json",
+                mime="application/json",
+                use_container_width=True,
+            )
+
+        fechas = ficha.get("fechas", {})
+        ia = ficha.get("clasificacion_ia", {})
+        cin = ficha.get("cinetica", {})
+        cosmo = ficha.get("entorno_cosmologico", {})
+        est = ficha.get("entorno_estelar", {})
+        spec = ficha.get("espectroscopia", {})
+        esc_info = ficha.get("escudo_tns", {})
+
+        mjd_cat = fechas.get("mjd_catalogo") or evento_actual.get("mjd_deteccion")
+        mjd_fot = fechas.get("mjd_ultima_fotometria")
+        dt_cat_loc = mjd_a_local(mjd_cat)
+        dt_fot_loc = mjd_a_local(mjd_fot)
+
+        prob_str = f"{ia['probabilidad'] * 100:.1f}%" if isinstance(ia.get("probabilidad"), (int, float)) else None
+        clase_ia_str = (
+            f"{ia.get('clase_alerce')} ({prob_str})"
+            if ia.get("clase_alerce") and prob_str
+            else (ia.get("clase_alerce") or "No aplica (confirmación directa)")
+        )
+
+        f_col1, f_col2 = st.columns(2)
+
+        with f_col1:
+            filas_id = [
+                ("Identificador", oid_actual),
+                ("Categoría Magallanes", evento_actual.get("_cat_mapa")),
+                ("Detalle de clasificación", ficha.get("clasificacion_detalle") or evento_actual.get("_analisis_limpio")),
+                ("Red de origen", survey),
+                ("Red descubridora", ficha.get("red_descubrimiento")),
+                ("Coordenadas (ICRS)", f"RA {float(ra_obj):.5f}° | Dec {float(dec_obj):.5f}°" if (ra_obj is not None and dec_obj is not None) else None),
+                ("Clasificación IA (ALeRCE)", clase_ia_str),
+                ("Regla física aplicada", ia.get("regla_aplicada")),
+                ("Designación TNS", esc_info.get("nombre_oficial") if esc_info.get("nombre_oficial") else "Sin registro IAU"),
+            ]
+            st.markdown(
+                f"<div class='em-ficha-panel'><h4>Identificación y Clasificación</h4>{_html_kv(filas_id)}</div>",
+                unsafe_allow_html=True,
+            )
+
+            filas_cin = [
+                ("Detecciones reales", cin.get("n_detecciones_reales")),
+                ("Banda evaluada (intrabanda)", cin.get("banda_evaluada")),
+                ("Magnitud pico (AB)", f"{cin['mag_pico']:.2f} mag" if isinstance(cin.get("mag_pico"), (int, float)) else None),
+                ("Edad histórica", f"{cin['edad_historica_dias']:.2f} días" if isinstance(cin.get("edad_historica_dias"), (int, float)) else None),
+                ("Salto de luminosidad", f"{cin['salto_magnitud']:.2f} mag" if isinstance(cin.get("salto_magnitud"), (int, float)) else None),
+                ("Tasa histórica intrabanda", f"{cin['tasa_historica_mag_dia']:.3f} mag/día" if isinstance(cin.get("tasa_historica_mag_dia"), (int, float)) else None),
+                ("Tasa reciente intrabanda", f"{cin['tasa_reciente_mag_dia']:.3f} mag/día" if isinstance(cin.get("tasa_reciente_mag_dia"), (int, float)) else None),
+                ("Decaimiento rápido (<2 d)", "Sí" if cin.get("decaimiento_rapido_detectado") else "No detectado"),
+            ]
+            st.markdown(
+                f"<div class='em-ficha-panel'><h4>Cinética Fotométrica</h4>{_html_kv(filas_cin)}</div>",
+                unsafe_allow_html=True,
+            )
+
+        with f_col2:
+            filas_crono = [
+                ("Fecha de catálogo (Local)", dt_cat_loc.strftime("%Y-%m-%d %H:%M Local") if dt_cat_loc else None),
+                ("Actualización oficial TNS", fechas.get("actualizacion_tns_utc")),
+                ("Fecha de descubrimiento", fechas.get("descubrimiento_utc")),
+                (
+                    "Última detección fotométrica",
+                    f"{dt_fot_loc.strftime('%Y-%m-%d %H:%M Local')} ({mjd_a_utc_str(mjd_fot)} · MJD {float(mjd_fot):.4f})"
+                    if (dt_fot_loc and mjd_fot is not None)
+                    else "Sin curva fotométrica en ALeRCE",
+                ),
+                ("Emisión de ficha", fechas.get("emision_ficha_utc")),
+            ]
+            st.markdown(
+                f"<div class='em-ficha-panel'><h4>Cronología del Evento</h4>{_html_kv(filas_crono)}</div>",
+                unsafe_allow_html=True,
+            )
+
+            es_estelar = evento_actual.get("_cat_key") in ("FLARE", "NOVA")
+            if es_estelar:
+                planetas = est.get("exoplanetas") or []
+                if planetas:
+                    txt_planetas = "; ".join(
+                        f"{p.get('nombre')} ({p.get('masa_m_tierra')} M⊕, P={p.get('periodo_dias')} d)"
+                        for p in planetas
+                    )
+                elif est.get("tiene_exoplanetas") is False:
+                    txt_planetas = "Sin exoplanetas confirmados (radio 60\")"
+                else:
+                    txt_planetas = "No evaluado o catálogo NASA sin respuesta"
+
+                filas_ent = [
+                    ("Contraparte en catálogo", est.get("contraparte_catalogo") or "Sin coincidencia SIMBAD"),
+                    ("Distancia estelar", est.get("distancia_estelar")),
+                    ("Sistema planetario (NASA)", txt_planetas),
+                    ("Distinción VIP", "Sí — Flare con exoplanetas confirmados" if evento_actual.get("vip") else "No"),
+                    ("Evaluación SED quiescente", est.get("sed_estado")),
+                ]
+                titulo_ent = "Contexto Estelar y Planetario"
             else:
-                tab1, tab2 = st.tabs(["Circular Interna (Análisis)", "🚨 Borrador ATel (Urgente)"])
-
-            with tab1:
-                cont_circ = leer_archivo_texto(ruta_circular)
-                if cont_circ:
-                    st.code(cont_circ, language="text")
-                else:
-                    st.warning("Circular en procesamiento...")
-
-            with tab2:
-                ruta_alerta = ruta_aavso if evento_actual.get("tipo") == "flare" else ruta_atel
-                cont_alerta = leer_archivo_texto(ruta_alerta)
-                if cont_alerta:
-                    st.code(cont_alerta, language="text")
-                elif survey == "TNS_GLOBAL":
-                    st.info("Evento ya confirmado espectroscópicamente por la IAU en TNS; no requiere emisión de telegrama ATel.")
-                else:
-                    st.info("El borrador comunitario no aplica o no ha sido generado debido a bloqueos del Escudo.")
-
-        with col2:
-            st.subheader("📊 Evidencia y Contexto Celeste")
-
-            if obs_pa is not None:
-                m1, m2, m3, m4 = st.columns(4)
-                m1.metric("Punta Arenas", obs_pa["condicion"], obs_pa["detalle_cond"])
-                m2.metric("Altura Actual", obs_pa["alt_actual_str"], obs_pa["alt_actual_detalle"])
-                m3.metric("Culminación", obs_pa["transito_str"], obs_pa["transito_detalle"])
-                m4.metric("Altura Máx.", obs_pa["alt_max_str"], obs_pa["masa_aire"])
-
-            ruta_grafico = f"data/curva_luz_{oid_limpio}.png"
-            ruta_halfa = f"data/quimica_halfa_{oid_limpio}.png"
-
-            opciones_evidencia = []
-            if os.path.exists(ruta_grafico):
-                opciones_evidencia.append("Curva de Luz y Carta")
-            if os.path.exists(ruta_halfa):
-                opciones_evidencia.append("Espectroscopía Taxonómica")
-
-            if not opciones_evidencia:
-                st.warning("Gráfica fotométrica reservada o no disponible en la red de origen.")
-            elif len(opciones_evidencia) == 1:
-                st.image(
-                    ruta_grafico if opciones_evidencia[0].startswith("Curva") else ruta_halfa,
-                    use_container_width=True,
+                z_show = f"{cosmo['redshift']:.5f}" if isinstance(cosmo.get("redshift"), (int, float)) else "Desconocido"
+                sep_gal = (
+                    f" ({cosmo['separacion_galaxia_arcsec']:.2f}\")"
+                    if isinstance(cosmo.get("separacion_galaxia_arcsec"), (int, float))
+                    else ""
                 )
-            else:
-                seleccion_evidencia = st.radio(
-                    "Evidencia gráfica:",
-                    opciones_evidencia,
-                    horizontal=True,
-                    label_visibility="collapsed",
-                )
-                if seleccion_evidencia == "Curva de Luz y Carta":
-                    st.image(ruta_grafico, use_container_width=True)
-                else:
-                    st.image(ruta_halfa, use_container_width=True)
+                filas_ent = [
+                    ("Galaxia anfitriona", f"{cosmo.get('galaxia_anfitriona') or 'Desconocida'}{sep_gal}"),
+                    ("Corrimiento al rojo (z)", z_show),
+                    ("Fuente de redshift", cosmo.get("fuente_redshift")),
+                    ("Distancia Hubble (Mpc)", cosmo.get("distancia_hubble_mpc")),
+                    ("Distancia Hubble (Años luz)", cosmo.get("distancia_hubble_mly")),
+                ]
+                titulo_ent = "Contexto Extragaláctico y Cosmológico"
 
-            if ra_obj is not None and dec_obj is not None:
-                st.markdown("##### 🌌 Visor Celeste Interactivo (Aladin Lite)")
-                renderizar_visor_aladin(
-                    float(ra_obj),
-                    float(dec_obj),
-                    evento_actual.get("oid", ""),
-                    altura_px=470,
+            if spec.get("disponible"):
+                clase_sp = spec.get("clase_sdss") or "Sin clase"
+                if spec.get("subclase_sdss"):
+                    clase_sp = f"{clase_sp} ({spec['subclase_sdss']})"
+                z_sp = (
+                    f"{spec['redshift_sdss']:.5f} ± {spec['z_err_sdss']:.5f}"
+                    if (isinstance(spec.get("redshift_sdss"), (int, float)) and isinstance(spec.get("z_err_sdss"), (int, float)))
+                    else (f"{spec['redshift_sdss']:.5f}" if isinstance(spec.get("redshift_sdss"), (int, float)) else "No validado")
                 )
+                ew_sp = f"{spec['ew_halfa_rest']:.2f} Å (reposo)" if isinstance(spec.get("ew_halfa_rest"), (int, float)) else "Fuera de cobertura / N/A"
+                filas_ent.extend(
+                    [
+                        ("Espectro archivo SDSS", f"{clase_sp} · ZWARNING={spec.get('zwarning')}"),
+                        ("Redshift SDSS (vacío)", z_sp),
+                        ("EW H-alfa (reposo)", ew_sp),
+                    ]
+                )
+            elif spec.get("nota"):
+                filas_ent.append(("Espectroscopía", spec.get("nota")))
+
+            st.markdown(
+                f"<div class='em-ficha-panel'><h4>{titulo_ent}</h4>{_html_kv(filas_ent)}</div>",
+                unsafe_allow_html=True,
+            )
     else:
         st.info(f"No hay alertas registradas para la selección actual ({etiqueta_alcance}{sufijo_filtros}).")
 
@@ -2208,10 +2748,10 @@ elif vista == "Cielo sobre Punta Arenas":
     mejor_x = f"X = {min(masas_validas):.2f}" if masas_validas else "—"
 
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Objetos Observables", str(n_visibles), ventana_pa)
-    k2.metric("Sobre el Horizonte Ahora", str(n_ahora), f"Hora local {hora_magallanes.strftime('%H:%M')}")
-    k3.metric("Circumpolares Australes", str(n_circ), "Visibles todo el año")
-    k4.metric("Mejor Masa de Aire", mejor_x, "Menor extinción atmosférica")
+    k1.metric("Objetos Observables", str(n_visibles), ventana_pa, delta_color="off")
+    k2.metric("Sobre el Horizonte Ahora", str(n_ahora), f"Hora local {hora_magallanes.strftime('%H:%M')}", delta_color="off")
+    k3.metric("Circumpolares Australes", str(n_circ), "Visibles todo el año", delta_color="off")
+    k4.metric("Mejor Masa de Aire", mejor_x, "Menor extinción atmosférica", delta_color="off")
 
     st.divider()
 
@@ -2225,13 +2765,13 @@ elif vista == "Cielo sobre Punta Arenas":
             filas_pa.append(
                 {
                     "Objeto": ev.get("oid"),
-                    "Fenómeno": ev.get("_cat_mapa") or str(ev.get("tipo", "")).upper(),
+                    "Fenómeno": ev.get("_cat_mapa"),
                     "Red": ev.get("survey"),
                     "Visibilidad": obs["condicion"],
                     "Altura Actual": f"{obs['alt_actual_str']} ({obs['cardinal']})",
                     "Culminación": f"{obs['transito_str']} · {obs['transito_detalle'].split('·')[-1].strip()}",
                     "Altura Máx.": obs["alt_max_str"],
-                    "Masa de Aire": obs["masa_aire"],
+                    "Masa de Aire": obs["masa_aire"].replace("Masa de aire ", ""),
                     "Dec (°)": round(float(ev["dec"]), 2),
                 }
             )
@@ -2240,7 +2780,7 @@ elif vista == "Cielo sobre Punta Arenas":
 
         st.subheader("🔎 Inspección Directa de un Blanco Austral")
         opciones_salto = {
-            f"{ev.get('oid')} — {ev.get('_cat_mapa') or str(ev.get('tipo', '')).upper()} | Alt. actual {obs['alt_actual_str']} | Máx. {obs['alt_max_str']}": ev.get("oid")
+            f"{ev.get('oid')} — {ev.get('_cat_mapa')} | Alt. actual {obs['alt_actual_str']} | Máx. {obs['alt_max_str']}": ev.get("oid")
             for ev, obs in visibles_pa[:150]
         }
         col_sel, col_btn = st.columns([3, 1])
@@ -2421,14 +2961,14 @@ elif vista == "Arquitectura y Ciencia Abierta":
     st.markdown(
         "**Estación Magallanes** es un nodo independiente de monitoreo astrofísico y ciencia ciudadana que opera de manera "
         "automatizada desde **Punta Arenas, Chile (53° 09' S, 70° 54' W)**. Su propósito es transformar corrientes de alertas "
-        "de grandes sondeos internacionales en expedientes verificados, cartas ópticas y telemetría abierta para investigadores, "
-        "observadores aficionados y público general."
+        "de grandes sondeos internacionales en expedientes verificados, fichas técnicas abiertas, cartas ópticas y telemetría "
+        "para investigadores, observadores aficionados y público general."
     )
 
     st.subheader("📊 Radiografía Viva del Catálogo Histórico")
 
     total_hist = len(catalogo_datos)
-    total_tns_hist = sum(1 for e in catalogo_datos if e.get("survey") == "TNS_GLOBAL" and e.get("tipo") == "supernova")
+    total_tns_hist = sum(1 for e in catalogo_datos if e.get("_cat_key") == "SN_TNS")
     total_obs_sur = sum(
         1
         for e in catalogo_datos
@@ -2444,18 +2984,22 @@ elif vista == "Arquitectura y Ciencia Abierta":
     )
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Eventos Registrados", f"{total_hist:,}".replace(",", "."), "Catálogo maestro acumulado")
-    m2.metric("Supernovas Confirmadas", f"{total_tns_hist:,}".replace(",", "."), "Validadas en TNS / IAU")
-    m3.metric("Observables desde Magallanes", f"{pct_sur:.1f}%", f"{total_obs_sur:,} eventos (Dec ≤ +36.85°)".replace(",", "."))
-    m4.metric("Cobertura Temporal", f"{len(set(fechas_validas))} días", rango_hist)
+    m1.metric("Eventos Registrados", f"{total_hist:,}".replace(",", "."), "Catálogo maestro acumulado", delta_color="off")
+    m2.metric("Supernovas Confirmadas", f"{total_tns_hist:,}".replace(",", "."), "Validadas en TNS / IAU", delta_color="off")
+    m3.metric("Observables desde Magallanes", f"{pct_sur:.1f}%", f"{total_obs_sur:,} eventos (Dec ≤ +36.85°)".replace(",", "."), delta_color="off")
+    m4.metric("Cobertura Temporal", f"{len(set(fechas_validas))} días", rango_hist, delta_color="off")
 
     if total_hist > 0:
         col_g1, col_g2 = st.columns([1.25, 1])
 
         conteo_clases = {}
+        color_por_etiqueta = {}
         for e in catalogo_datos:
-            et = e.get("_cat_mapa") or "Otros"
+            k = e.get("_cat_key") or clasificar_evento_canonico(e)
+            cfg = DEFINICION_CATEGORIAS[k]
+            et = cfg["mapa"]
             conteo_clases[et] = conteo_clases.get(et, 0) + 1
+            color_por_etiqueta[et] = cfg["color"]
         clases_ord = sorted(conteo_clases.items(), key=lambda x: x[1])
 
         fig_clases = go.Figure(
@@ -2464,7 +3008,7 @@ elif vista == "Arquitectura y Ciencia Abierta":
                 y=[k for k, _ in clases_ord],
                 orientation="h",
                 marker=dict(
-                    color=[CONFIG_CATEGORIAS_MAPA.get(k, {}).get("color", "#38bdf8") for k, _ in clases_ord],
+                    color=[color_por_etiqueta.get(k, "#38bdf8") for k, _ in clases_ord],
                     line=dict(color="#090c12", width=1),
                 ),
                 text=[f"{v:,}".replace(",", ".") for _, v in clases_ord],
@@ -2472,7 +3016,7 @@ elif vista == "Arquitectura y Ciencia Abierta":
             )
         )
         fig_clases.update_layout(
-            title="Distribución Acumulada por Fenómeno",
+            title="Distribución Acumulada por Categoría",
             plot_bgcolor="#0e1420",
             paper_bgcolor="#0e1420",
             font=dict(color="#dbe4ee", size=13),
@@ -2528,18 +3072,18 @@ elif vista == "Arquitectura y Ciencia Abierta":
           </div>
           <div class="em-stage">
             <div class="em-stage-num">ETAPA 3</div>
-            <div class="em-stage-title">IA y Cinética</div>
-            <div class="em-stage-desc">Integración con el clasificador chileno <strong>ALeRCE</strong>, evaluación de cinética de curva de luz, cálculo de distancia cosmológica y análisis espectroscópico cuando existe información disponible.</div>
+            <div class="em-stage-title">IA, Cinética y Espectroscopía</div>
+            <div class="em-stage-desc">Integración con <strong>ALeRCE</strong>, evaluación cinética intrabanda con cuatro compuertas físicas, cruce con SIMBAD/Gaia/NED y análisis espectroscópico calibrado en vacío sobre archivo SDSS.</div>
           </div>
           <div class="em-stage">
             <div class="em-stage-num">ETAPA 4</div>
             <div class="em-stage-title">Escudo TNS</div>
-            <div class="em-stage-desc">Verificación cruzada automática contra registros oficiales de la IAU para impedir alertas duplicadas y proteger el rigor técnico de los borradores comunitarios (ATel / AAVSO).</div>
+            <div class="em-stage-desc">Verificación cruzada automática contra el <strong>Transient Name Server (IAU)</strong> para evitar duplicidades, vincular designaciones oficiales y registrar confirmaciones en su fecha oficial de reporte.</div>
           </div>
           <div class="em-stage">
             <div class="em-stage-num">ETAPA 5</div>
-            <div class="em-stage-title">Difusión Abierta</div>
-            <div class="em-stage-desc">Generación de circulares técnicas, cartas ópticas <strong>DSS2</strong>, cálculo de observabilidad para Magallanes y publicación continua en el visor interactivo <strong>Aladin Lite v3</strong>.</div>
+            <div class="em-stage-title">Fichas Abiertas y Difusión</div>
+            <div class="em-stage-desc">Publicación continua de <strong>Fichas Técnicas en JSON</strong>, cartas ópticas <strong>DSS2</strong>, observabilidad en tiempo real para Magallanes y exploración en el visor <strong>Aladin Lite v3</strong>.</div>
           </div>
         </div>
         """,
@@ -2548,16 +3092,16 @@ elif vista == "Arquitectura y Ciencia Abierta":
 
     st.divider()
 
-    st.subheader("📖 Guía Taxonómica de Fenómenos Monitoreados")
+    st.subheader("📖 Clasificación de Eventos Monitoreados")
     t1, t2, t3 = st.columns(3)
 
     with t1:
         st.markdown(
             """
-            <div class="em-tax-card">
+            <div class="em-cat-card">
               <h4>🌟 Eventos Estelares</h4>
               <p><strong>Nova / Variable Cataclísmica (CV):</strong> Sistema binario donde una enana blanca acumula gas de su compañera y produce erupciones termonucleares periódicas en su superficie sin destruirse.</p>
-              <p><strong>Flare VIP (Enana Roja):</strong> Llamarada magnética extrema en estrellas de baja masa (tipo M), clave para evaluar la radiación recibida por eventuales exoplanetas cercanos.</p>
+              <p><strong>Flare Estelar (Enana Roja):</strong> Llamarada magnética rápida confirmada en una estrella local de baja masa. Recibe la distinción <strong>VIP</strong> cuando existen exoplanetas confirmados en el sistema.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -2566,7 +3110,7 @@ elif vista == "Arquitectura y Ciencia Abierta":
     with t2:
         st.markdown(
             """
-            <div class="em-tax-card">
+            <div class="em-cat-card">
               <h4>💥 Explosiones Extragalácticas</h4>
               <p><strong>Supernova (SN Ia / SN II / SN Ibc):</strong> Destrucción explosiva de una estrella por detonación termonuclear de una enana blanca o por colapso gravitacional de una estrella masiva.</p>
               <p><strong>Disrupción de Marea (TDE):</strong> Destrucción de una estrella al cruzar demasiado cerca del horizonte de eventos de un agujero negro supermasivo.</p>
@@ -2578,7 +3122,7 @@ elif vista == "Arquitectura y Ciencia Abierta":
     with t3:
         st.markdown(
             """
-            <div class="em-tax-card">
+            <div class="em-cat-card">
               <h4>🕳️ Núcleos Galácticos Activos</h4>
               <p><strong>AGN / Cuásar:</strong> Región central extremadamente luminosa de una galaxia alimentada por la caída de materia hacia un agujero negro supermasivo.</p>
               <p><strong>Blazar:</strong> Núcleo galáctico activo cuyo chorro relativista apunta casi en dirección a la Tierra, generando variaciones rápidas y energéticas.</p>
