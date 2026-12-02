@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : hunter.py (El Cazador Multipropósito)
-VERSIÓN    : 26.1 (CARTA DSS2 EN RAM, DELTAS TNS ANTI-429 Y RELOJ 4D)
+VERSIÓN    : 27.0 (4 COMPUERTAS FÍSICAS, INTRABANDA REAL, FECHA TNS Y FICHA JSON)
 =============================================================================
 """
 
@@ -39,9 +39,14 @@ try:
 except ImportError:
     Image = None
 
-from laboratorio import ejecutar_pipeline_magallanes
+from laboratorio import (
+    ejecutar_pipeline_magallanes,
+    guardar_ficha_json,
+    calcular_distancia_hubble,
+    sanitizar_oid,
+)
 
-warnings.filterwarnings('ignore')
+warnings.filterwarnings("ignore")
 load_dotenv()
 
 # =====================================================================
@@ -63,23 +68,23 @@ CORTE_DESCUBRIMIENTO_SN = "2025-01-01"
 
 diccionario_categorias = {
     "ZTF": ["SNIa", "SNIbc", "SNII", "SLSN", "CV/Nova", "QSO", "Blazar", "TDE", "AGN"],
-    "LSST": ["SN", "AGN", "VS"] # Diccionario oficial Stamp Classifier Rubin Beta 20260421
+    "LSST": ["SN", "AGN", "VS"],  # Diccionario oficial Stamp Classifier Rubin Beta 20260421
 }
 
-for directorio in ["alertas", "data", "alertas_comunidad", "bitacoras"]:
+for directorio in ["alertas", "data", "bitacoras"]:
     os.makedirs(directorio, exist_ok=True)
+
 
 class TimeoutException(Exception):
     pass
 
+
 def manejador_timeout(signum, frame):
     raise TimeoutException("Timeout crítico: El servidor externo no respondió a tiempo.")
 
-def sanitizar_oid(oid):
-    return str(oid).strip().replace(' ', '_').replace('/', '-')
 
 # =====================================================================
-# 🛰️ ADAPTADORES QUIRÚRGICOS LSST (IA HTMX + FOTOMETRÍA TAP)
+# 🛰️ ADAPTADORES QUIRÚRGICOS LSST (IA HTMX + FOTOMETRÍA TAP INTRABANDA)
 # =====================================================================
 def infiltrar_ia_lsst(oid_puro):
     """
@@ -94,149 +99,276 @@ def infiltrar_ia_lsst(oid_puro):
     try:
         resp = requests.get(url_htmx, headers=headers, timeout=6)
         if resp.status_code == 200:
-            match = re.search(r'<script id="probabilities-data" type="application/json">(.*?)</script>', resp.text, re.DOTALL)
+            match = re.search(
+                r'<script id="probabilities-data" type="application/json">(.*?)</script>',
+                resp.text,
+                re.DOTALL,
+            )
             if match:
                 datos_crudos = json.loads(match.group(1).strip())
                 diccionarios = datos_crudos.get("group_prob_dict", {})
                 llave_rubin = next((k for k in diccionarios.keys() if "stamp_classifier_rubin" in k), None)
                 if llave_rubin and diccionarios[llave_rubin]:
                     clases = diccionarios[llave_rubin]
-                    mejor = max(clases, key=lambda x: x.get('probability', 0))
-                    return mejor.get('class_name', None), float(mejor.get('probability', 0.0))
+                    mejor = max(clases, key=lambda x: x.get("probability", 0))
+                    return mejor.get("class_name", None), float(mejor.get("probability", 0.0))
     except Exception:
         pass
     return None, 0.0
 
-def determinar_fid_lsst(fila_obj):
+
+def _inferir_banda_lsst_objeto(fila_obj):
     """
-    Determina a qué grupo de banda pertenece la detección de LSST revisando
-    las bandas activas en lsst_dia_object:
-    fid = 1 -> Azul/Verde (u, g)
-    fid = 2 -> Rojo/Infrarrojo cercano (r, i, z, y)
+    Respaldo cuando la tabla de detecciones no informa la banda individual:
+    identifica la banda más brillante reportada en lsst_dia_object.
     """
-    for b_azul in ['g_psffluxmax', 'u_psffluxmax']:
-        if b_azul in fila_obj and pd.notna(fila_obj[b_azul]) and float(fila_obj[b_azul]) > 0:
-            return 1
+    mejor_b, mejor_flujo = "r", -1.0
+    for b in ("r", "g", "i", "z", "u", "y"):
+        col = f"{b}_psffluxmax"
+        if col in fila_obj and pd.notna(fila_obj[col]):
+            try:
+                val = float(fila_obj[col])
+                if val > mejor_flujo:
+                    mejor_flujo = val
+                    mejor_b = b
+            except (ValueError, TypeError):
+                pass
+    return mejor_b
+
+
+def _banda_a_fid(banda_str):
+    b = str(banda_str or "").strip().lower()
+    if b in ("u", "g", "1"):
+        return 1
     return 2
+
 
 def obtener_detecciones_lsst(servicio_tap, oid_puro, fila_obj):
     """
-    Descarga las detecciones de LSST vía TAP, convierte flujos (nJy) a
-    magnitudes AB (magpsf, sigmapsf) y, si es detección única (Stamp Classifier),
-    inyecta el límite base 3-sigma para preservar la cinemática y graficación.
+    Descarga exclusivamente las detecciones REALES de LSST vía TAP,
+    convierte flujos (nJy) a magnitudes AB y preserva la banda fotométrica
+    de cada época sin inyectar puntos sintéticos artificiales.
     """
-    consulta_det = f"""
+    consulta_con_banda = f"""
+    SELECT psfflux, psffluxerr, timeprocessedmjdtai, band
+    FROM alerce_tap.lsst_detection
+    WHERE oid = {oid_puro}
+    ORDER BY timeprocessedmjdtai ASC
+    """
+    consulta_basica = f"""
     SELECT psfflux, psffluxerr, timeprocessedmjdtai
     FROM alerce_tap.lsst_detection
     WHERE oid = {oid_puro}
     ORDER BY timeprocessedmjdtai ASC
     """
     filas_validas = []
-    fid_asignado = determinar_fid_lsst(fila_obj)
-    mjd_obj_last = float(fila_obj['lastmjd']) if pd.notna(fila_obj['lastmjd']) else Time(datetime.now(timezone.utc)).mjd
-    mjd_obj_first = float(fila_obj['firstmjd']) if pd.notna(fila_obj['firstmjd']) else mjd_obj_last
+    banda_respaldo = _inferir_banda_lsst_objeto(fila_obj)
+    mjd_obj_last = float(fila_obj["lastmjd"]) if pd.notna(fila_obj["lastmjd"]) else Time(datetime.now(timezone.utc)).mjd
 
+    tabla_det = None
     try:
-        tabla_det = servicio_tap.search(consulta_det).to_table()
+        tabla_det = servicio_tap.search(consulta_con_banda).to_table()
+    except Exception:
+        try:
+            tabla_det = servicio_tap.search(consulta_basica).to_table()
+        except Exception:
+            tabla_det = None
+
+    if tabla_det is not None and len(tabla_det) > 0:
+        tiene_col_band = "band" in [c.lower() for c in tabla_det.colnames]
+        col_band_real = next((c for c in tabla_det.colnames if c.lower() == "band"), None) if tiene_col_band else None
+
         for r in tabla_det:
-            flujo = r['psfflux']
-            flujo_err = r['psffluxerr']
-            mjd_det = r['timeprocessedmjdtai']
+            flujo = r["psfflux"]
+            flujo_err = r["psffluxerr"]
+            mjd_det = r["timeprocessedmjdtai"]
 
             if np.ma.is_masked(flujo) or not np.isfinite(flujo) or float(flujo) <= 0:
                 continue
             flujo_f = float(flujo)
-            err_f = float(flujo_err) if (not np.ma.is_masked(flujo_err) and np.isfinite(flujo_err) and float(flujo_err) > 0) else (flujo_f * 0.1)
+            err_f = (
+                float(flujo_err)
+                if (not np.ma.is_masked(flujo_err) and np.isfinite(flujo_err) and float(flujo_err) > 0)
+                else (flujo_f * 0.1)
+            )
             mjd_f = float(mjd_det) if (not np.ma.is_masked(mjd_det) and np.isfinite(mjd_det)) else mjd_obj_last
+
+            banda_det = banda_respaldo
+            if col_band_real is not None:
+                raw_b = r[col_band_real]
+                if not np.ma.is_masked(raw_b) and raw_b is not None:
+                    b_txt = raw_b.decode("utf-8").strip().lower() if isinstance(raw_b, (bytes, bytearray)) else str(raw_b).strip().lower()
+                    if b_txt:
+                        banda_det = b_txt
 
             mag = -2.5 * math.log10(flujo_f) + 31.4
             sigma = (2.5 / math.log(10.0)) * (err_f / flujo_f)
 
-            filas_validas.append({
-                'mjd': mjd_f,
-                'magpsf': mag,
-                'sigmapsf': max(sigma, 0.01),
-                'fid': fid_asignado,
-                'flujo_err_raw': err_f
-            })
-    except Exception:
-        pass
+            filas_validas.append(
+                {
+                    "mjd": mjd_f,
+                    "magpsf": mag,
+                    "sigmapsf": max(sigma, 0.01),
+                    "fid": _banda_a_fid(banda_det),
+                    "banda": banda_det,
+                }
+            )
 
     if not filas_validas:
-        for col_f in ['r_psffluxmax', 'g_psffluxmax', 'i_psffluxmax', 'z_psffluxmax', 'u_psffluxmax', 'y_psffluxmax']:
+        for b in ("r", "g", "i", "z", "u", "y"):
+            col_f = f"{b}_psffluxmax"
             if col_f in fila_obj and pd.notna(fila_obj[col_f]) and float(fila_obj[col_f]) > 0:
                 flujo_f = float(fila_obj[col_f])
                 mag = -2.5 * math.log10(flujo_f) + 31.4
-                fid_b = 1 if col_f.startswith(('u_', 'g_')) else 2
-                filas_validas.append({
-                    'mjd': mjd_obj_last,
-                    'magpsf': mag,
-                    'sigmapsf': 0.05,
-                    'fid': fid_b,
-                    'flujo_err_raw': flujo_f / 15.0
-                })
+                filas_validas.append(
+                    {
+                        "mjd": mjd_obj_last,
+                        "magpsf": mag,
+                        "sigmapsf": 0.05,
+                        "fid": _banda_a_fid(b),
+                        "banda": b,
+                    }
+                )
                 break
 
     if not filas_validas:
         return pd.DataFrame()
 
-    if len(filas_validas) == 1:
-        p0 = filas_validas[0]
-        flujo_base_3sigma = max(3.0 * p0['flujo_err_raw'], 1.0)
-        mag_base = -2.5 * math.log10(flujo_base_3sigma) + 31.4
-        if mag_base <= p0['magpsf']:
-            mag_base = p0['magpsf'] + 1.2
+    df_out = pd.DataFrame(filas_validas).sort_values("mjd").reset_index(drop=True)
+    return df_out[["mjd", "magpsf", "sigmapsf", "fid", "banda"]]
 
-        filas_validas.insert(0, {
-            'mjd': min(mjd_obj_first, p0['mjd']) - 0.5,
-            'magpsf': mag_base,
-            'sigmapsf': 0.20,
-            'fid': p0['fid'],
-            'flujo_err_raw': p0['flujo_err_raw']
-        })
-
-    df_out = pd.DataFrame(filas_validas)
-    return df_out[['mjd', 'magpsf', 'sigmapsf', 'fid']]
 
 # =====================================================================
-# 🛡️ ESCUDO TNS (PROTOTIPO LOCAL INTEGRADO)
+# ⚙️ MOTOR CINÉTICO ESTRICTAMENTE INTRABANDA (COMPUERTAS 1 Y 2)
+# =====================================================================
+def calcular_cinetica_intrabanda(det, firstmjd_obj=None):
+    """
+    Calcula salto de luminosidad, tasas de variación y evidencia de decaimiento
+    rápido estrictamente dentro de cada banda fotométrica individual (nunca
+    mezclando filtros distintos).
+    """
+    det_work = det.copy()
+    if "banda" not in det_work.columns:
+        mapa_ztf = {1: "g", 2: "r", 3: "i"}
+        det_work["banda"] = det_work["fid"].apply(lambda f: mapa_ztf.get(int(f), str(f)) if pd.notna(f) else "r")
+
+    n_reales = len(det_work)
+    mjd_min_fot = float(det_work["mjd"].min())
+    mjd_max_fot = float(det_work["mjd"].max())
+    mjd_hist = float(firstmjd_obj) if (firstmjd_obj is not None and pd.notna(firstmjd_obj)) else mjd_min_fot
+    edad_dias = max(0.0, mjd_max_fot - mjd_hist)
+
+    mejor_salto = 0.0
+    mejor_tasa = 0.0
+    mejor_tasa_reciente = 0.0
+    banda_evaluada = None
+    decaimiento_rapido = False
+    bandas_con_multiples = 0
+
+    for banda, df_b in det_work.groupby("banda"):
+        df_b = df_b.sort_values("mjd").reset_index(drop=True)
+        if len(df_b) < 2:
+            continue
+
+        dt_total = float(df_b["mjd"].max() - df_b["mjd"].min())
+        if dt_total <= 1e-4:
+            continue
+
+        bandas_con_multiples += 1
+        idx_pico = int(df_b["magpsf"].idxmin())
+        mag_pico_b = float(df_b.loc[idx_pico, "magpsf"])
+        mjd_pico_b = float(df_b.loc[idx_pico, "mjd"])
+        amp_b = float(df_b["magpsf"].max() - mag_pico_b)
+
+        # Tasa histórica intrabanda
+        dias_al_pico = mjd_pico_b - float(df_b["mjd"].min())
+        if dias_al_pico > 0.02:
+            tasa_b = amp_b / dias_al_pico
+        else:
+            # Si el brillo máximo es el primer punto, evaluar pendiente real sobre la línea base disponible
+            tasa_b = amp_b / max(dt_total, 0.25)
+
+        # Tasa reciente intrabanda (ventana de 30 días cuando el objeto tiene historial largo)
+        tasa_rec_b = tasa_b
+        if dt_total > 30.0:
+            corte_rec = float(df_b["mjd"].max()) - 30.0
+            df_rec = df_b[df_b["mjd"] >= corte_rec]
+            df_ant = df_b[df_b["mjd"] < corte_rec]
+            if not df_rec.empty and not df_ant.empty:
+                salto_rec = float(df_ant["magpsf"].median() - df_rec["magpsf"].min())
+                mjd_p_rec = float(df_rec.loc[df_rec["magpsf"].idxmin(), "mjd"])
+                dias_p_rec = mjd_p_rec - float(df_rec["mjd"].min())
+                if dias_p_rec <= 0.05:
+                    dias_p_rec = max(float(df_rec["mjd"].max() - df_rec["mjd"].min()), 0.5)
+                tasa_rec_b = (salto_rec / dias_p_rec) if salto_rec > 0 else 0.0
+
+        # Compuerta 2: detección de perfil de llamarada (decaimiento rápido tras el pico en la misma banda)
+        df_post = df_b[df_b["mjd"] > mjd_pico_b]
+        if not df_post.empty:
+            for _, row_p in df_post.iterrows():
+                dt_post = float(row_p["mjd"]) - mjd_pico_b
+                dmag_caida = float(row_p["magpsf"]) - mag_pico_b
+                if dt_post > 0.005 and dt_post <= 2.0 and dmag_caida >= 0.40:
+                    if (dmag_caida / dt_post) >= 0.50:
+                        decaimiento_rapido = True
+                        break
+
+        if amp_b >= mejor_salto:
+            mejor_salto = amp_b
+            mejor_tasa = tasa_b
+            mejor_tasa_reciente = tasa_rec_b
+            banda_evaluada = str(banda)
+
+    return {
+        "n_detecciones_reales": n_reales,
+        "bandas_con_multiples": bandas_con_multiples,
+        "banda_evaluada": banda_evaluada,
+        "edad_dias": edad_dias,
+        "salto_luminosidad": mejor_salto,
+        "tasa_acel_historica": mejor_tasa,
+        "tasa_acel_reciente": mejor_tasa_reciente,
+        "decaimiento_rapido": decaimiento_rapido,
+        "mjd_max": mjd_max_fot,
+        "mjd_min": mjd_min_fot,
+    }
+
+
+# =====================================================================
+# 🛡️ ESCUDO TNS (VERIFICACIÓN DE REGISTRO OFICIAL IAU)
 # =====================================================================
 def consultar_escudo_tns(nombre_interno):
     TNS_BOT_ID = os.getenv("TNS_BOT_ID")
     TNS_API_KEY = os.getenv("TNS_API_KEY")
-    if not TNS_BOT_ID or not TNS_API_KEY: return None, None
+    if not TNS_BOT_ID or not TNS_API_KEY:
+        return None, None
 
-    headers = {'User-Agent': f'tns_marker{{"tns_id":{TNS_BOT_ID}, "type":"bot", "name":"Magallanes_Bot"}}'}
+    headers = {"User-Agent": f'tns_marker{{"tns_id":{TNS_BOT_ID}, "type":"bot", "name":"Magallanes_Bot"}}'}
     payload = {"api_key": TNS_API_KEY, "data": json.dumps({"internal_name": nombre_interno})}
 
     try:
-        respuesta = requests.post('https://www.wis-tns.org/api/get/search', headers=headers, data=payload, timeout=8)
+        respuesta = requests.post("https://www.wis-tns.org/api/get/search", headers=headers, data=payload, timeout=8)
         if respuesta.status_code == 200:
-            datos = respuesta.json().get('data', {})
-            resultados = datos.get('reply', []) if isinstance(datos, dict) else (datos if isinstance(datos, list) else [])
+            datos = respuesta.json().get("data", {})
+            resultados = datos.get("reply", []) if isinstance(datos, dict) else (datos if isinstance(datos, list) else [])
 
             if resultados and isinstance(resultados, list) and isinstance(resultados[0], dict):
                 hit = resultados[0]
-                prefijo = hit.get('prefix', 'AT')
-                nombre_oficial = hit.get('objname', '')
+                prefijo = hit.get("prefix", "AT")
+                nombre_oficial = hit.get("objname", "")
                 return prefijo, f"{prefijo} {nombre_oficial}".strip()
-    except Exception: pass
+    except Exception:
+        pass
     return None, None
+
 
 # =====================================================================
 # FUNCIONES DE ALMACENAMIENTO LOCAL Y MEMORIA DE TAMIZ
 # =====================================================================
-def guardar_archivo_texto(ruta, contenido):
-    os.makedirs(os.path.dirname(ruta) if os.path.dirname(ruta) else '.', exist_ok=True)
-    try:
-        with open(ruta, 'w', encoding='utf-8') as f:
-            f.write(contenido)
-    except Exception: pass
-
 def guardar_grafico_memoria(fig, ruta_relativa):
     os.makedirs(os.path.dirname(ruta_relativa), exist_ok=True)
-    fig.savefig(ruta_relativa, dpi=150, bbox_inches='tight')
+    fig.savefig(ruta_relativa, dpi=150, bbox_inches="tight")
     plt.close(fig)
+
 
 def cargar_catalogo_maestro():
     if os.path.exists(CATALOGO_JSON):
@@ -248,9 +380,11 @@ def cargar_catalogo_maestro():
             pass
     return {}
 
+
 def guardar_catalogo_maestro(catalogo_dict):
     with open(CATALOGO_JSON, "w", encoding="utf-8") as f:
         json.dump(list(catalogo_dict.values()), f, indent=4, ensure_ascii=False)
+
 
 def cargar_historial_vistos(mjd_actual, catalogo_dict):
     """
@@ -287,6 +421,7 @@ def cargar_historial_vistos(mjd_actual, catalogo_dict):
 
     return historial
 
+
 def guardar_historial_vistos(historial_dict):
     try:
         with open(ARCHIVO_HISTORIAL, "w", encoding="utf-8") as f:
@@ -294,21 +429,24 @@ def guardar_historial_vistos(historial_dict):
     except Exception:
         pass
 
+
 def obtener_mjd_rastreo():
     if not os.path.exists(ARCHIVO_MJD):
         return round(Time(datetime.now(timezone.utc) - timedelta(days=2)).mjd, 4)
-    with open(ARCHIVO_MJD, 'r', encoding='utf-8') as f:
+    with open(ARCHIVO_MJD, "r", encoding="utf-8") as f:
         return round(float(f.read().strip()), 4)
 
+
 def guardar_mjd_rastreo(mjd):
-    with open(ARCHIVO_MJD, 'w', encoding='utf-8') as f:
+    with open(ARCHIVO_MJD, "w", encoding="utf-8") as f:
         f.write(str(round(float(mjd), 4)))
+
 
 def obtener_tracker_tns():
     if not os.path.exists(ARCHIVO_TRACKER_TNS):
         return None
     try:
-        with open(ARCHIVO_TRACKER_TNS, 'r', encoding='utf-8') as f:
+        with open(ARCHIVO_TRACKER_TNS, "r", encoding="utf-8") as f:
             txt = f.read().strip()
             if len(txt) >= 19:
                 return txt[:19]
@@ -316,79 +454,85 @@ def obtener_tracker_tns():
         pass
     return None
 
+
 def guardar_tracker_tns(fecha_utc_str):
     try:
-        with open(ARCHIVO_TRACKER_TNS, 'w', encoding='utf-8') as f:
+        with open(ARCHIVO_TRACKER_TNS, "w", encoding="utf-8") as f:
             f.write(str(fecha_utc_str).strip())
     except Exception:
         pass
 
+
 def registrar_log(mensaje, log_file):
     print(mensaje)
-    fecha_hora = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
-    with open(log_file, 'a', encoding='utf-8') as f:
+    fecha_hora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    with open(log_file, "a", encoding="utf-8") as f:
         f.write(f"[{fecha_hora}] {mensaje}\n")
 
-def calcular_distancia_hubble(z):
-    try:
-        if z is None or str(z).strip() == "": return "Desconocida", "N/A"
-        z_float = float(z)
-        if z_float <= 0: return "Desconocida", "N/A"
-        c = 299792.458
-        H0_local, H0_temprano = 73.0, 67.4
-        dist_min_mpc, dist_max_mpc = (c * z_float) / H0_local, (c * z_float) / H0_temprano
-        dist_min_mly, dist_max_mly = dist_min_mpc * 3.26156, dist_max_mpc * 3.26156
-        return f"Entre {dist_min_mpc:.2f} y {dist_max_mpc:.2f} Megaparsecs", f"(Aprox. {dist_min_mly:.2f} a {dist_max_mly:.2f} M Años luz)"
-    except (ValueError, TypeError):
-        return "Desconocida", "N/A"
 
 def propagar_epoca_gaia(ra_gaia, dec_gaia, pm_ra, pm_dec, paralaje_mas, mjd_alerta):
-    if paralaje_mas is None or paralaje_mas <= 0 or pm_ra is None or pm_dec is None: return ra_gaia, dec_gaia
+    if paralaje_mas is None or paralaje_mas <= 0 or pm_ra is None or pm_dec is None:
+        return ra_gaia, dec_gaia
     try:
         dist_pc = 1000.0 / paralaje_mas
         c_gaia = SkyCoord(
-            ra=ra_gaia * u.deg, dec=dec_gaia * u.deg, distance=dist_pc * u.pc,
-            pm_ra_cosdec=pm_ra * u.mas / u.yr, pm_dec=pm_dec * u.mas / u.yr,
-            obstime=Time('2016.0', format='jyear'), frame='icrs'
+            ra=ra_gaia * u.deg,
+            dec=dec_gaia * u.deg,
+            distance=dist_pc * u.pc,
+            pm_ra_cosdec=pm_ra * u.mas / u.yr,
+            pm_dec=pm_dec * u.mas / u.yr,
+            obstime=Time("2016.0", format="jyear"),
+            frame="icrs",
         )
-        t_alerta = Time(mjd_alerta, format='mjd')
+        t_alerta = Time(mjd_alerta, format="mjd")
         c_alerta = c_gaia.apply_space_motion(new_obstime=t_alerta)
         return c_alerta.ra.deg, c_alerta.dec.deg
-    except Exception: return ra_gaia, dec_gaia
+    except Exception:
+        return ra_gaia, dec_gaia
+
 
 def obtener_datos_astronomicos(coordenadas, mjd_alerta):
+    """
+    Consulta SIMBAD y astrometría Gaia DR3 proyectada para confirmar contraparte
+    estelar, galáctica o cuásar antes de aplicar las compuertas físicas.
+    """
     nombre, distancia, tipo, metalicidad = "No catalogada", "Desconocida", "Desconocido", "Desconocida"
-    es_cuasar, es_estrella, es_galaxia, es_vip = False, False, False, False
+    es_cuasar, es_estrella, es_galaxia, es_enana_m_simbad = False, False, False, False
     redshift_simbad = 0.0
+
     try:
         signal.signal(signal.SIGALRM, manejador_timeout)
         signal.alarm(10)
         custom_simbad = Simbad()
         custom_simbad.TIMEOUT = 8
-        custom_simbad.add_votable_fields('plx', 'sp', 'fe_h', 'otype', 'rvz_redshift')
-        resultado = custom_simbad.query_region(coordenadas, radius=3*u.arcsec)
+        custom_simbad.add_votable_fields("plx", "sp", "fe_h", "otype", "rvz_redshift")
+        resultado = custom_simbad.query_region(coordenadas, radius=3 * u.arcsec)
 
         if resultado is not None and len(resultado) > 0:
-            raw_name = resultado['MAIN_ID'][0]
-            nombre = raw_name.decode('utf-8') if hasattr(raw_name, 'decode') else str(raw_name)
+            raw_name = resultado["MAIN_ID"][0]
+            nombre = raw_name.decode("utf-8") if hasattr(raw_name, "decode") else str(raw_name)
 
-            if 'OTYPE' in resultado.colnames:
-                raw_otype = resultado['OTYPE'][0]
-                if not np.ma.is_masked(raw_otype): tipo = raw_otype.decode('utf-8') if hasattr(raw_otype, 'decode') else str(raw_otype)
-            if 'PLX_VALUE' in resultado.colnames:
-                plx = resultado['PLX_VALUE'][0]
-                if not np.ma.is_masked(plx) and not np.isnan(plx) and float(plx) > 0: distancia = f"~{(1000.0 / float(plx)) * 3.26156:.1f} Años Luz"
+            if "OTYPE" in resultado.colnames:
+                raw_otype = resultado["OTYPE"][0]
+                if not np.ma.is_masked(raw_otype):
+                    tipo = raw_otype.decode("utf-8") if hasattr(raw_otype, "decode") else str(raw_otype)
+            if "PLX_VALUE" in resultado.colnames:
+                plx = resultado["PLX_VALUE"][0]
+                if not np.ma.is_masked(plx) and not np.isnan(plx) and float(plx) > 0:
+                    distancia = f"~{(1000.0 / float(plx)) * 3.26156:.1f} Años Luz"
 
-            if 'RVZ_REDSHIFT' in resultado.colnames:
-                raw_z = resultado['RVZ_REDSHIFT'][0]
+            if "RVZ_REDSHIFT" in resultado.colnames:
+                raw_z = resultado["RVZ_REDSHIFT"][0]
                 if not np.ma.is_masked(raw_z) and not np.isnan(float(raw_z)):
                     redshift_simbad = float(raw_z)
 
             tipo_upper = str(tipo).upper()
             es_cuasar = any(x in tipo_upper for x in ["QSO", "AGN", "BLAZAR", "BLLAC", "SEYFERT"])
-            es_estrella = any(x in tipo_upper for x in ["STAR", "FLARE", "CV", "NOVA", "WHITE DWARF", "V*"])
+            es_estrella = any(x in tipo_upper for x in ["STAR", "FLARE", "CV", "NOVA", "WHITE DWARF", "V*", "DWARF"])
             es_galaxia = any(x in tipo_upper for x in ["GALAXY", "GLS", "LSB"])
-            if any(x in tipo_upper for x in ["M DWARF", "DM", "FLARE STAR", "UV CETI"]): es_vip = True
+            if any(x in tipo_upper for x in ["M DWARF", "DM", "FLARE STAR", "UV CETI", "ERUPTIVE"]):
+                es_enana_m_simbad = True
+                es_estrella = True
     except Exception:
         pass
     finally:
@@ -398,16 +542,18 @@ def obtener_datos_astronomicos(coordenadas, mjd_alerta):
         try:
             signal.signal(signal.SIGALRM, manejador_timeout)
             signal.alarm(12)
-            v = Vizier(columns=['RA_ICRS', 'DE_ICRS', 'pmRA', 'pmDE', 'Plx', 'e_Plx'], catalog="I/355/gaiadr3")
+            v = Vizier(columns=["RA_ICRS", "DE_ICRS", "pmRA", "pmDE", "Plx", "e_Plx"], catalog="I/355/gaiadr3")
             v.TIMEOUT = 10
-            resultado_gaia = v.query_region(coordenadas, radius=15.0*u.arcsec)
+            resultado_gaia = v.query_region(coordenadas, radius=15.0 * u.arcsec)
             if len(resultado_gaia) > 0:
                 for fila in resultado_gaia[0]:
-                    plx_gaia = fila['Plx']
-                    e_plx_gaia = fila['e_Plx']
+                    plx_gaia = fila["Plx"]
+                    e_plx_gaia = fila["e_Plx"]
                     if not np.ma.is_masked(plx_gaia) and not np.isnan(plx_gaia) and plx_gaia > (3 * e_plx_gaia):
-                        ra_futuro, dec_futuro = propagar_epoca_gaia(fila['RA_ICRS'], fila['DE_ICRS'], fila['pmRA'], fila['pmDE'], plx_gaia, mjd_alerta)
-                        c_futuro = SkyCoord(ra=ra_futuro*u.deg, dec=dec_futuro*u.deg)
+                        ra_futuro, dec_futuro = propagar_epoca_gaia(
+                            fila["RA_ICRS"], fila["DE_ICRS"], fila["pmRA"], fila["pmDE"], plx_gaia, mjd_alerta
+                        )
+                        c_futuro = SkyCoord(ra=ra_futuro * u.deg, dec=dec_futuro * u.deg)
                         if coordenadas.separation(c_futuro) <= 2.0 * u.arcsec:
                             es_estrella = True
                             tipo = "Estrella (Confirmada por Astrometría Gaia DR3 Proyectada)"
@@ -418,7 +564,18 @@ def obtener_datos_astronomicos(coordenadas, mjd_alerta):
         finally:
             signal.alarm(0)
 
-    return nombre, distancia, tipo, metalicidad, es_cuasar, es_estrella, es_galaxia, es_vip, redshift_simbad
+    return (
+        nombre,
+        distancia,
+        tipo,
+        metalicidad,
+        es_cuasar,
+        es_estrella,
+        es_galaxia,
+        es_enana_m_simbad,
+        redshift_simbad,
+    )
+
 
 def obtener_carta_dss2_ram(ra_float, dec_float, fov_arcmin=5.0):
     """
@@ -450,44 +607,112 @@ def obtener_carta_dss2_ram(ra_float, dec_float, fov_arcmin=5.0):
         pass
     return None
 
-def graficar_curva(det, id_evento, red_descubridora, ra_float, dec_float, tipo_evento_final="supernova", es_vip=False):
-    plt.style.use('dark_background')
-    fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(16, 6.8), gridspec_kw={'width_ratios': [1.2, 1.0]}
-    )
-    fig.patch.set_facecolor('#0f0f0f')
-    ax1.set_facecolor('#1a1a1a')
-    ax2.set_facecolor('#1a1a1a')
 
-    color_destaque = '#ff00ff' if es_vip else ('cyan' if tipo_evento_final in ["supernova", "agn", "blazar", "tde"] else 'yellow')
+def graficar_curva(det, id_evento, red_descubridora, ra_float, dec_float, tipo_evento_final="supernova", es_vip=False):
+    plt.style.use("dark_background")
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(16, 6.8), gridspec_kw={"width_ratios": [1.2, 1.0]}
+    )
+    fig.patch.set_facecolor("#0f0f0f")
+    ax1.set_facecolor("#1a1a1a")
+    ax2.set_facecolor("#1a1a1a")
+
+    color_destaque = (
+        "#ff00ff"
+        if es_vip
+        else ("cyan" if tipo_evento_final in ["supernova", "agn", "blazar", "tde"] else "yellow")
+    )
 
     if det is not None and not det.empty:
         det_plot = det.copy()
-        if 'fecha_humana' not in det_plot.columns:
-            det_plot['fecha_humana'] = Time(det_plot['mjd'].values, format='mjd').to_datetime()
-        banda_g, banda_r = det_plot[det_plot['fid'] == 1], det_plot[det_plot['fid'] == 2]
+        if "fecha_humana" not in det_plot.columns:
+            det_plot["fecha_humana"] = Time(det_plot["mjd"].values, format="mjd").to_datetime()
+        banda_g, banda_r = det_plot[det_plot["fid"] == 1], det_plot[det_plot["fid"] == 2]
         if not banda_g.empty:
-            ax1.errorbar(banda_g['fecha_humana'], banda_g['magpsf'], yerr=banda_g['sigmapsf'], fmt='o', color='#39ff14', alpha=0.6, markersize=5, label='Banda g / u')
+            ax1.errorbar(
+                banda_g["fecha_humana"],
+                banda_g["magpsf"],
+                yerr=banda_g["sigmapsf"],
+                fmt="o",
+                color="#39ff14",
+                alpha=0.7,
+                markersize=6,
+                label="Banda g / u",
+            )
         if not banda_r.empty:
-            ax1.errorbar(banda_r['fecha_humana'], banda_r['magpsf'], yerr=banda_r['sigmapsf'], fmt='o', color='#ff3333', alpha=0.6, markersize=5, label='Banda r / i / z / y')
-        det_sorted = det_plot.sort_values(by='mjd')
-        ax1.scatter(det_sorted.iloc[-1]['fecha_humana'], det_sorted.iloc[-1]['magpsf'], color=color_destaque, marker='*', s=400, edgecolor='white', zorder=5, label='¡Última Detección!')
-        ax1.invert_yaxis()
-        ax1.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m-%d'))
-        ax1.tick_params(axis='x', rotation=45)
-        ax1.set_xlabel("Fecha de Observación (UTC)", color='lightgray')
-        ax1.set_ylabel("Magnitud Aparente (Brillo)", color='lightgray')
-        ax1.legend(facecolor='#0f0f0f', edgecolor='gray')
-    else:
-        ax1.text(0.5, 0.65, "FOTOMETRÍA RESERVADA", color='#ffcc00', fontsize=22, ha='center', va='center', fontweight='bold')
-        ax1.text(0.5, 0.45, "Matriz alojada en el Transient Name Server.", color='lightgray', fontsize=12, ha='center', va='center')
-        ax1.set_xticks([]); ax1.set_yticks([])
+            ax1.errorbar(
+                banda_r["fecha_humana"],
+                banda_r["magpsf"],
+                yerr=banda_r["sigmapsf"],
+                fmt="o",
+                color="#ff3333",
+                alpha=0.7,
+                markersize=6,
+                label="Banda r / i / z / y",
+            )
+        det_sorted = det_plot.sort_values(by="mjd")
+        etiqueta_ultima = "Detección inicial única" if len(det_sorted) == 1 else "Última detección"
+        ax1.scatter(
+            det_sorted.iloc[-1]["fecha_humana"],
+            det_sorted.iloc[-1]["magpsf"],
+            color=color_destaque,
+            marker="*",
+            s=360,
+            edgecolor="white",
+            zorder=5,
+            label=etiqueta_ultima,
+        )
+        if len(det_sorted) == 1:
+            dt_unica = det_sorted.iloc[0]["fecha_humana"]
+            mag_unica = float(det_sorted.iloc[0]["magpsf"])
+            ax1.set_xlim(dt_unica - timedelta(days=1), dt_unica + timedelta(days=1))
+            ax1.set_ylim(mag_unica + 0.9, mag_unica - 0.9)
+            ax1.text(
+                0.5,
+                0.08,
+                "Primera época detectada — Sin segunda detección aún",
+                transform=ax1.transAxes,
+                color="#cbd5e1",
+                fontsize=9.5,
+                ha="center",
+                bbox=dict(boxstyle="round,pad=0.3", facecolor="#0f141e", edgecolor="#334155", alpha=0.85),
+            )
+        else:
+            ax1.invert_yaxis()
 
-    ax1.set_title(f"Telemetría Fotométrica: {id_evento}", color='white', pad=14)
-    ax1.grid(True, linestyle='-', color='#333333', alpha=0.7)
+        ax1.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m-%d"))
+        ax1.tick_params(axis="x", rotation=45)
+        ax1.set_xlabel("Fecha de Observación (UTC)", color="lightgray")
+        ax1.set_ylabel("Magnitud Aparente (AB)", color="lightgray")
+        ax1.legend(facecolor="#0f0f0f", edgecolor="gray")
+    else:
+        ax1.text(
+            0.5,
+            0.62,
+            "FOTOMETRÍA NO DISPONIBLE EN ALERCE",
+            color="#ffcc00",
+            fontsize=17,
+            ha="center",
+            va="center",
+            fontweight="bold",
+        )
+        ax1.text(
+            0.5,
+            0.44,
+            "Registro confirmado en el Transient Name Server (TNS).",
+            color="lightgray",
+            fontsize=11.5,
+            ha="center",
+            va="center",
+        )
+        ax1.set_xticks([])
+        ax1.set_yticks([])
+
+    ax1.set_title(f"Telemetría Fotométrica: {id_evento}", color="white", pad=14)
+    ax1.grid(True, linestyle="-", color="#333333", alpha=0.7)
 
     try:
-        coordenadas = SkyCoord(ra=ra_float*u.degree, dec=dec_float*u.degree, frame='icrs')
+        coordenadas = SkyCoord(ra=ra_float * u.degree, dec=dec_float * u.degree, frame="icrs")
         constelacion = get_constellation(coordenadas)
     except Exception:
         constelacion = "Desconocida"
@@ -495,66 +720,73 @@ def graficar_curva(det, id_evento, red_descubridora, ra_float, dec_float, tipo_e
     fov_arcmin = 5.0
     mitad_fov = fov_arcmin / 2.0
     imagen_dss2 = obtener_carta_dss2_ram(ra_float, dec_float, fov_arcmin=fov_arcmin)
-    sombra_texto = [path_effects.withStroke(linewidth=2.5, foreground='black')]
+    sombra_texto = [path_effects.withStroke(linewidth=2.5, foreground="black")]
 
     if imagen_dss2 is not None:
-        ax2.imshow(imagen_dss2, extent=[-mitad_fov, mitad_fov, -mitad_fov, mitad_fov], origin='upper')
+        ax2.imshow(imagen_dss2, extent=[-mitad_fov, mitad_fov, -mitad_fov, mitad_fov], origin="upper")
         ax2.set_xlim(-mitad_fov, mitad_fov)
         ax2.set_ylim(-mitad_fov, mitad_fov)
-        ax2.set_aspect('equal', adjustable='box')
+        ax2.set_aspect("equal", adjustable="box")
 
-        # Retícula abierta para no tapar el transitorio ni el núcleo de la galaxia anfitriona
         gap, largo = 0.20, 0.68
         for x0, x1, y0, y1 in [(-largo, -gap, 0, 0), (gap, largo, 0, 0), (0, 0, -largo, -gap), (0, 0, gap, largo)]:
-            ax2.plot([x0, x1], [y0, y1], color='black', linewidth=3.2, zorder=6)
+            ax2.plot([x0, x1], [y0, y1], color="black", linewidth=3.2, zorder=6)
             ax2.plot([x0, x1], [y0, y1], color=color_destaque, linewidth=1.8, zorder=7)
 
-        # Barra de escala angular de 1 arcmin (60") en esquina inferior izquierda
-        ax2.plot([-2.25, -1.25], [-2.18, -2.18], color='black', linewidth=4.0, zorder=6)
-        ax2.plot([-2.25, -1.25], [-2.18, -2.18], color='white', linewidth=2.2, zorder=7)
-        t_esc = ax2.text(-1.75, -1.98, "1' (60\")", color='white', fontsize=9, fontweight='bold', ha='center', zorder=8)
+        ax2.plot([-2.25, -1.25], [-2.18, -2.18], color="black", linewidth=4.0, zorder=6)
+        ax2.plot([-2.25, -1.25], [-2.18, -2.18], color="white", linewidth=2.2, zorder=7)
+        t_esc = ax2.text(-1.75, -1.98, "1' (60\")", color="white", fontsize=9, fontweight="bold", ha="center", zorder=8)
         t_esc.set_path_effects(sombra_texto)
 
-        # Brújula astronómica estándar (Norte arriba +y, Este izquierda -x) en esquina inferior derecha
         cx, cy = 2.15, -2.18
-        ax2.annotate("", xy=(cx, cy + 0.56), xytext=(cx, cy), arrowprops=dict(arrowstyle="->", color='white', lw=1.8), zorder=8)
-        ax2.annotate("", xy=(cx - 0.56, cy), xytext=(cx, cy), arrowprops=dict(arrowstyle="->", color='white', lw=1.8), zorder=8)
-        tn = ax2.text(cx, cy + 0.64, "N", color='white', fontsize=9, fontweight='bold', ha='center', va='bottom', zorder=8)
-        te = ax2.text(cx - 0.65, cy, "E", color='white', fontsize=9, fontweight='bold', va='center', ha='right', zorder=8)
+        ax2.annotate("", xy=(cx, cy + 0.56), xytext=(cx, cy), arrowprops=dict(arrowstyle="->", color="white", lw=1.8), zorder=8)
+        ax2.annotate("", xy=(cx - 0.56, cy), xytext=(cx, cy), arrowprops=dict(arrowstyle="->", color="white", lw=1.8), zorder=8)
+        tn = ax2.text(cx, cy + 0.64, "N", color="white", fontsize=9, fontweight="bold", ha="center", va="bottom", zorder=8)
+        te = ax2.text(cx - 0.65, cy, "E", color="white", fontsize=9, fontweight="bold", ha="center", va="center", zorder=8)
         tn.set_path_effects(sombra_texto)
         te.set_path_effects(sombra_texto)
 
-        # Etiqueta de fuente en esquina superior derecha
         ax2.text(
-            2.34, 2.30, f"DSS2 Color · {red_descubridora}",
-            color='#f0f0f0', fontsize=8.5, ha='right', va='top', zorder=8,
-            bbox=dict(boxstyle='round,pad=0.25', facecolor='#000000', alpha=0.68, edgecolor='#555555')
+            2.34,
+            2.30,
+            f"DSS2 Color · {red_descubridora}",
+            color="#f0f0f0",
+            fontsize=8.5,
+            ha="right",
+            va="top",
+            zorder=8,
+            bbox=dict(boxstyle="round,pad=0.25", facecolor="#000000", alpha=0.68, edgecolor="#555555"),
         )
         ax2.set_xticks([-2, -1, 0, 1, 2])
         ax2.set_yticks([-2, -1, 0, 1, 2])
         ax2.set_xticklabels(["+2'", "+1'", "0'", "-1'", "-2'"])
         ax2.set_yticklabels(["-2'", "-1'", "0'", "+1'", "+2'"])
-        ax2.set_title(f"Carta de Búsqueda en {constelacion} (5' × 5')", color='white', pad=14)
-        ax2.set_xlabel(f"RA {ra_float:.5f}° | Dec {dec_float:.5f}° (N↑ E←)", color='lightgray')
-        ax2.set_ylabel("Desplazamiento Angular (arcmin)", color='lightgray')
-        ax2.grid(True, linestyle=':', color='white', alpha=0.22)
+        ax2.set_title(f"Carta de Búsqueda en {constelacion} (5' × 5')", color="white", pad=14)
+        ax2.set_xlabel(f"RA {ra_float:.5f}° | Dec {dec_float:.5f}° (N↑ E←)", color="lightgray")
+        ax2.set_ylabel("Desplazamiento Angular (arcmin)", color="lightgray")
+        ax2.grid(True, linestyle=":", color="white", alpha=0.22)
     else:
-        ax2.scatter(ra_float, dec_float, color=color_destaque, marker='+', s=450, linewidths=2.5, label=f'Posición {red_descubridora}')
+        ax2.scatter(ra_float, dec_float, color=color_destaque, marker="+", s=450, linewidths=2.5, label=f"Posición {red_descubridora}")
         ax2.set_xlim(ra_float + 0.15, ra_float - 0.15)
         ax2.set_ylim(dec_float - 0.15, dec_float + 0.15)
-        ax2.set_aspect('equal', adjustable='box')
-        ax2.set_title(f"Coordenadas en {constelacion}", color='white', pad=14)
-        ax2.set_xlabel("Ascensión Recta (RA)", color='lightgray')
-        ax2.set_ylabel("Declinación (Dec)", color='lightgray')
-        ax2.legend(facecolor='#0f0f0f', edgecolor='gray', loc='upper right')
-        ax2.grid(True, linestyle=':', color='#444444')
+        ax2.set_aspect("equal", adjustable="box")
+        ax2.set_title(f"Coordenadas en {constelacion}", color="white", pad=14)
+        ax2.set_xlabel("Ascensión Recta (RA)", color="lightgray")
+        ax2.set_ylabel("Declinación (Dec)", color="lightgray")
+        ax2.legend(facecolor="#0f0f0f", edgecolor="gray", loc="upper right")
+        ax2.grid(True, linestyle=":", color="#444444")
 
-    titulo_vip = "[OBJETIVO VIP ESTACIÓN MAGALLANES]" if es_vip else f"Reporte Astronómico: {tipo_evento_final.upper()}"
+    titulo_vip = (
+        "[FLARE VIP · SISTEMA CON EXOPLANETAS]"
+        if es_vip
+        else f"Reporte Astronómico: {tipo_evento_final.upper()}"
+    )
     plt.tight_layout(rect=[0, 0.02, 1.0, 0.92])
-    plt.suptitle(titulo_vip, fontsize=19, color=color_destaque, fontweight='bold', y=0.98)
+    plt.suptitle(titulo_vip, fontsize=19, color=color_destaque, fontweight="bold", y=0.98)
 
     ruta_grafico = f"data/curva_luz_{sanitizar_oid(id_evento)}.png"
     guardar_grafico_memoria(fig, ruta_grafico)
+
 
 # =====================================================================
 # 📡 SINCRONIZACIÓN AUTOMÁTICA TNS EN RAM (CSV PÚBLICOS + RESPALDO MANUAL)
@@ -577,6 +809,7 @@ def clasificar_tipo_tns(clasificacion_str):
         return "supernova"
     return None
 
+
 def parsear_fecha_tns_a_mjd(fecha_str):
     try:
         txt = str(fecha_str or "").strip()
@@ -586,6 +819,7 @@ def parsear_fecha_tns_a_mjd(fecha_str):
     except Exception:
         pass
     return None
+
 
 def iterar_zip_tns_en_ram(contenido_bytes):
     """
@@ -614,6 +848,7 @@ def iterar_zip_tns_en_ram(contenido_bytes):
     except Exception:
         return
 
+
 def descargar_bloque_tns_con_reintento(sesion, url, timeout=12, max_reintentos=3):
     """
     Descarga un archivo público de TNS tolerando límites de ráfaga (HTTP 429)
@@ -640,16 +875,30 @@ def descargar_bloque_tns_con_reintento(sesion, url, timeout=12, max_reintentos=3
             time.sleep(2.0 * (intento + 1))
     return None, ultimo_codigo
 
+
 def registrar_evento_tns_en_catalogo(
-    client, catalogo_dict, indice_por_codigo, log_file,
-    prefijo, objname, ra_float, dec_float, redshift,
-    clasificacion, tipo_evento_tns, descubridor,
-    fecha_desc="", fecha_mod="", nombres_internos_str=""
+    client,
+    catalogo_dict,
+    indice_por_codigo,
+    log_file,
+    prefijo,
+    objname,
+    ra_float,
+    dec_float,
+    redshift,
+    clasificacion,
+    tipo_evento_tns,
+    descubridor,
+    fecha_desc="",
+    fecha_mod="",
+    nombres_internos_str="",
 ):
     """
-    Descarga fotometría ALeRCE si existe, genera el gráfico y la circular oficial,
-    y promueve el registro en catalogo_maestro.json evitando duplicados por prefijo
-    o identificador interno.
+    Registra una confirmación oficial IAU/TNS:
+      - Descarga fotometría ALeRCE si existe para graficar la curva de luz.
+      - Asigna como fecha de catálogo (mjd_deteccion) la fecha de actualización
+        oficial en TNS (fecha_mod), preservando la fecha de descubrimiento y la
+        última detección fotométrica dentro de alertas/FICHA_{oid}.json.
     """
     prefijo_limpio = str(prefijo or "").strip()
     if not prefijo_limpio:
@@ -667,31 +916,47 @@ def registrar_evento_tns_en_catalogo(
     clave_previa = indice_por_codigo.get(codigo_lower)
     if clave_previa and clave_previa in catalogo_dict:
         if catalogo_dict[clave_previa].get("survey") == "TNS_GLOBAL":
-            registrar_log(f"[*] {id_evento} ya existe ({clave_previa}). Actualizando reclasificación a {clasificacion}...", log_file)
+            registrar_log(
+                f"[*] {id_evento} ya existe ({clave_previa}). Actualizando reclasificación a {clasificacion}...",
+                log_file,
+            )
         else:
-            registrar_log(f"[*] {id_evento} cazado previamente como {clave_previa}. ¡ASCENDIENDO a Confirmada TNS!", log_file)
+            registrar_log(
+                f"[*] {id_evento} detectado previamente como {clave_previa}. Promoviendo a Confirmado TNS.",
+                log_file,
+            )
 
     registrar_log(f"Descargando ficha técnica oficial para {id_evento} ({clasificacion})...", log_file)
     print(f"    [+] Procesando confirmación oficial IAU: {id_evento} | {clasificacion}")
 
-    rango_mpc, rango_mly = calcular_distancia_hubble(redshift)
+    try:
+        z_float = float(redshift) if (redshift is not None and str(redshift).strip() != "") else None
+        if z_float is not None and (not np.isfinite(z_float) or z_float <= 0.0):
+            z_float = None
+    except (ValueError, TypeError):
+        z_float = None
+
+    rango_mpc, rango_mly = calcular_distancia_hubble(z_float)
 
     det = None
+    mjd_ultima_fot = None
     try:
         if ra_float != 0.0 or dec_float != 0.0:
             signal.signal(signal.SIGALRM, manejador_timeout)
             signal.alarm(15)
 
-            candidatos_alerce = client.query_objects(ra=ra_float, dec=dec_float, radius=10, format='pandas')
+            candidatos_alerce = client.query_objects(ra=ra_float, dec=dec_float, radius=10, format="pandas")
             if candidatos_alerce is not None and not candidatos_alerce.empty:
-                if 'lastmjd' in candidatos_alerce.columns:
-                    candidatos_alerce = candidatos_alerce.sort_values(by='lastmjd', ascending=False)
+                if "lastmjd" in candidatos_alerce.columns:
+                    candidatos_alerce = candidatos_alerce.sort_values(by="lastmjd", ascending=False)
 
-                oid_tns = candidatos_alerce.iloc[0]['oid']
-                oid_tns = oid_tns.decode('utf-8') if isinstance(oid_tns, bytes) else str(oid_tns)
-                det = client.query_detections(oid=oid_tns, format='pandas')
+                oid_tns = candidatos_alerce.iloc[0]["oid"]
+                oid_tns = oid_tns.decode("utf-8") if isinstance(oid_tns, bytes) else str(oid_tns)
+                det = client.query_detections(oid=oid_tns, format="pandas")
                 if det is not None and not det.empty:
-                    det = det.dropna(subset=['magpsf', 'mjd'])
+                    det = det.dropna(subset=["magpsf", "mjd"])
+                    if not det.empty:
+                        mjd_ultima_fot = float(det["mjd"].max())
 
             signal.alarm(0)
     except TimeoutException:
@@ -706,47 +971,79 @@ def registrar_evento_tns_en_catalogo(
     except Exception:
         pass
 
+    # Regla temporal oficial TNS: fecha de catálogo = actualización/reporte TNS
+    mjd_catalogo = (
+        parsear_fecha_tns_a_mjd(fecha_mod)
+        or parsear_fecha_tns_a_mjd(fecha_desc)
+        or mjd_ultima_fot
+        or float(Time(datetime.now(timezone.utc)).mjd)
+    )
+
     url_tns = f"https://www.wis-tns.org/object/{objname}"
-    z_mostrar = redshift if (redshift is not None and str(redshift).strip() != "") else "Desconocido"
-
-    lineas_fechas = ""
-    if fecha_desc:
-        lineas_fechas += f"Fecha Descubrimiento  : {fecha_desc} UTC\n"
-    if fecha_mod:
-        lineas_fechas += f"Actualización TNS     : {fecha_mod} UTC\n"
-
-    texto_tns = f"""======================================================================
-[REGISTRO OFICIAL TNS] - EVENTO CONFIRMADO
-======================================================================
-ID de Evento          : {id_evento}
-Clasificación Oficial : {clasificacion}
-Red de Descubrimiento : {descubridor}
-Coordenadas (ICRS)    : RA {ra_float:.5f} | Dec {dec_float:.5f}
-{lineas_fechas}
-[CÁLCULO DE DISTANCIA (Basado en z = {z_mostrar})]
-{rango_mpc}
-{rango_mly}
-
-======================================================================
-🔗 ENLACE OFICIAL DEL TRANSIENT NAME SERVER:
-{url_tns}
-======================================================================
-- NOTA: Este evento ya está confirmado por la IAU. No se requiere
-  emisión de telegramas ni seguimiento de validación por parte
-  de la Estación Magallanes.
-======================================================================"""
-
-    ruta_txt = f"alertas/CIRCULAR_{oid_archivo}.txt"
-    guardar_archivo_texto(ruta_txt, texto_tns)
-
-    if det is not None and not det.empty and 'mjd' in det.columns:
-        mjd_obs = float(det['mjd'].max())
-    else:
-        mjd_obs = (
-            parsear_fecha_tns_a_mjd(fecha_mod)
-            or parsear_fecha_tns_a_mjd(fecha_desc)
-            or float(Time(datetime.now(timezone.utc)).mjd)
-        )
+    ficha_tns = {
+        "version_ficha": "2.0",
+        "oid": id_evento,
+        "red_origen": "TNS_GLOBAL",
+        "red_descubrimiento": descubridor if (descubridor and descubridor != "None") else "No reportada",
+        "categoria_final": tipo_evento_tns,
+        "clasificacion_detalle": clasificacion,
+        "vip_exoplanetas": False,
+        "coordenadas": {
+            "ra_deg": round(float(ra_float), 6),
+            "dec_deg": round(float(dec_float), 6),
+        },
+        "fechas": {
+            "emision_ficha_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+            "descubrimiento_utc": f"{fecha_desc} UTC" if fecha_desc else None,
+            "actualizacion_tns_utc": f"{fecha_mod} UTC" if fecha_mod else None,
+            "mjd_ultima_fotometria": mjd_ultima_fot,
+            "mjd_catalogo": float(mjd_catalogo),
+        },
+        "clasificacion_ia": {
+            "clase_alerce": None,
+            "probabilidad": None,
+            "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS",
+        },
+        "cinetica": {
+            "n_detecciones_reales": int(len(det)) if (det is not None and not det.empty) else 0,
+            "banda_evaluada": None,
+            "edad_historica_dias": None,
+            "salto_magnitud": None,
+            "tasa_historica_mag_dia": None,
+            "tasa_reciente_mag_dia": None,
+            "decaimiento_rapido_detectado": False,
+            "mag_pico": round(float(det["magpsf"].min()), 2) if (det is not None and not det.empty) else None,
+        },
+        "escudo_tns": {
+            "interceptado": False,
+            "nombre_oficial": id_evento,
+            "url_tns": url_tns,
+        },
+        "entorno_cosmologico": {
+            "galaxia_anfitriona": "Ver registro TNS" if tipo_evento_tns != "nova" else "Vía Láctea (entorno local)",
+            "separacion_galaxia_arcsec": None,
+            "redshift": round(z_float, 5) if z_float is not None else None,
+            "fuente_redshift": "TNS / IAU" if z_float is not None else None,
+            "distancia_hubble_mpc": rango_mpc,
+            "distancia_hubble_mly": rango_mly,
+        },
+        "entorno_estelar": {
+            "distancia_estelar": "Desconocida",
+            "contraparte_catalogo": None,
+            "tiene_exoplanetas": None,
+            "exoplanetas": [],
+            "sed_enana_roja": None,
+            "sed_estado": "No aplica",
+        },
+        "espectroscopia": {
+            "disponible": False,
+            "fuente": "TNS / IAU",
+            "nota": "Clasificación espectroscópica confirmada en el Transient Name Server.",
+            "lineas_detectadas": [],
+            "lineas_esperadas_sin_senal": [],
+        },
+    }
+    guardar_ficha_json(ficha_tns, oid_archivo)
 
     try:
         if clave_previa and clave_previa != id_evento:
@@ -768,14 +1065,15 @@ Coordenadas (ICRS)    : RA {ra_float:.5f} | Dec {dec_float:.5f}
             "survey": "TNS_GLOBAL",
             "analisis": clasificacion,
             "vip": False,
-            "mjd_deteccion": float(mjd_obs),
-            "img_url": ruta_img if os.path.exists(ruta_img) else None
+            "mjd_deteccion": float(mjd_catalogo),
+            "img_url": ruta_img if os.path.exists(ruta_img) else None,
         }
         indice_por_codigo[codigo_lower] = id_evento
         return True
     except Exception as e:
         registrar_log(f"[!] Error al inyectar {id_evento} al catálogo JSON: {e}", log_file)
         return False
+
 
 def consultar_tns_sur(client, catalogo_dict):
     log_file = "bitacoras/bitacora_TNS_GLOBAL.log"
@@ -807,7 +1105,7 @@ def consultar_tns_sur(client, catalogo_dict):
         requiere_volcado_completo = True
         registrar_log(
             f"[*] Primera sincronización TNS en RAM: recuperando TDE (>= {corte_tde}) y SN/CV/Nova (>= {corte_general}).",
-            log_file
+            log_file,
         )
     else:
         try:
@@ -820,7 +1118,7 @@ def consultar_tns_sur(client, catalogo_dict):
                 corte_general = margen_str
                 registrar_log(
                     f"[*] Desfase detectado ({horas_sin_sync:.1f} h desde {ultimo_tracker}). Activando volcado diario completo TNS.",
-                    log_file
+                    log_file,
                 )
         except Exception:
             requiere_volcado_completo = True
@@ -866,7 +1164,9 @@ def consultar_tns_sur(client, catalogo_dict):
     if requiere_volcado_completo:
         url_completo = f"{TNS_PUBLIC_BASE_URL}/tns_public_objects.csv.zip"
         print("    Descargando volcado completo TNS en RAM...")
-        contenido_full, codigo_full = descargar_bloque_tns_con_reintento(sesion, url_completo, timeout=45, max_reintentos=3)
+        contenido_full, codigo_full = descargar_bloque_tns_con_reintento(
+            sesion, url_completo, timeout=45, max_reintentos=3
+        )
         if contenido_full is not None:
             volcado_completo_ok = True
             for fila in iterar_zip_tns_en_ram(contenido_full):
@@ -895,18 +1195,24 @@ def consultar_tns_sur(client, catalogo_dict):
     sesion.close()
     print(f"    [TNS Deltas RAM] {bloques_ok}/24 bloques horarios leídos | {len(candidatos_csv)} eventos por incorporar.")
     if bloques_ok == 0:
-        registrar_log(f"[!] Error de conexión: 0/24 bloques horarios de TNS leídos ({', '.join(bloques_fallidos[:6])}).", log_file)
+        registrar_log(
+            f"[!] Error de conexión: 0/24 bloques horarios de TNS leídos ({', '.join(bloques_fallidos[:6])}).",
+            log_file,
+        )
     elif bloques_fallidos:
         registrar_log(f"[*] Aviso TNS: {bloques_ok}/24 bloques leídos; omitidos: {', '.join(bloques_fallidos)}.", log_file)
 
     lista_eventos_csv = sorted(
         candidatos_csv.values(),
-        key=lambda x: (x.get("lastmodified") or x.get("discoverydate") or "")
+        key=lambda x: (x.get("lastmodified") or x.get("discoverydate") or ""),
     )
 
     procesados_csv = 0
     if lista_eventos_csv:
-        registrar_log(f"[+] Sincronización TNS en RAM: {len(lista_eventos_csv)} confirmaciones nuevas/reclasificadas por procesar.", log_file)
+        registrar_log(
+            f"[+] Sincronización TNS en RAM: {len(lista_eventos_csv)} confirmaciones nuevas/reclasificadas por procesar.",
+            log_file,
+        )
         for fila in lista_eventos_csv:
             try:
                 objname = (fila.get("name") or "").strip()
@@ -922,11 +1228,21 @@ def consultar_tns_sur(client, catalogo_dict):
                 nombres_internos = (fila.get("internal_names") or "").strip()
 
                 ok = registrar_evento_tns_en_catalogo(
-                    client, catalogo_dict, indice_por_codigo, log_file,
-                    prefijo, objname, ra_float, dec_float, redshift,
-                    clasificacion, tipo_evento_tns, descubridor,
-                    fecha_desc=fecha_desc, fecha_mod=fecha_mod,
-                    nombres_internos_str=nombres_internos
+                    client,
+                    catalogo_dict,
+                    indice_por_codigo,
+                    log_file,
+                    prefijo,
+                    objname,
+                    ra_float,
+                    dec_float,
+                    redshift,
+                    clasificacion,
+                    tipo_evento_tns,
+                    descubridor,
+                    fecha_desc=fecha_desc,
+                    fecha_mod=fecha_mod,
+                    nombres_internos_str=nombres_internos,
                 )
                 if ok:
                     procesados_csv += 1
@@ -943,57 +1259,87 @@ def consultar_tns_sur(client, catalogo_dict):
     # 2. Respaldo manual opcional (boletin_tns.txt si contiene códigos desde línea 3)
     if os.path.exists(ARCHIVO_BOLETIN):
         try:
-            with open(ARCHIVO_BOLETIN, 'r', encoding='utf-8') as f:
-                lineas = f.read().split('\n')
+            with open(ARCHIVO_BOLETIN, "r", encoding="utf-8") as f:
+                lineas = f.read().split("\n")
         except Exception:
             lineas = []
 
-        texto_a_analizar = '\n'.join(lineas[2:]) if len(lineas) > 2 else ""
+        texto_a_analizar = "\n".join(lineas[2:]) if len(lineas) > 2 else ""
         if texto_a_analizar.strip():
-            patron = r'\b202\d[a-zA-Z]{1,4}\b'
+            patron = r"\b202\d[a-zA-Z]{1,4}\b"
             extraccion = re.findall(patron, texto_a_analizar.lower())
             supernovas_a_buscar = list(set([obj.lower() for obj in extraccion]))
 
             if supernovas_a_buscar:
-                registrar_log(f"[+] Boletín manual leído. Se encontraron {len(supernovas_a_buscar)} eventos adicionales: {supernovas_a_buscar}", log_file)
+                registrar_log(
+                    f"[+] Boletín manual leído. Se encontraron {len(supernovas_a_buscar)} eventos adicionales: {supernovas_a_buscar}",
+                    log_file,
+                )
                 TNS_BOT_ID = os.getenv("TNS_BOT_ID")
                 TNS_API_KEY = os.getenv("TNS_API_KEY")
-                headers_api = {'User-Agent': f'tns_marker{{"tns_id":{TNS_BOT_ID}, "type":"bot", "name":"Magallanes_Bot"}}'}
+                headers_api = {"User-Agent": f'tns_marker{{"tns_id":{TNS_BOT_ID}, "type":"bot", "name":"Magallanes_Bot"}}'}
 
                 for objname in supernovas_a_buscar:
                     try:
                         resp_obj = requests.post(
-                            'https://www.wis-tns.org/api/get/object',
+                            "https://www.wis-tns.org/api/get/object",
                             headers=headers_api,
                             data={"api_key": TNS_API_KEY, "data": json.dumps({"objname": objname})},
-                            timeout=10
+                            timeout=10,
                         )
                         if resp_obj.status_code == 200:
-                            datos_obj = resp_obj.json().get('data', {}).get('reply', {})
+                            datos_obj = resp_obj.json().get("data", {}).get("reply", {})
                             if not datos_obj:
-                                datos_obj = resp_obj.json().get('data', {})
+                                datos_obj = resp_obj.json().get("data", {})
 
-                            prefijo = str(datos_obj.get('name_prefix') or 'SN').strip()
-                            ra_float = float(datos_obj.get('radeg') or 0.0)
-                            dec_float = float(datos_obj.get('decdeg') or 0.0)
-                            redshift = datos_obj.get('redshift')
+                            prefijo = str(datos_obj.get("name_prefix") or "SN").strip()
+                            ra_float = float(datos_obj.get("radeg") or 0.0)
+                            dec_float = float(datos_obj.get("decdeg") or 0.0)
+                            redshift = datos_obj.get("redshift")
 
-                            obj_type_dict = datos_obj.get('object_type', {})
-                            clasificacion = obj_type_dict.get('name', 'SUPERNOVA') if isinstance(obj_type_dict, dict) else 'SUPERNOVA'
+                            obj_type_dict = datos_obj.get("object_type", {})
+                            clasificacion = (
+                                obj_type_dict.get("name", "SUPERNOVA")
+                                if isinstance(obj_type_dict, dict)
+                                else "SUPERNOVA"
+                            )
                             tipo_evento_tns = clasificar_tipo_tns(clasificacion) or "supernova"
 
-                            disc_dict = datos_obj.get('discovery_data_source', {})
-                            descubridor = str(disc_dict.get('group_name', 'Desconocido')) if isinstance(disc_dict, dict) else 'Desconocido'
+                            disc_dict = datos_obj.get("discovery_data_source", {})
+                            descubridor = (
+                                str(disc_dict.get("group_name", "Desconocido"))
+                                if isinstance(disc_dict, dict)
+                                else "Desconocido"
+                            )
+
+                            fecha_mod_manual = str(
+                                datos_obj.get("lastmodified")
+                                or datos_obj.get("reporting_date")
+                                or ahora_utc_str
+                            ).strip()
 
                             registrar_evento_tns_en_catalogo(
-                                client, catalogo_dict, indice_por_codigo, log_file,
-                                prefijo, objname, ra_float, dec_float, redshift,
-                                clasificacion, tipo_evento_tns, descubridor,
-                                fecha_desc=str(datos_obj.get('discoverydate') or '').strip(),
-                                nombres_internos_str=str(datos_obj.get('internal_names') or '').strip()
+                                client,
+                                catalogo_dict,
+                                indice_por_codigo,
+                                log_file,
+                                prefijo,
+                                objname,
+                                ra_float,
+                                dec_float,
+                                redshift,
+                                clasificacion,
+                                tipo_evento_tns,
+                                descubridor,
+                                fecha_desc=str(datos_obj.get("discoverydate") or "").strip(),
+                                fecha_mod=fecha_mod_manual,
+                                nombres_internos_str=str(datos_obj.get("internal_names") or "").strip(),
                             )
                         else:
-                            registrar_log(f"[!] Error interno de TNS al pedir objeto {objname}: HTTP {resp_obj.status_code}", log_file)
+                            registrar_log(
+                                f"[!] Error interno de TNS al pedir objeto {objname}: HTTP {resp_obj.status_code}",
+                                log_file,
+                            )
                     except Exception as e:
                         registrar_log(f"[!] Excepción al pedir objeto {objname}: {e}", log_file)
                     time.sleep(2.5)
@@ -1004,10 +1350,14 @@ def consultar_tns_sur(client, catalogo_dict):
     if procesados_csv == 0:
         registrar_log("[-] Sin nuevas confirmaciones TNS en este ciclo. Patrullaje completado.", log_file)
     else:
-        registrar_log(f"[+] Procesamiento TNS finalizado ({procesados_csv} confirmaciones integradas). Patrullaje completado.", log_file)
+        registrar_log(
+            f"[+] Procesamiento TNS finalizado ({procesados_csv} confirmaciones integradas). Patrullaje completado.",
+            log_file,
+        )
+
 
 def main():
-    print("=== INICIANDO CAZADOR MULTIPROPÓSITO (26.1 - CARTA DSS2 EN RAM, DELTAS TNS ANTI-429 Y RELOJ 4D) ===")
+    print("=== INICIANDO CAZADOR MULTIPROPÓSITO (27.0 - 4 COMPUERTAS FÍSICAS, INTRABANDA REAL Y FICHA JSON) ===")
     client = Alerce()
     mjd_reciente = obtener_mjd_rastreo()
     mjd_inicio_patrullaje = round(Time(datetime.now(timezone.utc)).mjd, 4)
@@ -1065,16 +1415,16 @@ def main():
             resultados = servicio_tap.search(consulta_adql)
 
             tabla_astropy = resultados.to_table()
-            if 'oid' in tabla_astropy.colnames:
-                tabla_astropy['oid'] = [
-                    x.decode('utf-8').strip() if isinstance(x, bytes) else str(x).strip()
-                    for x in tabla_astropy['oid']
+            if "oid" in tabla_astropy.colnames:
+                tabla_astropy["oid"] = [
+                    x.decode("utf-8").strip() if isinstance(x, bytes) else str(x).strip()
+                    for x in tabla_astropy["oid"]
                 ]
             candidatos = tabla_astropy.to_pandas()
 
-            if 'lastmjd' in candidatos.columns:
-                candidatos['lastmjd'] = pd.to_numeric(candidatos['lastmjd'], errors='coerce')
-                candidatos = candidatos.dropna(subset=['lastmjd'])
+            if "lastmjd" in candidatos.columns:
+                candidatos["lastmjd"] = pd.to_numeric(candidatos["lastmjd"], errors="coerce")
+                candidatos = candidatos.dropna(subset=["lastmjd"])
 
             if candidatos.empty:
                 print(f"   (0 candidatos encontrados desde MJD {limite_mjd})")
@@ -1083,13 +1433,16 @@ def main():
 
             total_descargados = len(candidatos)
             mascara_nuevos = [
-                (str(r_oid).strip() not in historial_vistos) or (float(r_mjd) > (historial_vistos[str(r_oid).strip()] + 1e-4))
-                for r_oid, r_mjd in zip(candidatos['oid'], candidatos['lastmjd'])
+                (str(r_oid).strip() not in historial_vistos)
+                or (float(r_mjd) > (historial_vistos[str(r_oid).strip()] + 1e-4))
+                for r_oid, r_mjd in zip(candidatos["oid"], candidatos["lastmjd"])
             ]
             candidatos = candidatos[mascara_nuevos].reset_index(drop=True)
             ya_vistos_omitidos = total_descargados - len(candidatos)
 
-            print(f"   [Tamiz RAM] {total_descargados} descargados | {ya_vistos_omitidos} omitidos (ya evaluados) | {len(candidatos)} NUEVOS a procesar.")
+            print(
+                f"   [Tamiz RAM] {total_descargados} descargados | {ya_vistos_omitidos} omitidos (ya evaluados) | {len(candidatos)} NUEVOS a procesar."
+            )
 
             if candidatos.empty:
                 registrar_log(f"[+] Patrullaje completado en {current_survey} (0 objetos nuevos tras tamiz RAM).", log_file)
@@ -1099,25 +1452,30 @@ def main():
 
             tamano_paquete = 50
             for i in range(0, len(candidatos), tamano_paquete):
-                paquete = candidatos.iloc[i:i+tamano_paquete]
-                print(f"   [Paquete {(i//tamano_paquete) + 1}/{(len(candidatos)//tamano_paquete) + 1}] Procesando lote de {len(paquete)} objetos...")
+                paquete = candidatos.iloc[i : i + tamano_paquete]
+                print(
+                    f"   [Paquete {(i // tamano_paquete) + 1}/{(len(candidatos) // tamano_paquete) + 1}] Procesando lote de {len(paquete)} objetos..."
+                )
 
-                for index, fila in paquete.iterrows():
-                    oid = str(fila['oid']).strip()
-                    mjd_fila = float(fila['lastmjd'])
+                for _, fila in paquete.iterrows():
+                    oid = str(fila["oid"]).strip()
+                    mjd_fila = float(fila["lastmjd"])
 
                     try:
                         signal.signal(signal.SIGALRM, manejador_timeout)
                         signal.alarm(15)
 
                         if current_survey == "ZTF":
-                            probs = client.query_probabilities(oid=oid, format='pandas')
+                            probs = client.query_probabilities(oid=oid, format="pandas")
                             if probs.empty:
                                 signal.alarm(0)
                                 historial_vistos[oid] = mjd_fila
                                 continue
-                            mejor_prediccion = probs.loc[probs['probability'].idxmax()]
-                            clase_ia_final, probabilidad = mejor_prediccion['class_name'], float(mejor_prediccion['probability'])
+                            mejor_prediccion = probs.loc[probs["probability"].idxmax()]
+                            clase_ia_final, probabilidad = (
+                                str(mejor_prediccion["class_name"]),
+                                float(mejor_prediccion["probability"]),
+                            )
                         else:
                             clase_ia_final, probabilidad = infiltrar_ia_lsst(oid)
                             if not clase_ia_final:
@@ -1126,110 +1484,158 @@ def main():
                                 continue
 
                         if clase_ia_final in target_classes and probabilidad > 0.60:
-                            print(f"      [!] ALERTA AISLADA ({current_survey}): {oid} | IA: {clase_ia_final} ({probabilidad*100:.1f}%)")
+                            print(
+                                f"      [!] ALERTA AISLADA ({current_survey}): {oid} | IA: {clase_ia_final} ({probabilidad * 100:.1f}%)"
+                            )
 
                             if current_survey == "ZTF":
-                                det = client.query_detections(oid=oid, format='pandas')
-                                det = det.dropna(subset=['magpsf', 'mjd'])
+                                det = client.query_detections(oid=oid, format="pandas")
+                                det = det.dropna(subset=["magpsf", "mjd"])
                             else:
                                 det = obtener_detecciones_lsst(servicio_tap, oid, fila)
 
                             signal.alarm(0)
                             historial_vistos[oid] = mjd_fila
 
-                            if det is None or det.empty or len(det) < 2:
+                            if det is None or det.empty:
+                                continue
+
+                            n_reales = len(det)
+                            es_deteccion_unica_sn_lsst = (
+                                current_survey == "LSST"
+                                and n_reales == 1
+                                and "SN" in clase_ia_final.upper()
+                            )
+                            if n_reales < 2 and not es_deteccion_unica_sn_lsst:
                                 continue
 
                             limite_mag = 18.5 if current_survey == "ZTF" else 23.5
-                            mag_pico_absoluto = float(det['magpsf'].min())
+                            mag_pico_absoluto = float(det["magpsf"].min())
                             if mag_pico_absoluto > limite_mag:
-                                print(f"      [-] Purgado: {oid} demasiado tenue para {current_survey} (Pico mag {mag_pico_absoluto:.2f} > {limite_mag})")
+                                print(
+                                    f"      [-] Purgado: {oid} demasiado tenue para {current_survey} (Pico mag {mag_pico_absoluto:.2f} > {limite_mag})"
+                                )
                                 continue
 
-                            mjd_min_fotometria = float(det['mjd'].min())
-                            mjd_max = float(det['mjd'].max())
-                            mjd_historico = float(fila['firstmjd']) if pd.notna(fila['firstmjd']) else mjd_min_fotometria
-                            edad_dias = max(0.0, mjd_max - mjd_historico)
+                            cinetica = calcular_cinetica_intrabanda(
+                                det, fila["firstmjd"] if pd.notna(fila["firstmjd"]) else None
+                            )
+                            edad_dias = cinetica["edad_dias"]
+                            salto_luminosidad_delta = cinetica["salto_luminosidad"]
+                            tasa_acel = cinetica["tasa_acel_historica"]
+                            tasa_acel_reciente = cinetica["tasa_acel_reciente"]
+                            decaimiento_rapido = cinetica["decaimiento_rapido"]
+                            mjd_alerta_actual = cinetica["mjd_max"]
 
-                            mejor_salto = 0.0
-                            mejor_tasa = 0.0
-                            mejor_tasa_reciente = 0.0
-                            bandas_procesadas = 0
+                            # Filtro de amplitud mínima intrabanda (excepto detección única SN de LSST)
+                            if not es_deteccion_unica_sn_lsst:
+                                if cinetica["bandas_con_multiples"] == 0:
+                                    continue
+                                if salto_luminosidad_delta < 0.5 and not (
+                                    edad_dias < 3.0 and tasa_acel_reciente > 1.0 and decaimiento_rapido
+                                ):
+                                    continue
 
-                            for fid in [1, 2]:
-                                df_b = det[det['fid'] == fid]
-                                if len(df_b) < 2: continue
+                            coordenadas = SkyCoord(
+                                ra=float(fila["meanra"]) * u.degree,
+                                dec=float(fila["meandec"]) * u.degree,
+                                frame="icrs",
+                            )
+                            (
+                                nombre_real,
+                                distancia_real,
+                                tipo_real,
+                                _,
+                                es_cuasar_cat,
+                                es_estrella_cat,
+                                es_galaxia_cat,
+                                es_enana_m_simbad,
+                                redshift_cazado,
+                            ) = obtener_datos_astronomicos(coordenadas, mjd_alerta_actual)
 
-                                bandas_procesadas += 1
-                                amp_b = float(df_b['magpsf'].max() - df_b['magpsf'].min())
-                                mjd_pico_b = float(df_b.loc[df_b['magpsf'].idxmin(), 'mjd'])
-                                dias_al_pico_b = mjd_pico_b - float(df_b['mjd'].min())
-                                if dias_al_pico_b <= 0: dias_al_pico_b = 1.0
-                                tasa_b = amp_b / dias_al_pico_b
+                            en_plano = abs(coordenadas.galactic.b.degree) <= 10.0
+                            es_viejo = edad_dias > 150.0
+                            clase_u = clase_ia_final.upper()
 
-                                tasa_rec_b = tasa_b
-                                if (df_b['mjd'].max() - df_b['mjd'].min()) > 30:
-                                    df_rec = df_b[df_b['mjd'] >= df_b['mjd'].max() - 30]
-                                    df_ant = df_b[df_b['mjd'] < df_b['mjd'].max() - 30]
-                                    if not df_rec.empty and not df_ant.empty:
-                                        salto_rec = float(df_ant['magpsf'].median() - df_rec['magpsf'].min())
-                                        mjd_p_rec = float(df_rec.loc[df_rec['magpsf'].idxmin(), 'mjd'])
-                                        dias_p_rec = mjd_p_rec - float(df_rec['mjd'].min())
-                                        if dias_p_rec <= 0: dias_p_rec = 1.0
-                                        tasa_rec_b = (salto_rec / dias_p_rec) if salto_rec > 0 else 0.0
+                            veto_ia_cv = ("CV" in clase_u or "NOVA" in clase_u or "VS" in clase_u) and probabilidad > 0.90
+                            veto_ia_qso = any(x in clase_u for x in ["QSO", "AGN", "BLAZAR"]) and probabilidad > 0.60
+                            es_lsst_profundo = (current_survey == "LSST" and mag_pico_absoluto > 21.0)
 
-                                if amp_b > mejor_salto:
-                                    mejor_salto = amp_b
-                                    mejor_tasa = tasa_b
-                                    mejor_tasa_reciente = tasa_rec_b
+                            analisis_magallanes = "DESCONOCIDO"
+                            tipo_evento_final = "descarte"
+                            regla_aplicada = ""
 
-                            if bandas_procesadas == 0:
-                                mejor_salto = float(det['magpsf'].max() - det['magpsf'].min())
-                                dias_pico_tot = float(det.loc[det['magpsf'].idxmin(), 'mjd']) - mjd_min_fotometria
-                                if dias_pico_tot <= 0: dias_pico_tot = 1.0
-                                mejor_tasa = mejor_salto / dias_pico_tot
-                                mejor_tasa_reciente = mejor_tasa
-
-                            salto_luminosidad_delta = mejor_salto
-                            tasa_acel = mejor_tasa
-                            tasa_acel_reciente = mejor_tasa_reciente
-
-                            if salto_luminosidad_delta < 0.5 and not (edad_dias < 3.0 and tasa_acel_reciente > 1.0):
-                                continue
-
-                            coordenadas = SkyCoord(ra=float(fila['meanra'])*u.degree, dec=float(fila['meandec'])*u.degree, frame='icrs')
-                            mjd_alerta_actual = mjd_max
-                            nombre_real, distancia_real, tipo_real, metalicidad_real, es_cuasar_cat, es_estrella_cat, es_galaxia_cat, es_vip, redshift_cazado = obtener_datos_astronomicos(coordenadas, mjd_alerta_actual)
-
-                            latitud_b, en_plano, es_viejo = coordenadas.galactic.b.degree, abs(coordenadas.galactic.b.degree) <= 10.0, edad_dias > 150
-
-                            veto_ia_cv = ("CV" in clase_ia_final.upper() or "NOVA" in clase_ia_final.upper() or "VS" in clase_ia_final.upper()) and probabilidad > 0.90
-                            veto_ia_qso = any(x in clase_ia_final.upper() for x in ["QSO", "AGN", "BLAZAR"]) and probabilidad > 0.60
-                            analisis_magallanes, tipo_evento_final = "DESCONOCIDO", "descarte"
-
+                            # =========================================================
+                            # MOTOR DE DECISIÓN CON LAS 4 COMPUERTAS FÍSICAS
+                            # =========================================================
                             if es_cuasar_cat or veto_ia_qso or (es_viejo and not en_plano and not veto_ia_cv and not es_estrella_cat):
                                 if salto_luminosidad_delta > 0.5:
-                                    if tasa_acel_reciente > 0.05: analisis_magallanes, tipo_evento_final = "Blazar (Chorro relativista - Alta aceleración)", "blazar"
-                                    else: analisis_magallanes, tipo_evento_final = "AGN / Cuásar (Acreción térmica - Lenta)", "agn"
-                                else: analisis_magallanes, tipo_evento_final = "Variabilidad rutinaria", "descarte"
-                            elif es_estrella_cat or (en_plano or veto_ia_cv):
-                                if salto_luminosidad_delta > 0.5: analisis_magallanes, tipo_evento_final = "Variable Cataclísmica / Nova (Erupción activa)", "nova"
-                                elif edad_dias < 3.0 and tasa_acel_reciente > 1.0: analisis_magallanes, tipo_evento_final = "Flare (Enana M)", "flare"
-                                else: analisis_magallanes, tipo_evento_final = "Variabilidad rutinaria", "descarte"
-                            elif clase_ia_final == "TDE":
-                                if salto_luminosidad_delta > 0.5: analisis_magallanes, tipo_evento_final = "Disrupción de Marea (Agujero Negro activo)", "tde"
-                                else: analisis_magallanes, tipo_evento_final = "Variabilidad rutinaria", "descarte"
-                            else:
-                                if edad_dias < 3.0 and tasa_acel_reciente > 1.0: analisis_magallanes, tipo_evento_final = "Flare (Enana M)", "flare"
-                                elif salto_luminosidad_delta >= 0.5: analisis_magallanes, tipo_evento_final = "Candidata (Esperando confirmación TNS)", "supernova"
-                                else: analisis_magallanes, tipo_evento_final = "Ruido / Artefacto", "descarte"
+                                    if tasa_acel_reciente > 0.05:
+                                        analisis_magallanes = "Blazar (Chorro relativista - Alta aceleración)"
+                                        tipo_evento_final = "blazar"
+                                        regla_aplicada = "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+                                    else:
+                                        analisis_magallanes = "AGN / Cuásar (Acreción térmica - Lenta)"
+                                        tipo_evento_final = "agn"
+                                        regla_aplicada = "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+                                else:
+                                    analisis_magallanes, tipo_evento_final = "Variabilidad rutinaria", "descarte"
 
-                            if tipo_evento_final == "descarte": continue
+                            elif es_estrella_cat or (en_plano and not es_galaxia_cat) or veto_ia_cv:
+                                # Compuertas 2 y 3: Flare solo con contraparte estelar confirmada + perfil rápido
+                                if es_estrella_cat and (
+                                    (decaimiento_rapido and edad_dias < 3.0 and tasa_acel_reciente > 1.0)
+                                    or (es_enana_m_simbad and salto_luminosidad_delta >= 0.5 and edad_dias < 3.0)
+                                ):
+                                    analisis_magallanes = "Flare Estelar (Llamarada rápida con contraparte estelar)"
+                                    tipo_evento_final = "flare"
+                                    regla_aplicada = "Compuertas 2-3: Contraparte estelar SIMBAD/Gaia + perfil rápido intrabanda"
+                                elif salto_luminosidad_delta > 0.5:
+                                    analisis_magallanes = "Variable Cataclísmica / Nova (Erupción activa)"
+                                    tipo_evento_final = "nova"
+                                    regla_aplicada = "Rama estelar local (salto intrabanda > 0.5 mag)"
+                                else:
+                                    analisis_magallanes, tipo_evento_final = "Variabilidad rutinaria", "descarte"
+
+                            elif clase_u == "TDE":
+                                if salto_luminosidad_delta > 0.5:
+                                    analisis_magallanes = "Disrupción de Marea (Agujero Negro activo)"
+                                    tipo_evento_final = "tde"
+                                    regla_aplicada = "Rama TDE (salto intrabanda > 0.5 mag)"
+                                else:
+                                    analisis_magallanes, tipo_evento_final = "Variabilidad rutinaria", "descarte"
+
+                            else:
+                                # Rama extragaláctica (SN): Compuertas 2, 3 y 4 prohíben reclasificar a Flare
+                                if es_deteccion_unica_sn_lsst:
+                                    analisis_magallanes = "Candidata temprana LSST (Primera detección - Esperando seguimiento)"
+                                    tipo_evento_final = "supernova"
+                                    regla_aplicada = "Compuerta 4: Detección temprana única LSST preservada en rama SN"
+                                elif es_lsst_profundo and "SN" in clase_u and salto_luminosidad_delta >= 0.5:
+                                    analisis_magallanes = "Candidata temprana LSST (Ascenso extragaláctico profundo)"
+                                    tipo_evento_final = "supernova"
+                                    regla_aplicada = "Compuerta 4: Régimen profundo LSST (m > 21) sin contraparte estelar"
+                                elif edad_dias < 3.0 and tasa_acel_reciente > 1.0 and salto_luminosidad_delta >= 0.5:
+                                    analisis_magallanes = "Candidata temprana (Ascenso rápido - Esperando confirmación TNS)"
+                                    tipo_evento_final = "supernova"
+                                    regla_aplicada = "Compuertas 2-3: Ascenso rápido extragaláctico preservado como SN temprana"
+                                elif salto_luminosidad_delta >= 0.5:
+                                    analisis_magallanes = "Candidata (Esperando confirmación TNS)"
+                                    tipo_evento_final = "supernova"
+                                    regla_aplicada = "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
+                                else:
+                                    analisis_magallanes, tipo_evento_final = "Ruido / Artefacto", "descarte"
+
+                            if tipo_evento_final == "descarte":
+                                continue
 
                             prefijo_tns, nombre_oficial_tns = consultar_escudo_tns(str(oid))
 
                             if nombre_oficial_tns:
-                                registrar_log(f"      [🛡️] ALERTA TNS: {oid} interceptado. Ya es {nombre_oficial_tns}.", log_file)
+                                registrar_log(
+                                    f"      [🛡️] ALERTA TNS: {oid} interceptado. Ya es {nombre_oficial_tns}.",
+                                    log_file,
+                                )
                                 oid_para_laboratorio = nombre_oficial_tns
 
                                 if prefijo_tns == "SN":
@@ -1238,50 +1644,73 @@ def main():
                                         tipo_evento_final = "supernova"
                                         registrar_log("      -> [!] TNS Confirma: Magallanes acata la clasificación IAU.", log_file)
                                     else:
-                                        registrar_log(f"      -> [!] VETO ACTIVO: TNS dice SN, pero la física impone {tipo_evento_final.upper()}.", log_file)
+                                        registrar_log(
+                                            f"      -> [!] VETO ACTIVO: TNS dice SN, pero la física impone {tipo_evento_final.upper()}.",
+                                            log_file,
+                                        )
                                 elif prefijo_tns == "TDE":
                                     survey_para_laboratorio = "TNS_GLOBAL"
                                     tipo_evento_final = "tde"
                                     registrar_log("      -> [!] TNS Confirma TDE: Magallanes acata la clasificación IAU.", log_file)
                                 else:
                                     survey_para_laboratorio = current_survey
-                                    registrar_log(f"      -> [i] TNS Huérfano: Sin espectroscopía. Magallanes preserva su predicción: {tipo_evento_final}.", log_file)
+                                    registrar_log(
+                                        f"      -> [i] TNS sin espectroscopía ({prefijo_tns}). Se preserva clasificación: {tipo_evento_final}.",
+                                        log_file,
+                                    )
                             else:
                                 oid_para_laboratorio = str(oid)
                                 survey_para_laboratorio = current_survey
 
-                            registrar_log(f"-> Procesando evento de interés: {oid_para_laboratorio} ({tipo_evento_final})", log_file)
-                            graficar_curva(det, oid_para_laboratorio, survey_para_laboratorio, coordenadas.ra.deg, coordenadas.dec.deg, tipo_evento_final, es_vip)
+                            registrar_log(
+                                f"-> Procesando evento de interés: {oid_para_laboratorio} ({tipo_evento_final})",
+                                log_file,
+                            )
 
-                            texto_reporte = f"""
-[5] CINÉTICA DE CURVA DE LUZ (EVALUACIÓN MAGALLANES)
-    CLASE IA (ALeRCE)    : {clase_ia_final} (Confianza: {probabilidad*100:.1f}%)
-    RECLASIFICACIÓN      : {analisis_magallanes}
-    EDAD HISTÓRICA       : {edad_dias:.1f} días
-    SALTO LUMINOSIDAD    : {salto_luminosidad_delta:.2f} magnitudes
-    TASA ACEL. HISTÓRICA : {tasa_acel:.3f} mag/día
-    TASA ACEL. RECIENTE  : {tasa_acel_reciente:.3f} mag/día
-    RED DE ORIGEN        : {current_survey}
-    MJD ÚLTIMA DETEC.    : {mjd_alerta_actual:.4f}
-"""
-                            datos_cineticos_para_filtro = {
-                                "es_vip": es_vip,
+                            extra_datos_laboratorio = {
+                                "red_origen": survey_para_laboratorio,
+                                "clase_ia": clase_ia_final,
+                                "probabilidad_ia": probabilidad,
+                                "analisis_magallanes": analisis_magallanes,
+                                "regla_aplicada": regla_aplicada,
+                                "n_detecciones_reales": n_reales,
+                                "banda_evaluada": cinetica["banda_evaluada"],
                                 "edad_dias": edad_dias,
-                                "salto_luminosidad": salto_luminosidad_delta,
-                                "tasa_acel_reciente": tasa_acel_reciente,
+                                "salto_luminosidad": salto_luminosidad_delta if cinetica["bandas_con_multiples"] > 0 else None,
+                                "tasa_acel_historica": tasa_acel if cinetica["bandas_con_multiples"] > 0 else None,
+                                "tasa_acel_reciente": tasa_acel_reciente if cinetica["bandas_con_multiples"] > 0 else None,
+                                "decaimiento_rapido": decaimiento_rapido,
+                                "mag_pico": mag_pico_absoluto,
                                 "escudo_tns_hit": nombre_oficial_tns,
-                                "redshift_cazado": redshift_cazado
+                                "redshift_cazado": redshift_cazado,
+                                "contraparte_catalogo": f"{nombre_real} ({tipo_real})" if nombre_real != "No catalogada" else None,
                             }
 
-                            ejecutar_pipeline_magallanes(
+                            ficha_generada = ejecutar_pipeline_magallanes(
                                 coordenadas.ra.deg,
                                 coordenadas.dec.deg,
                                 oid_para_laboratorio,
                                 tipo_evento_final,
                                 distancia_real,
                                 mjd_alerta_actual,
-                                reporte_matematico=texto_reporte,
-                                extra_datos_hunter=datos_cineticos_para_filtro
+                                extra_datos_hunter=extra_datos_laboratorio,
+                            )
+
+                            # Opción A: VIP exclusivamente cuando es Flare con exoplanetas confirmados
+                            vip_final = bool(
+                                tipo_evento_final == "flare"
+                                and isinstance(ficha_generada, dict)
+                                and ficha_generada.get("vip_exoplanetas", False)
+                            )
+
+                            graficar_curva(
+                                det,
+                                oid_para_laboratorio,
+                                survey_para_laboratorio,
+                                coordenadas.ra.deg,
+                                coordenadas.dec.deg,
+                                tipo_evento_final,
+                                vip_final,
                             )
 
                             try:
@@ -1292,10 +1721,10 @@ def main():
                                     "dec": float(coordenadas.dec.deg),
                                     "tipo": tipo_evento_final,
                                     "survey": survey_para_laboratorio,
-                                    "analisis": analisis_magallanes + (" [Interceptado por TNS]" if nombre_oficial_tns else ""),
-                                    "vip": es_vip,
+                                    "analisis": analisis_magallanes + (" [Registrado en TNS]" if nombre_oficial_tns else ""),
+                                    "vip": vip_final,
                                     "mjd_deteccion": float(mjd_alerta_actual),
-                                    "img_url": ruta_img_cand if os.path.exists(ruta_img_cand) else None
+                                    "img_url": ruta_img_cand if os.path.exists(ruta_img_cand) else None,
                                 }
                             except Exception as e:
                                 registrar_log(f"[!] Error al inyectar {oid_para_laboratorio} al catálogo JSON: {e}", log_file)
@@ -1325,6 +1754,7 @@ def main():
 
     guardar_mjd_rastreo(mjd_inicio_patrullaje)
     print("=== PATRULLAJE COMPLETADO ===")
+
 
 if __name__ == "__main__":
     main()
