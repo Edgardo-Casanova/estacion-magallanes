@@ -2,27 +2,39 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : laboratorio.py (Centro de Análisis Científico Profundo)
-VERSIÓN    : 20.0 (FICHA TÉCNICA JSON + ANÁLISIS ESPECTROSCÓPICO EN VACÍO)
+VERSIÓN    : 20.1 (SDSS SQL JSON POR LOTES + SAS LITE + BLINDAJE DE RAM)
 =============================================================================
 """
 
 import os
+import io
+import gc
 import json
+import time
 import signal
 import warnings
+import requests
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from astropy.io import fits
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 from astroquery.ipac.nexsci.nasa_exoplanet_archive import NasaExoplanetArchive
-from astroquery.sdss import SDSS
 from astroquery.simbad import Simbad
 from astroquery.ipac.ned import Ned
 from dotenv import load_dotenv
 
 warnings.filterwarnings("ignore")
 load_dotenv()
+
+SDSS_SQL_URL = "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch"
+SDSS_SAS_BASE = "https://dr17.sdss.org/sas/dr17"
+HTTP_HEADERS_MAGALLANES = {
+    "User-Agent": "EstacionMagallanes/20.1 (Observatorio Automatizado Punta Arenas)"
+}
 
 
 class TimeoutLaboratorio(Exception):
@@ -83,11 +95,6 @@ def obtener_catalogo_lineas_vacio(clase_sdss, tipo_evento="desconocido"):
     Devuelve el conjunto de líneas espectrales de referencia en vacío (Å)
     acorde a la clase del objeto base observado en el archivo SDSS
     (QSO, GALAXY o STAR).
-    Cada entrada define:
-      - nombre: etiqueta legible
-      - rest_wl: longitud de onda en vacío en marco en reposo (Å)
-      - hw_rest: semiancho de integración de la línea en marco en reposo (Å)
-      - c_izq / c_der: bandas laterales de continuo local en marco en reposo (Å)
     """
     clase = (clase_sdss or "").strip().upper()
     if clase not in ("QSO", "GALAXY", "STAR"):
@@ -123,7 +130,6 @@ def obtener_catalogo_lineas_vacio(clase_sdss, tipo_evento="desconocido"):
             {"nombre": "Hα",      "rest_wl": 6564.61, "hw_rest": 8.0, "c_izq": (-50.0, -22.0), "c_der": (22.0, 50.0)},
         ]
 
-    # GALAXY (galaxia anfitriona en reposo)
     return [
         {"nombre": "[O II]",  "rest_wl": 3728.48, "hw_rest": 10.0, "c_izq": (-55.0, -22.0), "c_der": (22.0, 55.0)},
         {"nombre": "Ca II K", "rest_wl": 3934.78, "hw_rest": 10.0, "c_izq": (-55.0, -25.0), "c_der": (55.0, 85.0)},
@@ -157,8 +163,10 @@ def guardar_ficha_json(ficha_dict, id_evento):
 
 def guardar_grafico_memoria(fig, ruta_relativa):
     os.makedirs(os.path.dirname(ruta_relativa), exist_ok=True)
-    fig.savefig(ruta_relativa, dpi=150, bbox_inches="tight")
+    fig.savefig(ruta_relativa, dpi=140, bbox_inches="tight")
+    fig.clf()
     plt.close(fig)
+    plt.close("all")
     return ruta_relativa
 
 
@@ -333,7 +341,7 @@ def buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30):
             col_dec = cols_upper.get("DEC")
             col_sep = cols_upper.get("SEPARATION")
 
-            codigos_extragal = ("G", "GALAXY", "QSO", "AGN", "BLAZAR", "SY1", "SY2", "GPair", "GTrpl")
+            codigos_extragal = ("G", "GALAXY", "QSO", "AGN", "BLAZAR", "SY1", "SY2", "GPAIR", "GTRPL")
             prefijos_gal = ("NGC ", "IC ", "UGC ", "ESO ", "MCG ", "2MASX", "WISEA", "LEDA", "PGC ", "SDSS ")
 
             for fila in resultado:
@@ -342,8 +350,8 @@ def buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30):
                 tipo_u = otype.upper()
 
                 es_extragal = (
-                    tipo_u in [c.upper() for c in codigos_extragal]
-                    or any(c.upper() in tipo_u for c in ("GALAXY", "QSO", "AGN", "BLAZAR", "SY1", "SY2"))
+                    tipo_u in codigos_extragal
+                    or any(c in tipo_u for c in ("GALAXY", "QSO", "AGN", "BLAZAR", "SY1", "SY2"))
                     or any(nombre_obj.upper().startswith(p) for p in prefijos_gal)
                 )
                 if not es_extragal:
@@ -392,8 +400,189 @@ def buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30):
 
 
 # =====================================================================
-# MÓDULO 3: ANÁLISIS ESPECTROSCÓPICO CALIBRADO (SDSS ARCHIVO EN VACÍO)
+# MÓDULO 3: CLIENTE DIRECTO SDSS DR17 (SQL JSON POR LOTES + SAS LITE)
 # =====================================================================
+def consultar_sdss_lote(lista_coords, radio_arcsec=5.0, sesion=None, timeout=25, max_reintentos=3):
+    """
+    Consulta SkyServer DR17 SQL en formato JSON para un lote de coordenadas
+    [(idx, ra_deg, dec_deg), ...] en una única petición HTTP POST.
+    Devuelve:
+      (dict_mejor_por_idx, error_str_o_None)
+    Donde error_str es None únicamente si SkyServer respondió correctamente.
+    """
+    if not lista_coords:
+        return {}, None
+
+    radio_arcmin = round(float(radio_arcsec) / 60.0, 6)
+    selects = []
+    for idx, ra_v, dec_v in lista_coords:
+        if ra_v is None or dec_v is None:
+            continue
+        if not (np.isfinite(ra_v) and np.isfinite(dec_v)):
+            continue
+        selects.append(
+            f"SELECT {int(idx)} AS idx, n.distance * 60.0 AS sep_arcsec, "
+            f"s.plate, s.mjd, s.fiberID AS fiberid, s.run2d, s.survey, s.instrument, "
+            f"s.sciencePrimary AS science_primary, s.z, s.zErr AS z_err, "
+            f"s.zWarning AS zwarning, s.class AS sdss_class, s.subClass AS sdss_subclass "
+            f"FROM dbo.fGetNearbySpecObjEq({float(ra_v):.6f}, {float(dec_v):.6f}, {radio_arcmin}) AS n "
+            f"JOIN SpecObjAll AS s ON s.specObjID = n.specObjID"
+        )
+
+    if not selects:
+        return {}, None
+
+    sql = "\nUNION ALL\n".join(selects)
+    sesion_propia = sesion is None
+    if sesion_propia:
+        sesion = requests.Session()
+        sesion.headers.update(HTTP_HEADERS_MAGALLANES)
+
+    ultimo_error = None
+    try:
+        for intento in range(max_reintentos):
+            try:
+                resp = sesion.post(
+                    SDSS_SQL_URL,
+                    data={"cmd": sql, "format": "json"},
+                    timeout=timeout,
+                )
+                if resp.status_code == 200:
+                    try:
+                        payload = resp.json()
+                    except Exception:
+                        ultimo_error = "Respuesta no JSON desde SkyServer (posible límite temporal)"
+                        time.sleep(2.5 * (intento + 1))
+                        continue
+
+                    if isinstance(payload, dict) and payload.get("error"):
+                        ultimo_error = f"Error SQL SkyServer: {payload.get('error')}"
+                        time.sleep(2.5 * (intento + 1))
+                        continue
+
+                    filas = []
+                    if isinstance(payload, list) and len(payload) > 0 and isinstance(payload[0], dict):
+                        filas = payload[0].get("Rows") or []
+
+                    agrupados = {}
+                    for r in filas:
+                        try:
+                            idx_k = int(r["idx"])
+                        except Exception:
+                            continue
+                        agrupados.setdefault(idx_k, []).append(r)
+
+                    mejores = {}
+                    for idx_k, cand_list in agrupados.items():
+                        cand_list.sort(
+                            key=lambda x: (
+                                0 if int(x.get("science_primary") or 0) == 1 else 1,
+                                float(x.get("sep_arcsec") if x.get("sep_arcsec") is not None else 999.0),
+                            )
+                        )
+                        mejores[idx_k] = cand_list[0]
+                    return mejores, None
+
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    ultimo_error = f"HTTP {resp.status_code} en SkyServer"
+                    time.sleep(3.0 * (intento + 1))
+                    continue
+
+                ultimo_error = f"HTTP {resp.status_code} en SkyServer"
+                break
+            except Exception as e:
+                ultimo_error = f"Excepción SkyServer: {e}"
+                time.sleep(2.5 * (intento + 1))
+    finally:
+        if sesion_propia:
+            sesion.close()
+
+    return {}, (ultimo_error or "Error desconocido en SkyServer")
+
+
+def _construir_urls_fits_sdss(meta):
+    """
+    Construye en orden de prioridad las URLs directas al archivo reducido
+    spectra/lite en el servidor estático SAS de SDSS DR17.
+    """
+    plate = int(meta["plate"])
+    mjd = int(meta["mjd"])
+    fiberid = int(meta["fiberid"])
+    run2d = str(meta.get("run2d") or "").strip()
+    survey = str(meta.get("survey") or "").strip().lower()
+    instrument = str(meta.get("instrument") or "").strip().upper()
+
+    plate_dir = f"{plate:04d}"
+    nombre_fits = f"spec-{plate_dir}-{mjd:05d}-{fiberid:04d}.fits"
+
+    es_eboss = (
+        instrument == "BOSS"
+        or survey in ("boss", "eboss")
+        or run2d.lower().startswith("v5")
+    )
+
+    urls = []
+    if es_eboss:
+        if run2d:
+            urls.append(f"{SDSS_SAS_BASE}/eboss/spectro/redux/{run2d}/spectra/lite/{plate_dir}/{nombre_fits}")
+        if run2d != "v5_13_2":
+            urls.append(f"{SDSS_SAS_BASE}/eboss/spectro/redux/v5_13_2/spectra/lite/{plate_dir}/{nombre_fits}")
+        if run2d:
+            urls.append(f"{SDSS_SAS_BASE}/sdss/spectro/redux/{run2d}/spectra/lite/{plate_dir}/{nombre_fits}")
+    else:
+        if run2d:
+            urls.append(f"{SDSS_SAS_BASE}/sdss/spectro/redux/{run2d}/spectra/lite/{plate_dir}/{nombre_fits}")
+        for r_alt in ("26", "103", "104"):
+            if r_alt != run2d:
+                urls.append(f"{SDSS_SAS_BASE}/sdss/spectro/redux/{r_alt}/spectra/lite/{plate_dir}/{nombre_fits}")
+        if run2d:
+            urls.append(f"{SDSS_SAS_BASE}/eboss/spectro/redux/{run2d}/spectra/lite/{plate_dir}/{nombre_fits}")
+
+    # Quitar duplicados preservando orden
+    unicas = []
+    for u_item in urls:
+        if u_item not in unicas:
+            unicas.append(u_item)
+    return unicas
+
+
+def descargar_fits_sdss_lite(meta, sesion=None, timeout=18, max_reintentos=3):
+    """
+    Descarga directamente en RAM el FITS spectra/lite (~150-350 KB) desde
+    dr17.sdss.org sin pasar por astroquery ni llenar caché en disco.
+    Devuelve: (bytes_o_None, estado) donde estado es 'ok', 'no_encontrado' o 'error_red'.
+    """
+    urls = _construir_urls_fits_sdss(meta)
+    sesion_propia = sesion is None
+    if sesion_propia:
+        sesion = requests.Session()
+        sesion.headers.update(HTTP_HEADERS_MAGALLANES)
+
+    hubo_error_red = False
+    try:
+        for url in urls:
+            for intento in range(max_reintentos):
+                try:
+                    resp = sesion.get(url, timeout=timeout)
+                    if resp.status_code == 200 and len(resp.content) > 2880:
+                        return resp.content, "ok"
+                    if resp.status_code == 404:
+                        break
+                    if resp.status_code in (429, 500, 502, 503, 504):
+                        hubo_error_red = True
+                        time.sleep(2.0 * (intento + 1))
+                        continue
+                    break
+                except Exception:
+                    hubo_error_red = True
+                    time.sleep(2.0 * (intento + 1))
+    finally:
+        if sesion_propia:
+            sesion.close()
+
+    return None, ("error_red" if hubo_error_red else "no_encontrado")
+
+
 def _evaluar_linea_espectral(lam_v, flujo_v, sigma_v, modelo_v, linea_cfg, z_sdss):
     """
     Evalúa una línea de referencia en marco en reposo escalado por (1 + z):
@@ -508,14 +697,11 @@ def _dibujar_espectro_sdss(
         label=etiqueta_mod, zorder=3
     )
 
-    # Límites verticales robustos para que picos de ruido telúrico no aplasten el continuo
     f_ref = modelo_v if tiene_modelo_sdss else flujo_v
     p_low = float(np.percentile(np.concatenate([flujo_v, f_ref]), 1.5))
     p_high = float(np.percentile(np.concatenate([flujo_v, f_ref]), 99.0))
     amplitud = max(p_high - p_low, 1.0)
-    y_min = p_low - 0.18 * amplitud
-    y_max = p_high + 0.28 * amplitud
-    ax.set_ylim(y_min, y_max)
+    ax.set_ylim(p_low - 0.18 * amplitud, p_high + 0.28 * amplitud)
 
     lam_min, lam_max = float(lam_v.min()), float(lam_v.max())
     ax.set_xlim(lam_min, lam_max)
@@ -523,7 +709,6 @@ def _dibujar_espectro_sdss(
     trans_x = ax.get_xaxis_transform()
 
     if z_confiable:
-        # 1. Referencias esperadas sin señal clara (fondo discreto + etiquetas en niveles inferiores)
         niveles_inf = [0.03, 0.095]
         ult_x_inf = [-1e9 for _ in niveles_inf]
         dibujo_esp = False
@@ -549,7 +734,6 @@ def _dibujar_espectro_sdss(
                 fontsize=8.2, ha="center", va="bottom", zorder=4,
             )
 
-        # 2. Líneas detectadas con señal real (Emisión y Absorción)
         niveles_sup = [0.96, 0.89, 0.82]
         ult_x_sup = [-1e9 for _ in niveles_sup]
         dibujo_em = False
@@ -618,17 +802,10 @@ def _dibujar_espectro_sdss(
     guardar_grafico_memoria(fig, ruta_salida)
 
 
-def analizar_espectroscopia_activa(coordenadas, id_evento, tipo_evento="desconocido"):
-    """
-    Consulta el espectro de archivo SDSS más cercano (<= 5"), sincroniza
-    el redshift y metadatos directamente desde el HDU 2 del archivo FITS,
-    y separa objetivamente líneas detectadas (emisión/absorción) de las
-    referencias esperadas sin señal clara.
-    """
-    print(f"\n[Espectroscopía] 🔬 Consultando archivo SDSS para {id_evento}...")
-    id_limpio = sanitizar_oid(id_evento)
-    res_vacio = {
+def _plantilla_spec_vacio(estado_consulta="sin_espectro", nota="Sin datos espectroscópicos públicos en SDSS"):
+    return {
         "disponible": False,
+        "estado_consulta": estado_consulta,
         "fuente": "Ninguna",
         "separacion_arcsec": None,
         "clase_sdss": None,
@@ -641,186 +818,210 @@ def analizar_espectroscopia_activa(coordenadas, id_evento, tipo_evento="desconoc
         "emision_halfa_activa": False,
         "lineas_detectadas": [],
         "lineas_esperadas_sin_senal": [],
-        "nota": "Sin datos espectroscópicos públicos en SDSS",
+        "nota": nota,
         "ruta_grafico": None,
     }
 
-    if coordenadas.dec.degree <= -20.0:
-        res_vacio["nota"] = "Coordenada austral (Dec <= -20°): fuera de cobertura SDSS"
-        print("   [-] Coordenada austral (Dec <= -20°): fuera de cobertura SDSS.")
-        return res_vacio
 
-    SDSS.TIMEOUT = 8
-    hdul = None
+def analizar_espectroscopia_desde_meta(meta_sdss, id_evento, tipo_evento="desconocido", sesion=None):
+    """
+    Descarga el FITS spectra/lite desde SAS a partir de los metadatos SQL de SDSS,
+    extrae HDU 1 y HDU 2 con consumo mínimo de RAM y genera el gráfico calibrado en vacío.
+    """
+    id_limpio = sanitizar_oid(id_evento)
+    sep_arcsec = round(float(meta_sdss["sep_arcsec"]), 2) if meta_sdss.get("sep_arcsec") is not None else None
+
+    contenido_fits, estado_dl = descargar_fits_sdss_lite(meta_sdss, sesion=sesion)
+    if estado_dl == "error_red":
+        return _plantilla_spec_vacio("error_red", "Error temporal de red al descargar FITS lite desde SAS SDSS")
+    if contenido_fits is None:
+        return _plantilla_spec_vacio("no_encontrado", "Metadato en SDSS sin archivo spectra/lite público en SAS DR17")
+
     try:
-        signal.signal(signal.SIGALRM, manejador_timeout_lab)
-        signal.alarm(14)
-        xid = SDSS.query_region(coordenadas, radius=5 * u.arcsec, spectro=True)
-        if xid is None or len(xid) == 0:
-            print("   [-] SDSS no registra espectro de archivo para esta coordenada.")
-            return res_vacio
+        with fits.open(io.BytesIO(contenido_fits), memmap=False) as hdul:
+            datos = hdul[1].data
+            col_flux = _obtener_columna_fits(datos, "flux")
+            col_loglam = _obtener_columna_fits(datos, "loglam")
+            col_ivar = _obtener_columna_fits(datos, "ivar")
+            col_model = _obtener_columna_fits(datos, "model")
 
-        # Ordenar por separación angular real para descargar estrictamente el objeto más cercano
-        cols_upper = {c.upper(): c for c in xid.colnames}
-        sep_arcsec = None
-        idx_mejor = 0
-        if "RA" in cols_upper and "DEC" in cols_upper:
-            ra_arr = np.asarray(xid[cols_upper["RA"]], dtype=float)
-            dec_arr = np.asarray(xid[cols_upper["DEC"]], dtype=float)
-            seps = coordenadas.separation(SkyCoord(ra=ra_arr * u.deg, dec=dec_arr * u.deg, frame="icrs")).arcsec
-            idx_mejor = int(np.argmin(seps))
-            sep_arcsec = round(float(seps[idx_mejor]), 2)
+            if col_flux is None or col_loglam is None:
+                return _plantilla_spec_vacio("sin_datos", "FITS SDSS sin columnas de flujo/longitud de onda")
 
-        xid_cercano = xid[[idx_mejor]]
-        espectros = SDSS.get_spectra(matches=xid_cercano)
-        signal.alarm(0)
+            long_onda = 10.0 ** np.array(col_loglam, dtype=np.float64, copy=True)
+            flujo = np.array(col_flux, dtype=np.float64, copy=True)
+            ivar = np.array(col_ivar, dtype=np.float64, copy=True) if col_ivar is not None else np.ones_like(flujo)
+            mod_arr = np.array(col_model, dtype=np.float64, copy=True) if col_model is not None else None
 
-        if not espectros:
-            res_vacio["nota"] = "SDSS registró coincidencia pero no entregó el archivo FITS"
-            return res_vacio
+            z_sdss, z_err, zwarning, clase_sdss, subclase_sdss = None, None, None, "", ""
+            if len(hdul) > 2 and hdul[2].data is not None and len(hdul[2].data) > 0:
+                meta_hdu = hdul[2].data
+                c_z = _obtener_columna_fits(meta_hdu, "Z")
+                c_zerr = _obtener_columna_fits(meta_hdu, "Z_ERR")
+                c_zwarn = _obtener_columna_fits(meta_hdu, "ZWARNING")
+                c_cls = _obtener_columna_fits(meta_hdu, "CLASS")
+                c_sub = _obtener_columna_fits(meta_hdu, "SUBCLASS")
 
-        hdul = espectros[0]
-        datos = hdul[1].data
-        col_flux = _obtener_columna_fits(datos, "flux")
-        col_loglam = _obtener_columna_fits(datos, "loglam")
-        col_ivar = _obtener_columna_fits(datos, "ivar")
-        col_model = _obtener_columna_fits(datos, "model")
+                if c_z is not None:
+                    try:
+                        z_sdss = float(c_z[0])
+                    except Exception:
+                        z_sdss = None
+                if c_zerr is not None:
+                    try:
+                        z_err = float(c_zerr[0])
+                    except Exception:
+                        z_err = None
+                if c_zwarn is not None:
+                    try:
+                        zwarning = int(c_zwarn[0])
+                    except Exception:
+                        zwarning = None
+                if c_cls is not None:
+                    clase_sdss = _decodificar_texto(c_cls[0])
+                if c_sub is not None:
+                    subclase_sdss = _decodificar_texto(c_sub[0])
+    except Exception as e:
+        return _plantilla_spec_vacio("sin_datos", f"Error leyendo FITS SDSS lite: {e}")
+    finally:
+        del contenido_fits
 
-        if col_flux is None or col_loglam is None:
-            res_vacio["nota"] = "FITS SDSS sin columnas de flujo/longitud de onda"
-            return res_vacio
+    # Respaldo puntual desde SQL solo si faltó algún metadato en HDU 2
+    if z_sdss is None and meta_sdss.get("z") is not None:
+        try:
+            z_sdss = float(meta_sdss["z"])
+        except Exception:
+            pass
+    if z_err is None and meta_sdss.get("z_err") is not None:
+        try:
+            z_err = float(meta_sdss["z_err"])
+        except Exception:
+            pass
+    if zwarning is None and meta_sdss.get("zwarning") is not None:
+        try:
+            zwarning = int(meta_sdss["zwarning"])
+        except Exception:
+            pass
+    if not clase_sdss and meta_sdss.get("sdss_class"):
+        clase_sdss = str(meta_sdss["sdss_class"]).strip()
+    if not subclase_sdss and meta_sdss.get("sdss_subclass"):
+        subclase_sdss = str(meta_sdss["sdss_subclass"]).strip()
 
-        long_onda = 10.0 ** np.asarray(col_loglam, dtype=float)
-        flujo = np.asarray(col_flux, dtype=float)
-        ivar = np.asarray(col_ivar, dtype=float) if col_ivar is not None else np.ones_like(flujo)
+    mascara_valida = np.isfinite(long_onda) & np.isfinite(flujo) & np.isfinite(ivar) & (ivar > 0.0)
+    if int(np.sum(mascara_valida)) < 50:
+        return _plantilla_spec_vacio("sin_datos", "Espectro SDSS sin suficientes píxeles válidos (ivar > 0)")
 
-        mascara_valida = np.isfinite(long_onda) & np.isfinite(flujo) & np.isfinite(ivar) & (ivar > 0.0)
-        if int(np.sum(mascara_valida)) < 50:
-            res_vacio["nota"] = "Espectro SDSS sin suficientes píxeles válidos (ivar > 0)"
-            return res_vacio
+    lam_v = long_onda[mascara_valida]
+    flujo_v = flujo[mascara_valida]
+    sigma_v = 1.0 / np.sqrt(ivar[mascara_valida])
 
-        lam_v = long_onda[mascara_valida]
-        flujo_v = flujo[mascara_valida]
-        ivar_v = ivar[mascara_valida]
-        sigma_v = 1.0 / np.sqrt(ivar_v)
-
-        tiene_modelo_sdss = False
-        if col_model is not None:
-            mod_raw = np.asarray(col_model, dtype=float)[mascara_valida]
-            if np.all(np.isfinite(mod_raw)) and np.any(mod_raw != 0.0):
-                modelo_v = mod_raw
-                tiene_modelo_sdss = True
-            else:
-                modelo_v = _suavizar_mediana(flujo_v, ventana=7)
+    tiene_modelo_sdss = False
+    if mod_arr is not None:
+        mod_raw = mod_arr[mascara_valida]
+        if np.all(np.isfinite(mod_raw)) and np.any(mod_raw != 0.0):
+            modelo_v = mod_raw
+            tiene_modelo_sdss = True
         else:
             modelo_v = _suavizar_mediana(flujo_v, ventana=7)
+    else:
+        modelo_v = _suavizar_mediana(flujo_v, ventana=7)
 
-        # Lectura directa y sincronizada desde HDU 2 del mismo FITS
-        z_sdss, z_err, zwarning, clase_sdss, subclase_sdss = None, None, None, "", ""
-        if len(hdul) > 2 and hdul[2].data is not None and len(hdul[2].data) > 0:
-            meta = hdul[2].data
-            c_z = _obtener_columna_fits(meta, "Z")
-            c_zerr = _obtener_columna_fits(meta, "Z_ERR")
-            c_zwarn = _obtener_columna_fits(meta, "ZWARNING")
-            c_cls = _obtener_columna_fits(meta, "CLASS")
-            c_sub = _obtener_columna_fits(meta, "SUBCLASS")
+    z_confiable = (
+        zwarning == 0
+        and z_sdss is not None
+        and np.isfinite(z_sdss)
+        and z_sdss > -0.01
+    )
 
-            if c_z is not None:
-                try:
-                    z_sdss = float(c_z[0])
-                except Exception:
-                    z_sdss = None
-            if c_zerr is not None:
-                try:
-                    z_err = float(c_zerr[0])
-                except Exception:
-                    z_err = None
-            if c_zwarn is not None:
-                try:
-                    zwarning = int(c_zwarn[0])
-                except Exception:
-                    zwarning = None
-            if c_cls is not None:
-                clase_sdss = _decodificar_texto(c_cls[0])
-            if c_sub is not None:
-                subclase_sdss = _decodificar_texto(c_sub[0])
+    lineas_detectadas = []
+    lineas_esperadas = []
+    ew_halfa_rest = None
+    emision_halfa_activa = False
 
-        z_confiable = (
-            zwarning == 0
-            and z_sdss is not None
-            and np.isfinite(z_sdss)
-            and z_sdss > -0.01
-        )
+    if z_confiable:
+        catalogo_lineas = obtener_catalogo_lineas_vacio(clase_sdss, tipo_evento)
+        lam_min, lam_max = float(lam_v.min()), float(lam_v.max())
 
-        lineas_detectadas = []
-        lineas_esperadas = []
-        ew_halfa_rest = None
-        emision_halfa_activa = False
+        for linea_cfg in catalogo_lineas:
+            lam_obs = linea_cfg["rest_wl"] * (1.0 + z_sdss)
+            if not (lam_min + 25.0 <= lam_obs <= lam_max - 25.0):
+                continue
+            ev_linea = _evaluar_linea_espectral(lam_v, flujo_v, sigma_v, modelo_v, linea_cfg, z_sdss)
+            if ev_linea is None:
+                continue
+            if ev_linea["nombre"] == "Hα" and ev_linea["ew_rest"] is not None:
+                ew_halfa_rest = ev_linea["ew_rest"]
+                emision_halfa_activa = (ev_linea["estado"] == "emision" and ew_halfa_rest < -1.0)
 
-        if z_confiable:
-            catalogo_lineas = obtener_catalogo_lineas_vacio(clase_sdss, tipo_evento)
-            lam_min, lam_max = float(lam_v.min()), float(lam_v.max())
+            if ev_linea["estado"] in ("emision", "absorcion"):
+                lineas_detectadas.append(ev_linea)
+            else:
+                lineas_esperadas.append(ev_linea)
 
-            for linea_cfg in catalogo_lineas:
-                lam_obs = linea_cfg["rest_wl"] * (1.0 + z_sdss)
-                if not (lam_min + 25.0 <= lam_obs <= lam_max - 25.0):
-                    continue
-                ev_linea = _evaluar_linea_espectral(lam_v, flujo_v, sigma_v, modelo_v, linea_cfg, z_sdss)
-                if ev_linea is None:
-                    continue
-                if ev_linea["nombre"] == "Hα" and ev_linea["ew_rest"] is not None:
-                    ew_halfa_rest = ev_linea["ew_rest"]
-                    emision_halfa_activa = (ev_linea["estado"] == "emision" and ew_halfa_rest < -1.0)
+    ruta_graf = f"data/quimica_halfa_{id_limpio}.png"
+    _dibujar_espectro_sdss(
+        lam_v, flujo_v, modelo_v, tiene_modelo_sdss,
+        id_evento, clase_sdss, subclase_sdss, z_sdss, z_err, zwarning,
+        z_confiable, sep_arcsec, lineas_detectadas, lineas_esperadas, ruta_graf
+    )
 
-                if ev_linea["estado"] in ("emision", "absorcion"):
-                    lineas_detectadas.append(ev_linea)
-                else:
-                    lineas_esperadas.append(ev_linea)
+    nota_final = (
+        f"Espectro de archivo SDSS ({clase_sdss or 'Sin clase'}): "
+        f"{len(lineas_detectadas)} línea(s) detectada(s), {len(lineas_esperadas)} referencia(s) esperada(s) sin señal clara."
+        if z_confiable
+        else f"Espectro de archivo SDSS con ZWARNING={zwarning}: redshift no confiable para identificación de líneas."
+    )
 
-        ruta_graf = f"data/quimica_halfa_{id_limpio}.png"
-        _dibujar_espectro_sdss(
-            lam_v, flujo_v, modelo_v, tiene_modelo_sdss,
-            id_evento, clase_sdss, subclase_sdss, z_sdss, z_err, zwarning,
-            z_confiable, sep_arcsec, lineas_detectadas, lineas_esperadas, ruta_graf
-        )
+    return {
+        "disponible": True,
+        "estado_consulta": "ok",
+        "fuente": "SDSS",
+        "separacion_arcsec": sep_arcsec,
+        "clase_sdss": clase_sdss or None,
+        "subclase_sdss": subclase_sdss or None,
+        "redshift_sdss": round(z_sdss, 5) if (z_sdss is not None and np.isfinite(z_sdss)) else None,
+        "z_err_sdss": round(z_err, 5) if (z_err is not None and np.isfinite(z_err)) else None,
+        "zwarning": zwarning,
+        "z_confiable": z_confiable,
+        "ew_halfa_rest": ew_halfa_rest,
+        "emision_halfa_activa": emision_halfa_activa,
+        "lineas_detectadas": lineas_detectadas,
+        "lineas_esperadas_sin_senal": lineas_esperadas,
+        "nota": nota_final,
+        "ruta_grafico": ruta_graf,
+    }
 
-        nota_final = (
-            f"Espectro de archivo SDSS ({clase_sdss or 'Sin clase'}): "
-            f"{len(lineas_detectadas)} línea(s) detectada(s), {len(lineas_esperadas)} referencia(s) esperada(s) sin señal clara."
-            if z_confiable
-            else f"Espectro de archivo SDSS con ZWARNING={zwarning}: redshift no confiable para identificación de líneas."
-        )
-        print(f"   [+] {nota_final}")
 
-        return {
-            "disponible": True,
-            "fuente": "SDSS",
-            "separacion_arcsec": sep_arcsec,
-            "clase_sdss": clase_sdss or None,
-            "subclase_sdss": subclase_sdss or None,
-            "redshift_sdss": round(z_sdss, 5) if (z_sdss is not None and np.isfinite(z_sdss)) else None,
-            "z_err_sdss": round(z_err, 5) if (z_err is not None and np.isfinite(z_err)) else None,
-            "zwarning": zwarning,
-            "z_confiable": z_confiable,
-            "ew_halfa_rest": ew_halfa_rest,
-            "emision_halfa_activa": emision_halfa_activa,
-            "lineas_detectadas": lineas_detectadas,
-            "lineas_esperadas_sin_senal": lineas_esperadas,
-            "nota": nota_final,
-            "ruta_grafico": ruta_graf,
-        }
+def analizar_espectroscopia_activa(coordenadas, id_evento, tipo_evento="desconocido", sesion=None):
+    """
+    Consulta un único objeto contra SkyServer DR17 JSON + SAS lite (usado por hunter.py).
+    """
+    print(f"\n[Espectroscopía] 🔬 Consultando archivo SDSS DR17 para {id_evento}...")
+    if coordenadas.dec.degree <= -20.0:
+        print("   [-] Coordenada austral (Dec <= -20°): fuera de cobertura SDSS.")
+        return _plantilla_spec_vacio("fuera_cobertura", "Coordenada austral (Dec <= -20°): fuera de cobertura SDSS")
 
-    except Exception as e:
-        print(f"   [-] Fallo en análisis espectroscópico SDSS: {e}")
-        res_vacio["nota"] = f"Error de consulta SDSS: {e}"
-        return res_vacio
-    finally:
-        signal.alarm(0)
-        if hdul is not None:
-            try:
-                hdul.close()
-            except Exception:
-                pass
+    matches, err_sql = consultar_sdss_lote(
+        [(0, float(coordenadas.ra.degree), float(coordenadas.dec.degree))],
+        radio_arcsec=5.0,
+        sesion=sesion,
+        timeout=15,
+        max_reintentos=2,
+    )
+    if err_sql:
+        print(f"   [-] Error temporal en SkyServer SDSS: {err_sql}")
+        return _plantilla_spec_vacio("error_red", f"Error temporal en SkyServer SDSS: {err_sql}")
+
+    if 0 not in matches:
+        print("   [-] SDSS no registra espectro de archivo para esta coordenada.")
+        return _plantilla_spec_vacio("sin_espectro", "Sin datos espectroscópicos públicos en SDSS")
+
+    res = analizar_espectroscopia_desde_meta(matches[0], id_evento, tipo_evento, sesion=sesion)
+    if res["disponible"]:
+        print(f"   [+] {res['nota']}")
+    else:
+        print(f"   [-] {res['nota']}")
+    return res
 
 
 # =====================================================================
@@ -836,12 +1037,6 @@ def ejecutar_pipeline_magallanes(
     reporte_matematico="",
     extra_datos_hunter=None,
 ):
-    """
-    Ejecuta el análisis astrofísico complementario (exoplanetas/SED para rama
-    estelar o NED para rama extragaláctica + análisis espectroscópico SDSS),
-    guarda alertas/FICHA_{oid}.json y devuelve el diccionario estructurado
-    a hunter.py. Ya no genera circulares de texto ni borradores comunitarios.
-    """
     extra = dict(extra_datos_hunter) if isinstance(extra_datos_hunter, dict) else {}
     id_limpio = sanitizar_oid(id_evento)
     coordenadas = SkyCoord(ra=float(ra_deg) * u.degree, dec=float(dec_deg) * u.degree, frame="icrs")
@@ -901,7 +1096,6 @@ def ejecutar_pipeline_magallanes(
             galaxia, z_ned, sep_gal = buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30)
             info_spec = analizar_espectroscopia_activa(coordenadas, id_limpio, tipo_evento)
 
-            # Prioridad de redshift cosmológico: SDSS validado (no estrella) -> NED -> Simbad
             z_final = None
             fuente_z = None
             if (
@@ -993,11 +1187,13 @@ def ejecutar_pipeline_magallanes(
     except Exception as e:
         print(f"\n[!] Error crítico en laboratorio para {id_evento}: {e}")
         return None
+    finally:
+        gc.collect()
 
 
 if __name__ == "__main__":
     print("=====================================================")
-    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v20)  ")
+    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v20.1)")
     print("=====================================================")
     try:
         ra_input = float(input("\n➤ Ascensión Recta (RA) : "))
