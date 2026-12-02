@@ -69191,13 +69191,13 @@
     },
     {
         "oid": "170666303766396954",
-        "ra": 36.16967849001167,
-        "dec": -4.6160580460855325,
+        "ra": 36.16967855402915,
+        "dec": -4.61605827905953,
         "tipo": "agn",
         "survey": "LSST",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61375.11289971377,
+        "mjd_deteccion": 61376.10640367372,
         "img_url": "data/curva_luz_170666303766396954.png"
     },
     {
@@ -111717,13 +111717,13 @@
     },
     {
         "oid": "171141215994511404",
-        "ra": 35.45317755845535,
-        "dec": -3.9397967835260066,
-        "tipo": "blazar",
+        "ra": 35.45318289392482,
+        "dec": -3.9398011526895695,
+        "tipo": "agn",
         "survey": "LSST",
-        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61357.164992300255,
+        "mjd_deteccion": 61376.10634417038,
         "img_url": "data/curva_luz_171141215994511404.png"
     },
     {
@@ -142286,13 +142286,13 @@
     },
     {
         "oid": "171145617810653251",
-        "ra": 36.656804954698956,
-        "dec": -4.283606144975613,
+        "ra": 36.65680220592819,
+        "dec": -4.283608840533665,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61375.112797879585,
+        "mjd_deteccion": 61376.106509763005,
         "img_url": "data/curva_luz_171145617810653251.png"
     },
     {
@@ -145132,5 +145132,16 @@
         "vip": false,
         "mjd_deteccion": 61376.10632916502,
         "img_url": "data/curva_luz_171141216020201565.png"
+    },
+    {
+        "oid": "SN 2026aknj",
+        "ra": 354.459796667,
+        "dec": -38.2747555556,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ia",
+        "vip": false,
+        "mjd_deteccion": 61376.466631944444,
+        "img_url": "data/curva_luz_SN_2026aknj.png"
     }
 ]
