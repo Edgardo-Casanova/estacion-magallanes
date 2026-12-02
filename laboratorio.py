@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : laboratorio.py (Centro de Análisis Científico Profundo)
-VERSIÓN    : 20.1 (SDSS SQL JSON POR LOTES + SAS LITE + BLINDAJE DE RAM)
+VERSIÓN    : 20.2 (SDSS SQL GET POR SUBLOTES + SAS LITE + BLINDAJE DE RAM)
 =============================================================================
 """
 
@@ -33,7 +33,7 @@ load_dotenv()
 SDSS_SQL_URL = "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch"
 SDSS_SAS_BASE = "https://dr17.sdss.org/sas/dr17"
 HTTP_HEADERS_MAGALLANES = {
-    "User-Agent": "EstacionMagallanes/20.1 (Observatorio Automatizado Punta Arenas)"
+    "User-Agent": "EstacionMagallanes/20.2 (Observatorio Automatizado Punta Arenas)"
 }
 
 
@@ -400,104 +400,143 @@ def buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30):
 
 
 # =====================================================================
-# MÓDULO 3: CLIENTE DIRECTO SDSS DR17 (SQL JSON POR LOTES + SAS LITE)
+# MÓDULO 3: CLIENTE DIRECTO SDSS DR17 (SQL GET POR SUBLOTES + SAS LITE)
 # =====================================================================
-def consultar_sdss_lote(lista_coords, radio_arcsec=5.0, sesion=None, timeout=25, max_reintentos=3):
+def _ejecutar_sql_sdss_get(sub_coords, radio_arcmin, sesion, timeout=25, max_reintentos=3):
     """
-    Consulta SkyServer DR17 SQL en formato JSON para un lote de coordenadas
-    [(idx, ra_deg, dec_deg), ...] en una única petición HTTP POST.
-    Devuelve:
-      (dict_mejor_por_idx, error_str_o_None)
-    Donde error_str es None únicamente si SkyServer respondió correctamente.
+    Ejecuta una consulta compacta vía HTTP GET contra SkyServer DR17 SqlSearch.
     """
-    if not lista_coords:
+    selects = []
+    for pos, (idx, ra_v, dec_v) in enumerate(sub_coords):
+        if pos == 0:
+            selects.append(
+                f"SELECT {int(idx)} AS idx,n.distance*60.0 AS sep_arcsec,"
+                f"s.plate,s.mjd,s.fiberID AS fiberid,s.run2d,s.survey,s.instrument,"
+                f"s.sciencePrimary AS science_primary,s.z,s.zErr AS z_err,"
+                f"s.zWarning AS zwarning,s.class AS sdss_class,s.subClass AS sdss_subclass "
+                f"FROM dbo.fGetNearbySpecObjEq({float(ra_v):.6f},{float(dec_v):.6f},{radio_arcmin}) n "
+                f"JOIN SpecObjAll s ON s.specObjID=n.specObjID"
+            )
+        else:
+            selects.append(
+                f"SELECT {int(idx)},n.distance*60.0,"
+                f"s.plate,s.mjd,s.fiberID,s.run2d,s.survey,s.instrument,"
+                f"s.sciencePrimary,s.z,s.zErr,s.zWarning,s.class,s.subClass "
+                f"FROM dbo.fGetNearbySpecObjEq({float(ra_v):.6f},{float(dec_v):.6f},{radio_arcmin}) n "
+                f"JOIN SpecObjAll s ON s.specObjID=n.specObjID"
+            )
+
+    sql = " UNION ALL ".join(selects)
+    ultimo_error = None
+
+    for intento in range(max_reintentos):
+        try:
+            resp = sesion.get(
+                SDSS_SQL_URL,
+                params={"cmd": sql, "format": "json"},
+                timeout=timeout,
+            )
+            if resp.status_code == 200:
+                try:
+                    payload = resp.json()
+                except Exception:
+                    ultimo_error = "Respuesta no JSON desde SkyServer"
+                    time.sleep(2.0 * (intento + 1))
+                    continue
+
+                if isinstance(payload, dict) and payload.get("error"):
+                    ultimo_error = f"Error SQL SkyServer: {payload.get('error')}"
+                    time.sleep(2.0 * (intento + 1))
+                    continue
+
+                filas = []
+                if isinstance(payload, list) and len(payload) > 0 and isinstance(payload[0], dict):
+                    filas = payload[0].get("Rows") or []
+                return filas, None
+
+            if resp.status_code in (429, 500, 502, 503, 504):
+                ultimo_error = f"HTTP {resp.status_code} en SkyServer"
+                time.sleep(2.5 * (intento + 1))
+                continue
+
+            ultimo_error = f"HTTP {resp.status_code} en SkyServer"
+            break
+        except Exception as e:
+            ultimo_error = f"Excepción SkyServer: {e}"
+            time.sleep(2.0 * (intento + 1))
+
+    return None, (ultimo_error or "Error desconocido en SkyServer")
+
+
+def consultar_sdss_lote(lista_coords, radio_arcsec=5.0, sesion=None, timeout=25, max_reintentos=3, tamano_sublote=4):
+    """
+    Consulta SkyServer DR17 SQL vía HTTP GET en sublotes seguros (máx. 4
+    coordenadas por URL para mantenerse bajo el límite de query string de IIS).
+    Si un sublote múltiple falla, reintenta individualmente antes de reportar error.
+    Devuelve: (dict_mejor_por_idx, error_str_o_None).
+    """
+    validas = [
+        (int(idx), float(ra_v), float(dec_v))
+        for idx, ra_v, dec_v in (lista_coords or [])
+        if ra_v is not None and dec_v is not None and np.isfinite(ra_v) and np.isfinite(dec_v)
+    ]
+    if not validas:
         return {}, None
 
     radio_arcmin = round(float(radio_arcsec) / 60.0, 6)
-    selects = []
-    for idx, ra_v, dec_v in lista_coords:
-        if ra_v is None or dec_v is None:
-            continue
-        if not (np.isfinite(ra_v) and np.isfinite(dec_v)):
-            continue
-        selects.append(
-            f"SELECT {int(idx)} AS idx, n.distance * 60.0 AS sep_arcsec, "
-            f"s.plate, s.mjd, s.fiberID AS fiberid, s.run2d, s.survey, s.instrument, "
-            f"s.sciencePrimary AS science_primary, s.z, s.zErr AS z_err, "
-            f"s.zWarning AS zwarning, s.class AS sdss_class, s.subClass AS sdss_subclass "
-            f"FROM dbo.fGetNearbySpecObjEq({float(ra_v):.6f}, {float(dec_v):.6f}, {radio_arcmin}) AS n "
-            f"JOIN SpecObjAll AS s ON s.specObjID = n.specObjID"
-        )
-
-    if not selects:
-        return {}, None
-
-    sql = "\nUNION ALL\n".join(selects)
     sesion_propia = sesion is None
     if sesion_propia:
         sesion = requests.Session()
         sesion.headers.update(HTTP_HEADERS_MAGALLANES)
 
-    ultimo_error = None
+    agrupados = {}
     try:
-        for intento in range(max_reintentos):
-            try:
-                resp = sesion.post(
-                    SDSS_SQL_URL,
-                    data={"cmd": sql, "format": "json"},
-                    timeout=timeout,
-                )
-                if resp.status_code == 200:
-                    try:
-                        payload = resp.json()
-                    except Exception:
-                        ultimo_error = "Respuesta no JSON desde SkyServer (posible límite temporal)"
-                        time.sleep(2.5 * (intento + 1))
-                        continue
+        for ini in range(0, len(validas), tamano_sublote):
+            sub = validas[ini : ini + tamano_sublote]
+            filas, err = _ejecutar_sql_sdss_get(
+                sub, radio_arcmin, sesion, timeout=timeout, max_reintentos=max_reintentos
+            )
 
-                    if isinstance(payload, dict) and payload.get("error"):
-                        ultimo_error = f"Error SQL SkyServer: {payload.get('error')}"
-                        time.sleep(2.5 * (intento + 1))
-                        continue
+            if err is not None and len(sub) > 1:
+                # Respaldo individual si el sublote UNION ALL falló
+                filas_rec = []
+                for item_unico in sub:
+                    f_u, err_u = _ejecutar_sql_sdss_get(
+                        [item_unico], radio_arcmin, sesion, timeout=timeout, max_reintentos=2
+                    )
+                    if err_u is not None:
+                        return {}, err_u
+                    if f_u:
+                        filas_rec.extend(f_u)
+                    time.sleep(0.15)
+                filas = filas_rec
+            elif err is not None:
+                return {}, err
 
-                    filas = []
-                    if isinstance(payload, list) and len(payload) > 0 and isinstance(payload[0], dict):
-                        filas = payload[0].get("Rows") or []
-
-                    agrupados = {}
-                    for r in filas:
-                        try:
-                            idx_k = int(r["idx"])
-                        except Exception:
-                            continue
-                        agrupados.setdefault(idx_k, []).append(r)
-
-                    mejores = {}
-                    for idx_k, cand_list in agrupados.items():
-                        cand_list.sort(
-                            key=lambda x: (
-                                0 if int(x.get("science_primary") or 0) == 1 else 1,
-                                float(x.get("sep_arcsec") if x.get("sep_arcsec") is not None else 999.0),
-                            )
-                        )
-                        mejores[idx_k] = cand_list[0]
-                    return mejores, None
-
-                if resp.status_code in (429, 500, 502, 503, 504):
-                    ultimo_error = f"HTTP {resp.status_code} en SkyServer"
-                    time.sleep(3.0 * (intento + 1))
+            for r in (filas or []):
+                try:
+                    idx_k = int(r["idx"])
+                except Exception:
                     continue
+                agrupados.setdefault(idx_k, []).append(r)
 
-                ultimo_error = f"HTTP {resp.status_code} en SkyServer"
-                break
-            except Exception as e:
-                ultimo_error = f"Excepción SkyServer: {e}"
-                time.sleep(2.5 * (intento + 1))
+            if ini + tamano_sublote < len(validas):
+                time.sleep(0.20)
     finally:
         if sesion_propia:
             sesion.close()
 
-    return {}, (ultimo_error or "Error desconocido en SkyServer")
+    mejores = {}
+    for idx_k, cand_list in agrupados.items():
+        cand_list.sort(
+            key=lambda x: (
+                0 if int(x.get("science_primary") or 0) == 1 else 1,
+                float(x.get("sep_arcsec") if x.get("sep_arcsec") is not None else 999.0),
+            )
+        )
+        mejores[idx_k] = cand_list[0]
+
+    return mejores, None
 
 
 def _construir_urls_fits_sdss(meta):
@@ -538,7 +577,6 @@ def _construir_urls_fits_sdss(meta):
         if run2d:
             urls.append(f"{SDSS_SAS_BASE}/eboss/spectro/redux/{run2d}/spectra/lite/{plate_dir}/{nombre_fits}")
 
-    # Quitar duplicados preservando orden
     unicas = []
     for u_item in urls:
         if u_item not in unicas:
@@ -550,7 +588,6 @@ def descargar_fits_sdss_lite(meta, sesion=None, timeout=18, max_reintentos=3):
     """
     Descarga directamente en RAM el FITS spectra/lite (~150-350 KB) desde
     dr17.sdss.org sin pasar por astroquery ni llenar caché en disco.
-    Devuelve: (bytes_o_None, estado) donde estado es 'ok', 'no_encontrado' o 'error_red'.
     """
     urls = _construir_urls_fits_sdss(meta)
     sesion_propia = sesion is None
@@ -584,12 +621,6 @@ def descargar_fits_sdss_lite(meta, sesion=None, timeout=18, max_reintentos=3):
 
 
 def _evaluar_linea_espectral(lam_v, flujo_v, sigma_v, modelo_v, linea_cfg, z_sdss):
-    """
-    Evalúa una línea de referencia en marco en reposo escalado por (1 + z):
-      - Estima el continuo local mediante interpolación lineal entre bandas laterales.
-      - Calcula la significancia integrada (SNR) en flujo observado y en el modelo SDSS.
-      - Devuelve estado ('emision', 'absorcion' o 'esperada'), SNR y EW en reposo (para Hα).
-    """
     factor = 1.0 + z_sdss
     lam_obs = linea_cfg["rest_wl"] * factor
     hw_obs = linea_cfg["hw_rest"] * factor
@@ -886,7 +917,6 @@ def analizar_espectroscopia_desde_meta(meta_sdss, id_evento, tipo_evento="descon
     finally:
         del contenido_fits
 
-    # Respaldo puntual desde SQL solo si faltó algún metadato en HDU 2
     if z_sdss is None and meta_sdss.get("z") is not None:
         try:
             z_sdss = float(meta_sdss["z"])
@@ -994,7 +1024,7 @@ def analizar_espectroscopia_desde_meta(meta_sdss, id_evento, tipo_evento="descon
 
 def analizar_espectroscopia_activa(coordenadas, id_evento, tipo_evento="desconocido", sesion=None):
     """
-    Consulta un único objeto contra SkyServer DR17 JSON + SAS lite (usado por hunter.py).
+    Consulta un único objeto contra SkyServer DR17 JSON vía GET + SAS lite (usado por hunter.py).
     """
     print(f"\n[Espectroscopía] 🔬 Consultando archivo SDSS DR17 para {id_evento}...")
     if coordenadas.dec.degree <= -20.0:
@@ -1193,7 +1223,7 @@ def ejecutar_pipeline_magallanes(
 
 if __name__ == "__main__":
     print("=====================================================")
-    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v20.1)")
+    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v20.2)")
     print("=====================================================")
     try:
         ra_input = float(input("\n➤ Ascensión Recta (RA) : "))
