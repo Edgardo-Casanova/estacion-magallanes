@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : laboratorio.py (Centro de Análisis Científico Profundo)
-VERSIÓN    : 20.2 (SDSS SQL GET POR SUBLOTES + SAS LITE + BLINDAJE DE RAM)
+VERSIÓN    : 21.0 (CURACIÓN ESPECTROSCÓPICA SDSS OPCIÓN A + SQL GET + SAS LITE)
 =============================================================================
 """
 
@@ -33,8 +33,13 @@ load_dotenv()
 SDSS_SQL_URL = "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch"
 SDSS_SAS_BASE = "https://dr17.sdss.org/sas/dr17"
 HTTP_HEADERS_MAGALLANES = {
-    "User-Agent": "EstacionMagallanes/20.2 (Observatorio Automatizado Punta Arenas)"
+    "User-Agent": "EstacionMagallanes/21.0 (Observatorio Automatizado Punta Arenas)"
 }
+
+# Parámetros de la regla conservadora de curación espectroscópica SDSS (Opción A)
+SDSS_RECLAS_MAX_SEP_ARCSEC = 1.0
+SDSS_RECLAS_MIN_LINEAS = 1
+SDSS_RECLAS_MAX_ABS_Z_STAR = 0.002
 
 
 class TimeoutLaboratorio(Exception):
@@ -85,6 +90,116 @@ def _suavizar_mediana(arr, ventana=7):
         fin = min(n, i + mitad + 1)
         salida[i] = float(np.median(arr[ini:fin]))
     return salida
+
+
+# =====================================================================
+# REGLA CONSERVADORA DE CURACIÓN ESPECTROSCÓPICA SDSS (OPCIÓN A)
+# =====================================================================
+def evaluar_reclasificacion_sdss(tipo_evento, info_spec, es_tns=False):
+    """
+    Evalúa si un evento sin confirmación TNS debe ser reclasificado a partir
+    de evidencia espectroscópica validada en SDSS DR17 (Opción A):
+      - Inmunidad absoluta para confirmaciones / interceptaciones TNS.
+      - ZWARNING == 0 y z_confiable == True.
+      - Separación angular <= 1.0".
+      - Al menos 1 línea espectral detectada (|SNR| >= 4).
+      - Transiciones autorizadas:
+          * QSO  sobre supernova/nova/flare/tde -> agn
+          * STAR (|z| <= 0.002, subclase=CV) sobre supernova/agn/blazar/tde -> nova
+          * STAR (|z| <= 0.002, otras subclases) sobre supernova/agn/blazar/tde -> flare
+          * STAR sobre nova, GALAXY o lin == 0 -> sin cambios
+    """
+    tipo_actual = str(tipo_evento or "").strip().lower()
+    resultado_base = {
+        "reclasificado": False,
+        "tipo_previo": tipo_actual,
+        "tipo_final": tipo_actual,
+        "analisis_nuevo": None,
+        "regla_sdss": None,
+        "motivo": None,
+    }
+
+    if es_tns or not isinstance(info_spec, dict):
+        return resultado_base
+
+    if not info_spec.get("disponible"):
+        return resultado_base
+    if str(info_spec.get("fuente") or "").strip().upper() != "SDSS":
+        return resultado_base
+    if info_spec.get("zwarning") != 0 or not info_spec.get("z_confiable"):
+        return resultado_base
+
+    sep = info_spec.get("separacion_arcsec")
+    if sep is None:
+        return resultado_base
+    try:
+        sep_f = float(sep)
+    except (ValueError, TypeError):
+        return resultado_base
+    if not np.isfinite(sep_f) or sep_f > SDSS_RECLAS_MAX_SEP_ARCSEC:
+        return resultado_base
+
+    lineas_det = info_spec.get("lineas_detectadas") or []
+    n_lineas = len(lineas_det)
+    if n_lineas < SDSS_RECLAS_MIN_LINEAS:
+        return resultado_base
+
+    clase = str(info_spec.get("clase_sdss") or "").strip().upper()
+    subclase = str(info_spec.get("subclase_sdss") or "").strip()
+    z_sdss = info_spec.get("redshift_sdss")
+    try:
+        z_f = float(z_sdss) if z_sdss is not None else None
+        if z_f is not None and not np.isfinite(z_f):
+            z_f = None
+    except (ValueError, TypeError):
+        z_f = None
+
+    if clase == "QSO" and tipo_actual in ("supernova", "nova", "flare", "tde"):
+        sub_txt = f" ({subclase})" if subclase else ""
+        z_txt = f"z={z_f:.4f}, " if z_f is not None else ""
+        return {
+            "reclasificado": True,
+            "tipo_previo": tipo_actual,
+            "tipo_final": "agn",
+            "analisis_nuevo": "AGN / Cuásar (Reclasificado por espectroscopía SDSS)",
+            "regla_sdss": (
+                f"Reclasificación espectroscópica SDSS DR17: contraparte confirmada como "
+                f"QSO{sub_txt} ({z_txt}ZWARNING=0, sep={sep_f:.2f}\", {n_lineas} líneas detectadas)"
+            ),
+            "motivo": f"SDSS QSO{sub_txt}, {z_txt}sep={sep_f:.2f}\", {n_lineas} líneas",
+        }
+
+    if clase == "STAR" and tipo_actual in ("supernova", "agn", "blazar", "tde"):
+        if z_f is None or abs(z_f) > SDSS_RECLAS_MAX_ABS_Z_STAR:
+            return resultado_base
+
+        if subclase.upper() == "CV":
+            return {
+                "reclasificado": True,
+                "tipo_previo": tipo_actual,
+                "tipo_final": "nova",
+                "analisis_nuevo": "Variable Cataclísmica / Nova (Reclasificada por espectroscopía SDSS)",
+                "regla_sdss": (
+                    f"Reclasificación espectroscópica SDSS DR17: contraparte confirmada como "
+                    f"STAR (CV, z={z_f:+.5f}, ZWARNING=0, sep={sep_f:.2f}\", {n_lineas} líneas detectadas)"
+                ),
+                "motivo": f"SDSS STAR (CV), z={z_f:+.5f}, sep={sep_f:.2f}\", {n_lineas} líneas",
+            }
+
+        sub_txt = f" ({subclase})" if subclase else ""
+        return {
+            "reclasificado": True,
+            "tipo_previo": tipo_actual,
+            "tipo_final": "flare",
+            "analisis_nuevo": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
+            "regla_sdss": (
+                f"Reclasificación espectroscópica SDSS DR17: contraparte confirmada como "
+                f"STAR{sub_txt} (z={z_f:+.5f}, ZWARNING=0, sep={sep_f:.2f}\", {n_lineas} líneas detectadas)"
+            ),
+            "motivo": f"SDSS STAR{sub_txt}, z={z_f:+.5f}, sep={sep_f:.2f}\", {n_lineas} líneas",
+        }
+
+    return resultado_base
 
 
 # =====================================================================
@@ -205,7 +320,7 @@ def calcular_distancia_hubble(z):
 # MÓDULO 1: EXOPLANETAS Y SED QUIESCENTE (ENTORNO ESTELAR)
 # =====================================================================
 def buscar_exoplanetas(coordenadas, tipo_evento="desconocido", radio_arcsec=60):
-    print(f"\n[1/3] 📡 Consultando NASA Exoplanet Archive (Radio de {radio_arcsec}\")...")
+    print(f"\n[Estelar 1/2] 📡 Consultando NASA Exoplanet Archive (Radio de {radio_arcsec}\")...")
     tiene_planetas, planetas_info = False, []
     NasaExoplanetArchive.TIMEOUT = 8
     try:
@@ -238,7 +353,7 @@ def buscar_exoplanetas(coordenadas, tipo_evento="desconocido", radio_arcsec=60):
 
 
 def buscar_espectro_y_fotometria(coordenadas, id_evento):
-    print("\n[2/3] 🌈 Evaluando distribución espectral de energía (SED quiescente)...")
+    print("\n[Estelar 2/2] 🌈 Evaluando distribución espectral de energía (SED quiescente)...")
     magnitudes_finales, l_validas, e_validas = [], [], []
     es_enana_roja = None
 
@@ -320,7 +435,7 @@ def buscar_espectro_y_fotometria(coordenadas, id_evento):
 # MÓDULO 2: GALAXIA ANFITRIONA (NASA NED ACOTADO Y ORDENADO POR CERCANÍA)
 # =====================================================================
 def buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30):
-    print(f"\n[1/2] 🌌 Buscando galaxia anfitriona en NASA NED (radio {radio_arcsec}\")...")
+    print(f"\n[Extragaláctico] 🌌 Buscando galaxia anfitriona en NASA NED (radio {radio_arcsec}\")...")
     galaxia = "Desconocida"
     redshift = None
     sep_min_arcsec = None
@@ -498,7 +613,6 @@ def consultar_sdss_lote(lista_coords, radio_arcsec=5.0, sesion=None, timeout=25,
             )
 
             if err is not None and len(sub) > 1:
-                # Respaldo individual si el sublote UNION ALL falló
                 filas_rec = []
                 for item_unico in sub:
                     f_u, err_u = _ejecutar_sql_sdss_get(
@@ -1071,9 +1185,13 @@ def ejecutar_pipeline_magallanes(
     id_limpio = sanitizar_oid(id_evento)
     coordenadas = SkyCoord(ra=float(ra_deg) * u.degree, dec=float(dec_deg) * u.degree, frame="icrs")
 
-    print(f"\n[ESTACIÓN MAGALLANES] Iniciando análisis científico para: {id_evento} ({tipo_evento.upper()})")
+    tipo_inicial = str(tipo_evento or "supernova").lower().strip()
+    print(f"\n[ESTACIÓN MAGALLANES] Iniciando análisis científico para: {id_evento} ({tipo_inicial.upper()})")
 
     escudo_hit = extra.get("escudo_tns_hit")
+    red_origen = extra.get("red_origen", "Desconocida")
+    es_tns = (str(red_origen).strip() == "TNS_GLOBAL") or bool(escudo_hit)
+
     url_tns = None
     if escudo_hit:
         cod_tns = str(escudo_hit).strip().split()[-1]
@@ -1108,12 +1226,32 @@ def ejecutar_pipeline_magallanes(
     vip_exoplanetas = False
 
     try:
-        if tipo_evento in ("flare", "nova"):
-            tiene_planetas, planetas_info = buscar_exoplanetas(coordenadas, tipo_evento)
-            es_enana_roja, estado_sed = buscar_espectro_y_fotometria(coordenadas, id_limpio)
-            info_spec = analizar_espectroscopia_activa(coordenadas, id_limpio, tipo_evento)
+        # Paso 1: Evaluar espectroscopía SDSS antes de bifurcar entre rama estelar y extragaláctica
+        info_spec = analizar_espectroscopia_activa(coordenadas, id_limpio, tipo_inicial)
 
-            vip_exoplanetas = bool(tipo_evento == "flare" and tiene_planetas is True)
+        # Paso 2: Evaluar regla conservadora de curación espectroscópica (Opción A)
+        eval_sdss = evaluar_reclasificacion_sdss(tipo_inicial, info_spec, es_tns=es_tns)
+        tipo_final = eval_sdss["tipo_final"]
+        analisis_previo = extra.get("analisis_magallanes", "")
+        regla_previa = extra.get("regla_aplicada")
+
+        if eval_sdss["reclasificado"]:
+            analisis_final = eval_sdss["analisis_nuevo"]
+            regla_final = eval_sdss["regla_sdss"]
+            print(
+                f"   [★] CURACIÓN ESPECTROSCÓPICA SDSS (Opción A): "
+                f"{tipo_inicial.upper()} -> {tipo_final.upper()} ({eval_sdss['motivo']})"
+            )
+        else:
+            analisis_final = analisis_previo
+            regla_final = regla_previa
+
+        # Paso 3: Ejecutar análisis de entorno acorde a la categoría definitiva
+        if tipo_final in ("flare", "nova"):
+            tiene_planetas, planetas_info = buscar_exoplanetas(coordenadas, tipo_final)
+            es_enana_roja, estado_sed = buscar_espectro_y_fotometria(coordenadas, id_limpio)
+
+            vip_exoplanetas = bool(tipo_final == "flare" and tiene_planetas is True)
             entorno_estelar.update(
                 {
                     "tiene_exoplanetas": tiene_planetas,
@@ -1124,7 +1262,6 @@ def ejecutar_pipeline_magallanes(
             )
         else:
             galaxia, z_ned, sep_gal = buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30)
-            info_spec = analizar_espectroscopia_activa(coordenadas, id_limpio, tipo_evento)
 
             z_final = None
             fuente_z = None
@@ -1158,9 +1295,9 @@ def ejecutar_pipeline_magallanes(
         ficha = {
             "version_ficha": "2.0",
             "oid": str(id_evento),
-            "red_origen": extra.get("red_origen", "Desconocida"),
-            "categoria_final": str(tipo_evento).lower().strip(),
-            "clasificacion_detalle": extra.get("analisis_magallanes", ""),
+            "red_origen": red_origen,
+            "categoria_final": tipo_final,
+            "clasificacion_detalle": analisis_final,
             "vip_exoplanetas": vip_exoplanetas,
             "coordenadas": {
                 "ra_deg": round(float(ra_deg), 6),
@@ -1178,7 +1315,15 @@ def ejecutar_pipeline_magallanes(
                 "probabilidad": round(float(extra["probabilidad_ia"]), 4)
                 if extra.get("probabilidad_ia") is not None
                 else None,
-                "regla_aplicada": extra.get("regla_aplicada"),
+                "regla_aplicada": regla_final,
+            },
+            "reclasificacion_sdss": {
+                "aplicada": bool(eval_sdss["reclasificado"]),
+                "categoria_previa": tipo_inicial if eval_sdss["reclasificado"] else None,
+                "categoria_nueva": tipo_final if eval_sdss["reclasificado"] else None,
+                "analisis_previo": analisis_previo if eval_sdss["reclasificado"] else None,
+                "regla_previa": regla_previa if eval_sdss["reclasificado"] else None,
+                "motivo": eval_sdss["motivo"],
             },
             "cinetica": {
                 "n_detecciones_reales": extra.get("n_detecciones_reales"),
@@ -1223,7 +1368,7 @@ def ejecutar_pipeline_magallanes(
 
 if __name__ == "__main__":
     print("=====================================================")
-    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v20.2)")
+    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v21.0)")
     print("=====================================================")
     try:
         ra_input = float(input("\n➤ Ascensión Recta (RA) : "))
