@@ -1,0 +1,63 @@
+{
+  "version_ficha": "2.0",
+  "oid": "TDE 2026aink",
+  "red_origen": "TNS_GLOBAL",
+  "red_descubrimiento": "ZTF",
+  "categoria_final": "tde",
+  "clasificacion_detalle": "TDE-He",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 358.049682,
+    "dec_deg": 23.646306
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 01:55:01 UTC",
+    "descubrimiento_utc": "2026-11-03 06:36:45.999 UTC",
+    "actualizacion_tns_utc": "2026-11-19 18:23:25 UTC",
+    "mjd_ultima_fotometria": 61363.76626157408,
+    "mjd_catalogo": 61363.76626157408
+  },
+  "clasificacion_ia": {
+    "clase_alerce": null,
+    "probabilidad": null,
+    "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": null,
+    "salto_magnitud": null,
+    "tasa_historica_mag_dia": null,
+    "tasa_reciente_mag_dia": null,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": "TDE 2026aink",
+    "url_tns": "https://www.wis-tns.org/object/2026aink"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "Ver registro TNS",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.116,
+    "fuente_redshift": "TNS / IAU",
+    "distancia_hubble_mpc": "Entre 476.38 y 515.96 Mpc",
+    "distancia_hubble_mly": "1553.75 a 1682.85 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "fuente": "TNS / IAU",
+    "nota": "Clasificación espectroscópica confirmada en el Transient Name Server.",
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": []
+  }
+}

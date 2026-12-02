@@ -1,0 +1,115 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2019bvg",
+  "red_origen": "ZTF",
+  "red_descubrimiento": null,
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración) [Interceptado por TNS]",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 154.326011,
+    "dec_deg": 29.242757
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 03:54:53 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61371.4469,
+    "mjd_catalogo": 61371.44693290023
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.999,
+    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": 3117.3,
+    "salto_magnitud": 2.61,
+    "tasa_historica_mag_dia": 0.001,
+    "tasa_reciente_mag_dia": 0.072,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2019bvg",
+    "url_tns": "https://www.wis-tns.org/object/2019bvg"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "SDSS J101709.42+291405.4",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.04896,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 201.07 y 217.77 Mpc",
+    "distancia_hubble_mly": "655.79 a 710.28 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Sin evaluación SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.36,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "STARBURST BROADLINE",
+    "redshift_sdss": 0.04896,
+    "z_err_sdss": 2e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": -167.1,
+    "emision_halfa_activa": true,
+    "lineas_detectadas": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 3911.02,
+        "estado": "emision",
+        "snr": 17.69,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4554.24,
+        "estado": "emision",
+        "snr": 63.54,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 5100.75,
+        "estado": "emision",
+        "snr": 124.37,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O III]",
+        "rest_wl": 5008.24,
+        "lam_obs": 5253.43,
+        "estado": "emision",
+        "snr": 88.95,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6886.0,
+        "estado": "emision",
+        "snr": 232.65,
+        "ew_rest": -167.1
+      }
+    ],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_AT_2019bvg.png"
+  }
+}

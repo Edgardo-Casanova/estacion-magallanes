@@ -1,0 +1,172 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2020pkk",
+  "red_origen": "ZTF",
+  "red_descubrimiento": null,
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta) [Interceptado por TNS]",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 337.240492,
+    "dec_deg": -0.897343
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 03:00:32 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61371.0853,
+    "mjd_catalogo": 61371.08534719981
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.96,
+    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": 2352.7,
+    "salto_magnitud": 1.55,
+    "tasa_historica_mag_dia": 0.001,
+    "tasa_reciente_mag_dia": 0.013,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2020pkk",
+    "url_tns": "https://www.wis-tns.org/object/2020pkk"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J222850.06-005419.8",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.05874,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 241.23 y 261.27 Mpc",
+    "distancia_hubble_mly": "786.79 a 852.16 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Sin evaluación SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.5,
+    "clase_sdss": "GALAXY",
+    "subclase_sdss": "AGN",
+    "redshift_sdss": 0.05874,
+    "z_err_sdss": 1e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": -9.58,
+    "emision_halfa_activa": true,
+    "lineas_detectadas": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 3947.48,
+        "estado": "emision",
+        "snr": 12.86,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Ca II K",
+        "rest_wl": 3934.78,
+        "lam_obs": 4165.9,
+        "estado": "absorcion",
+        "snr": -15.11,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Ca II H",
+        "rest_wl": 3969.59,
+        "lam_obs": 4202.75,
+        "estado": "absorcion",
+        "snr": -18.47,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hδ",
+        "rest_wl": 4102.89,
+        "lam_obs": 4343.88,
+        "estado": "absorcion",
+        "snr": -4.43,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4596.7,
+        "estado": "emision",
+        "snr": 6.31,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Mg b",
+        "rest_wl": 5176.7,
+        "lam_obs": 5480.77,
+        "estado": "absorcion",
+        "snr": -11.98,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Na D",
+        "rest_wl": 5894.57,
+        "lam_obs": 6240.8,
+        "estado": "absorcion",
+        "snr": -17.79,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6950.2,
+        "estado": "emision",
+        "snr": 49.41,
+        "ew_rest": -9.58
+      },
+      {
+        "nombre": "[N II]",
+        "rest_wl": 6585.27,
+        "lam_obs": 6972.07,
+        "estado": "emision",
+        "snr": 49.09,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[S II]",
+        "rest_wl": 6725.5,
+        "lam_obs": 7120.54,
+        "estado": "emision",
+        "snr": 20.77,
+        "ew_rest": null
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 5148.3,
+        "estado": "esperada",
+        "snr": 1.14,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O III]",
+        "rest_wl": 5008.24,
+        "lam_obs": 5302.41,
+        "estado": "esperada",
+        "snr": 33.85,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (GALAXY): 10 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_AT_2020pkk.png"
+  }
+}

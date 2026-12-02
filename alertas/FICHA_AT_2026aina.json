@@ -1,0 +1,63 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2026aina",
+  "red_origen": "TNS_GLOBAL",
+  "red_descubrimiento": "ASAS-SN",
+  "categoria_final": "nova",
+  "clasificacion_detalle": "Nova",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 84.47673,
+    "dec_deg": -69.915
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 01:55:00 UTC",
+    "descubrimiento_utc": "2026-11-06 03:50:24.000 UTC",
+    "actualizacion_tns_utc": "2026-11-17 13:14:31 UTC",
+    "mjd_ultima_fotometria": 61361.55174768518,
+    "mjd_catalogo": 61361.55174768518
+  },
+  "clasificacion_ia": {
+    "clase_alerce": null,
+    "probabilidad": null,
+    "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": null,
+    "salto_magnitud": null,
+    "tasa_historica_mag_dia": null,
+    "tasa_reciente_mag_dia": null,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": "AT 2026aina",
+    "url_tns": "https://www.wis-tns.org/object/2026aina"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "Vía Láctea (entorno local)",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.0011,
+    "fuente_redshift": "TNS / IAU",
+    "distancia_hubble_mpc": "Entre 4.52 y 4.89 Mpc",
+    "distancia_hubble_mly": "14.73 a 15.96 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "fuente": "TNS / IAU",
+    "nota": "Clasificación espectroscópica confirmada en el Transient Name Server.",
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": []
+  }
+}
