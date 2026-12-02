@@ -2,16 +2,17 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : laboratorio.py (Centro de Análisis Científico Profundo)
-VERSIÓN    : 19.0 (FASE 9: DEPURACIÓN DE CONSULTAS REDUNDANTES Y RED ÁGIL)
+VERSIÓN    : 20.0 (FICHA TÉCNICA JSON + ANÁLISIS ESPECTROSCÓPICO EN VACÍO)
 =============================================================================
 """
 
 import os
+import json
 import signal
-import numpy as np
 import warnings
+import numpy as np
 import matplotlib.pyplot as plt
-from datetime import datetime
+from datetime import datetime, timezone
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 from astroquery.ipac.nexsci.nasa_exoplanet_archive import NasaExoplanetArchive
@@ -20,492 +21,990 @@ from astroquery.simbad import Simbad
 from astroquery.ipac.ned import Ned
 from dotenv import load_dotenv
 
-from operaciones_too import generar_alerta_comunidad
-
-warnings.filterwarnings('ignore')
+warnings.filterwarnings("ignore")
 load_dotenv()
+
 
 class TimeoutLaboratorio(Exception):
     pass
 
+
 def manejador_timeout_lab(signum, frame):
     raise TimeoutLaboratorio("Timeout de red en catálogo externo.")
 
-# =====================================================================
-# MOTOR TAXONÓMICO MAGALLANES
-# =====================================================================
-def obtener_diccionario_quimico(tipo, redshift):
-    """
-    Asigna las líneas espectrales correctas según el tipo de evento 
-    de Magallanes y su desplazamiento cosmológico.
-    """
-    lineas = {}
-    
-    # 1. TRAMPA ULTRAVIOLETA (Para Cuásares/Blazares hiper lejanos z > 0.5)
-    if redshift > 0.5:
-        lineas['Ly-alfa (UV Emisión)'] = {'rest_wl': 1215.7, 'color': '#ff00ff', 'ls': '-.'}
-        lineas['C IV (UV Emisión)'] = {'rest_wl': 1549.0, 'color': '#00ffcc', 'ls': '-.'}
-        lineas['Mg II (UV Emisión)'] = {'rest_wl': 2798.0, 'color': '#ff99ff', 'ls': ':'}
 
-    # 2. SELECCIÓN POR CATEGORÍA
-    if tipo == "nova":
-        lineas.update({
-            'H-alfa (Disco/Erupción)': {'rest_wl': 6562.8, 'color': '#ff4d4d', 'ls': '--'},
-            'H-beta (Disco/Erupción)': {'rest_wl': 4861.3, 'color': '#4dff4d', 'ls': '--'},
-            'He I (Acreción/Disco)': {'rest_wl': 5875.6, 'color': '#ffffff', 'ls': ':'},
-            'He II (Zona Caliente)': {'rest_wl': 4686.0, 'color': '#ffff00', 'ls': ':'}
-        })
-    elif tipo == "flare":
-        lineas.update({
-            'H-alfa (Llamarada)': {'rest_wl': 6562.8, 'color': '#ff4d4d', 'ls': '--'},
-            'H-beta (Llamarada)': {'rest_wl': 4861.3, 'color': '#4dff4d', 'ls': '--'},
-            'Ca II K (Cromosfera)': {'rest_wl': 3933.7, 'color': '#ccccff', 'ls': '-.'},
-            'Ca II H (Cromosfera)': {'rest_wl': 3968.5, 'color': '#ccccff', 'ls': '-.'}
-        })
-    elif tipo in ["agn", "blazar"]:
-        lineas.update({
-            'H-alfa (Gas NLR/BLR)': {'rest_wl': 6562.8, 'color': '#ff4d4d', 'ls': '--'},
-            'H-beta (Gas NLR/BLR)': {'rest_wl': 4861.3, 'color': '#4dff4d', 'ls': '--'},
-            '[O III] (Gas Excitado)': {'rest_wl': 5006.8, 'color': '#ffff00', 'ls': '--'},
-            'Na D (Absorción Host)': {'rest_wl': 5892.9, 'color': '#ffa64d', 'ls': ':'}
-        })
-    elif tipo == "tde":
-        lineas.update({
-            'H-alfa (Restos Estrella)': {'rest_wl': 6562.8, 'color': '#ff4d4d', 'ls': '--'},
-            'H-beta (Restos Estrella)': {'rest_wl': 4861.3, 'color': '#4dff4d', 'ls': '--'},
-            'He II (Acreción Extrema)': {'rest_wl': 4686.0, 'color': '#ffff00', 'ls': '-.'}
-        })
-    elif tipo == "supernova":
-        lineas.update({
-            'H-alfa (Galaxia Host)': {'rest_wl': 6562.8, 'color': '#ff4d4d', 'ls': '--'},
-            '[O III] (Gas Host)': {'rest_wl': 5006.8, 'color': '#ffff00', 'ls': '--'},
-            'Si II (Eyecta SN Ia)': {'rest_wl': 6150.0, 'color': '#ff99cc', 'ls': ':'},
-            'Na D (Polvo ISM)': {'rest_wl': 5892.9, 'color': '#ffa64d', 'ls': ':'}
-        })
-    else:
-        lineas.update({
-            'H-alfa (Estándar)': {'rest_wl': 6562.8, 'color': '#ff4d4d', 'ls': '--'},
-            'H-beta (Estándar)': {'rest_wl': 4861.3, 'color': '#4dff4d', 'ls': '--'}
-        })
-        
-    return lineas
+def sanitizar_oid(oid):
+    return str(oid).strip().replace(" ", "_").replace("/", "-")
+
+
+def _integrar_trapecio(y, x):
+    fn = getattr(np, "trapezoid", None)
+    if fn is not None:
+        return float(fn(y, x))
+    return float(np.trapz(y, x))
+
+
+def _decodificar_texto(val):
+    if val is None or np.ma.is_masked(val):
+        return ""
+    if isinstance(val, (bytes, bytearray, np.bytes_)):
+        return val.decode("utf-8", errors="ignore").strip()
+    return str(val).strip()
+
+
+def _obtener_columna_fits(tabla, nombre_objetivo):
+    if tabla is None or not hasattr(tabla, "columns") or tabla.columns is None:
+        return None
+    objetivo = nombre_objetivo.lower()
+    for col in tabla.columns.names:
+        if col.lower() == objetivo:
+            return tabla[col]
+    return None
+
+
+def _suavizar_mediana(arr, ventana=7):
+    n = len(arr)
+    if n < ventana or ventana < 3:
+        return arr.copy()
+    mitad = ventana // 2
+    salida = np.empty(n, dtype=float)
+    for i in range(n):
+        ini = max(0, i - mitad)
+        fin = min(n, i + mitad + 1)
+        salida[i] = float(np.median(arr[ini:fin]))
+    return salida
+
 
 # =====================================================================
-# FUNCIONES DE ALMACENAMIENTO
+# CATÁLOGO DE REFERENCIA ESPECTRAL (LONGITUDES DE ONDA EN VACÍO - SDSS)
 # =====================================================================
-def guardar_archivo_texto(ruta, contenido):
-    os.makedirs(os.path.dirname(ruta) if os.path.dirname(ruta) else '.', exist_ok=True)
+def obtener_catalogo_lineas_vacio(clase_sdss, tipo_evento="desconocido"):
+    """
+    Devuelve el conjunto de líneas espectrales de referencia en vacío (Å)
+    acorde a la clase del objeto base observado en el archivo SDSS
+    (QSO, GALAXY o STAR).
+    Cada entrada define:
+      - nombre: etiqueta legible
+      - rest_wl: longitud de onda en vacío en marco en reposo (Å)
+      - hw_rest: semiancho de integración de la línea en marco en reposo (Å)
+      - c_izq / c_der: bandas laterales de continuo local en marco en reposo (Å)
+    """
+    clase = (clase_sdss or "").strip().upper()
+    if clase not in ("QSO", "GALAXY", "STAR"):
+        if tipo_evento in ("agn", "blazar"):
+            clase = "QSO"
+        elif tipo_evento in ("flare", "nova"):
+            clase = "STAR"
+        else:
+            clase = "GALAXY"
+
+    if clase == "QSO":
+        return [
+            {"nombre": "Lyα",     "rest_wl": 1215.67, "hw_rest": 45.0, "c_izq": (-160.0, -80.0), "c_der": (80.0, 160.0)},
+            {"nombre": "C IV",    "rest_wl": 1549.48, "hw_rest": 45.0, "c_izq": (-160.0, -80.0), "c_der": (80.0, 160.0)},
+            {"nombre": "C III]",  "rest_wl": 1908.73, "hw_rest": 40.0, "c_izq": (-150.0, -75.0), "c_der": (75.0, 150.0)},
+            {"nombre": "Mg II",   "rest_wl": 2799.12, "hw_rest": 45.0, "c_izq": (-160.0, -80.0), "c_der": (80.0, 160.0)},
+            {"nombre": "[O II]",  "rest_wl": 3728.48, "hw_rest": 12.0, "c_izq": (-55.0, -25.0),  "c_der": (25.0, 55.0)},
+            {"nombre": "Hγ",      "rest_wl": 4341.68, "hw_rest": 35.0, "c_izq": (-130.0, -65.0), "c_der": (65.0, 130.0)},
+            {"nombre": "Hβ",      "rest_wl": 4862.68, "hw_rest": 45.0, "c_izq": (-150.0, -75.0), "c_der": (180.0, 240.0)},
+            {"nombre": "[O III]", "rest_wl": 5008.24, "hw_rest": 12.0, "c_izq": (-95.0, -68.0),  "c_der": (25.0, 60.0)},
+            {"nombre": "Hα",      "rest_wl": 6564.61, "hw_rest": 45.0, "c_izq": (-160.0, -85.0), "c_der": (85.0, 160.0)},
+        ]
+
+    if clase == "STAR":
+        return [
+            {"nombre": "Ca II K", "rest_wl": 3934.78, "hw_rest": 8.0, "c_izq": (-50.0, -22.0), "c_der": (55.0, 85.0)},
+            {"nombre": "Ca II H", "rest_wl": 3969.59, "hw_rest": 8.0, "c_izq": (-85.0, -55.0), "c_der": (22.0, 50.0)},
+            {"nombre": "Hδ",      "rest_wl": 4102.89, "hw_rest": 8.0, "c_izq": (-50.0, -22.0), "c_der": (22.0, 50.0)},
+            {"nombre": "Hγ",      "rest_wl": 4341.68, "hw_rest": 8.0, "c_izq": (-50.0, -22.0), "c_der": (22.0, 50.0)},
+            {"nombre": "Hβ",      "rest_wl": 4862.68, "hw_rest": 8.0, "c_izq": (-50.0, -22.0), "c_der": (22.0, 50.0)},
+            {"nombre": "Mg b",    "rest_wl": 5176.70, "hw_rest": 9.0, "c_izq": (-50.0, -22.0), "c_der": (22.0, 50.0)},
+            {"nombre": "Na D",    "rest_wl": 5894.57, "hw_rest": 8.0, "c_izq": (-50.0, -22.0), "c_der": (22.0, 50.0)},
+            {"nombre": "Hα",      "rest_wl": 6564.61, "hw_rest": 8.0, "c_izq": (-50.0, -22.0), "c_der": (22.0, 50.0)},
+        ]
+
+    # GALAXY (galaxia anfitriona en reposo)
+    return [
+        {"nombre": "[O II]",  "rest_wl": 3728.48, "hw_rest": 10.0, "c_izq": (-55.0, -22.0), "c_der": (22.0, 55.0)},
+        {"nombre": "Ca II K", "rest_wl": 3934.78, "hw_rest": 10.0, "c_izq": (-55.0, -25.0), "c_der": (55.0, 85.0)},
+        {"nombre": "Ca II H", "rest_wl": 3969.59, "hw_rest": 10.0, "c_izq": (-90.0, -60.0), "c_der": (25.0, 55.0)},
+        {"nombre": "Hδ",      "rest_wl": 4102.89, "hw_rest": 10.0, "c_izq": (-55.0, -22.0), "c_der": (22.0, 55.0)},
+        {"nombre": "Hγ",      "rest_wl": 4341.68, "hw_rest": 10.0, "c_izq": (-55.0, -22.0), "c_der": (22.0, 55.0)},
+        {"nombre": "Hβ",      "rest_wl": 4862.68, "hw_rest": 10.0, "c_izq": (-55.0, -22.0), "c_der": (22.0, 55.0)},
+        {"nombre": "[O III]", "rest_wl": 5008.24, "hw_rest": 10.0, "c_izq": (-95.0, -68.0), "c_der": (25.0, 60.0)},
+        {"nombre": "Mg b",    "rest_wl": 5176.70, "hw_rest": 10.0, "c_izq": (-55.0, -22.0), "c_der": (22.0, 55.0)},
+        {"nombre": "Na D",    "rest_wl": 5894.57, "hw_rest": 10.0, "c_izq": (-55.0, -22.0), "c_der": (22.0, 55.0)},
+        {"nombre": "Hα",      "rest_wl": 6564.61, "hw_rest": 8.0,  "c_izq": (-65.0, -35.0), "c_der": (45.0, 75.0)},
+        {"nombre": "[N II]",  "rest_wl": 6585.27, "hw_rest": 8.0,  "c_izq": (-85.0, -55.0), "c_der": (25.0, 55.0)},
+        {"nombre": "[S II]",  "rest_wl": 6725.50, "hw_rest": 12.0, "c_izq": (-55.0, -25.0), "c_der": (25.0, 55.0)},
+    ]
+
+
+# =====================================================================
+# ALMACENAMIENTO ESTRUCTURADO Y UTILIDADES FÍSICAS
+# =====================================================================
+def guardar_ficha_json(ficha_dict, id_evento):
+    id_limpio = sanitizar_oid(id_evento)
+    ruta = f"alertas/FICHA_{id_limpio}.json"
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
     try:
-        with open(ruta, 'w', encoding='utf-8') as f: 
-            f.write(contenido)
-    except Exception: pass
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump(ficha_dict, f, indent=2, ensure_ascii=False)
+    except Exception as e:
+        print(f"   [!] Error al guardar ficha JSON {ruta}: {e}")
     return ruta
+
 
 def guardar_grafico_memoria(fig, ruta_relativa):
     os.makedirs(os.path.dirname(ruta_relativa), exist_ok=True)
-    fig.savefig(ruta_relativa, dpi=150, bbox_inches='tight')
+    fig.savefig(ruta_relativa, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return ruta_relativa
 
+
 def extraer_valor(dato):
-    if np.ma.is_masked(dato) or str(dato) == '--': return "Desconocido"
-    numero = dato.value if hasattr(dato, 'value') else dato
+    if np.ma.is_masked(dato) or str(dato) == "--":
+        return "Desconocido"
+    numero = dato.value if hasattr(dato, "value") else dato
     try:
-        if np.isnan(float(numero)): return "Desconocido"
+        if np.isnan(float(numero)):
+            return "Desconocido"
         return f"{float(numero):.2f}"
-    except (ValueError, TypeError): return "Desconocido"
+    except (ValueError, TypeError):
+        return "Desconocido"
+
 
 def calcular_distancia_hubble(z):
     try:
-        if z is None or str(z).strip() == "" or str(z) == "Desconocido": return "Desconocida", "N/A"
+        if z is None or str(z).strip() == "" or str(z) == "Desconocido":
+            return None, None
         z_float = float(z)
-        if z_float <= 0: return "Desconocida", "N/A"
-        c = 299792.458 
-        H0_local, H0_temprano = 73.0, 67.4 
+        if not np.isfinite(z_float) or z_float <= 0.001:
+            return None, None
+        c = 299792.458
+        H0_local, H0_temprano = 73.0, 67.4
         dist_min_mpc, dist_max_mpc = (c * z_float) / H0_local, (c * z_float) / H0_temprano
         dist_min_mly, dist_max_mly = dist_min_mpc * 3.26156, dist_max_mpc * 3.26156
-        return f"Entre {dist_min_mpc:.2f} y {dist_max_mpc:.2f} Megaparsecs", f"(Aprox. {dist_min_mly:.2f} a {dist_max_mly:.2f} M Años luz)"
+        return (
+            f"Entre {dist_min_mpc:.2f} y {dist_max_mpc:.2f} Mpc",
+            f"{dist_min_mly:.2f} a {dist_max_mly:.2f} M Años luz",
+        )
     except (ValueError, TypeError):
-        return "Desconocida", "N/A"
+        return None, None
 
+
+# =====================================================================
+# MÓDULO 1: EXOPLANETAS Y SED QUIESCENTE (ENTORNO ESTELAR)
+# =====================================================================
 def buscar_exoplanetas(coordenadas, tipo_evento="desconocido", radio_arcsec=60):
-    print(f"\n[1/4] 📡 Consultando NASA Exoplanet Archive (Radio cinemático de {radio_arcsec}\")...")
+    print(f"\n[1/3] 📡 Consultando NASA Exoplanet Archive (Radio de {radio_arcsec}\")...")
     tiene_planetas, planetas_info = False, []
     NasaExoplanetArchive.TIMEOUT = 8
     try:
         signal.signal(signal.SIGALRM, manejador_timeout_lab)
         signal.alarm(10)
-        resultado = NasaExoplanetArchive.query_region(table="ps", coordinates=coordenadas, radius=radio_arcsec*u.arcsec)
-        if resultado and len(resultado) > 0:
-            if 'default_flag' in resultado.colnames: resultado = resultado[resultado['default_flag'] == 1]
+        resultado = NasaExoplanetArchive.query_region(
+            table="ps", coordinates=coordenadas, radius=radio_arcsec * u.arcsec
+        )
+        if resultado is not None and len(resultado) > 0:
+            if "default_flag" in resultado.colnames:
+                resultado = resultado[resultado["default_flag"] == 1]
             if len(resultado) > 0:
                 tiene_planetas = True
-                if tipo_evento == "flare":
-                    print(f"   [!!!] ALERTA ESTELAR LOCAL: Fulguración afectando a {len(resultado)} exoplaneta(s) confirmado(s) [!!!]")
-                else:
-                    print(f"   [!!!] ALERTA: {len(resultado)} exoplaneta(s) confirmado(s) en la misma línea de visión ({radio_arcsec}\") [!!!]")
+                print(f"   [!!!] Confirmados {len(resultado)} exoplaneta(s) en un radio de {radio_arcsec}\".")
                 for planeta in resultado:
-                    nombre, masa, periodo = planeta['pl_name'], extraer_valor(planeta['pl_bmasse']), extraer_valor(planeta['pl_orbper'])
-                    planetas_info.append({'nombre': nombre, 'masa': masa, 'periodo': periodo})
-                    print(f"   🌍 {nombre} | Masa: {masa} M_Tierra | Órbita: {periodo} días")
-            else: print("   [-] No se registran exoplanetas confirmados con bandera científica actual.")
-        else: print("   [-] Sistema Aislado: No se registran exoplanetas confirmados.")
-    except Exception as e: 
-        print(f"   [-] Error en catálogo NASA (Timeout o caída): {e}")
-        tiene_planetas = None  
+                    nombre = _decodificar_texto(planeta["pl_name"])
+                    masa = extraer_valor(planeta["pl_bmasse"])
+                    periodo = extraer_valor(planeta["pl_orbper"])
+                    planetas_info.append({"nombre": nombre, "masa_m_tierra": masa, "periodo_dias": periodo})
+            else:
+                print("   [-] Sin exoplanetas confirmados con bandera predeterminada.")
+        else:
+            print("   [-] Sistema aislado: no se registran exoplanetas confirmados.")
+    except Exception as e:
+        print(f"   [-] Error en catálogo NASA Exoplanet Archive: {e}")
+        tiene_planetas = None
     finally:
         signal.alarm(0)
     return tiene_planetas, planetas_info
 
-# =====================================================================
-# ESPECTROSCOPÍA DINÁMICA (SDSS NORTE/ECUATORIAL SIN BLOQUEOS FALLIDOS)
-# =====================================================================
-def analizar_espectroscopia_activa(coordenadas, id_evento, tipo_evento="desconocido", redshift=0.0):
-    print(f"\n[3/4] 🔬 Iniciando Escudo Espectroscópico para {id_evento}...")
-    dec = coordenadas.dec.degree
-    hay_emision, ew_halfa, fuente_espectro, estado_radar_eso = False, 0.0, "Ninguna", "Sin datos públicos 1D"
-
-    if dec > -20.0:
-        print("   [+] Coordenada en Hemisferio Norte/Ecuatorial. Consultando SDSS...")
-        SDSS.TIMEOUT = 8
-        try:
-            signal.signal(signal.SIGALRM, manejador_timeout_lab)
-            signal.alarm(12)
-            xid = SDSS.query_region(coordenadas, radius=5*u.arcsec, spectro=True)
-            if xid is not None and len(xid) > 0:
-                # --- RESCATE DE REDSHIFT ESPECTROSCÓPICO (El estándar de oro) ---
-                if 'z' in xid.colnames:
-                    raw_z = xid['z'][0]
-                    if not np.ma.is_masked(raw_z):
-                        try:
-                            redshift = float(raw_z)
-                        except Exception: pass
-                # -----------------------------------------------------------------
-                
-                espectros = SDSS.get_spectra(matches=xid)
-                signal.alarm(0)
-                datos = espectros[0][1].data
-                flujo, long_onda = datos['flux'], 10 ** datos['loglam']
-                
-                # --- CÁLCULO EW ADAPTADO AL REDSHIFT ---
-                centro_halfa = 6562.8 * (1 + redshift)
-                mascara_halfa = (long_onda > centro_halfa - 60) & (long_onda < centro_halfa + 90)
-                long_onda_halfa, flujo_halfa = long_onda[mascara_halfa], flujo[mascara_halfa]
-                
-                if len(long_onda_halfa) > 0:
-                    mascara_continuo = ((long_onda_halfa > centro_halfa - 60) & (long_onda_halfa < centro_halfa - 20)) | ((long_onda_halfa > centro_halfa + 40) & (long_onda_halfa < centro_halfa + 80))
-                    flujo_continuo = np.mean(flujo_halfa[mascara_continuo])
-                    if flujo_continuo > 0:
-                        ew_halfa = np.trapezoid(1 - (flujo_halfa / flujo_continuo), dx=np.mean(np.gradient(long_onda_halfa)))
-                        hay_emision = ew_halfa < -1.0 
-                
-                fuente_espectro = "SDSS"
-                print(f"   [!!!] FIRMA SDSS: Espectro obtenido (EW H-alfa local aprox: {ew_halfa:.2f} Å)")
-
-                # --- PLOTEO TAXONÓMICO COMPLETO ---
-                plt.style.use('dark_background')
-                fig = plt.figure(figsize=(12, 6))
-                
-                plt.plot(long_onda, flujo, color='cyan', linewidth=0.8, alpha=0.8, label="Flujo Crudo SDSS")
-                
-                lineas_quimicas = obtener_diccionario_quimico(tipo_evento, redshift)
-
-                for nombre, props in lineas_quimicas.items():
-                    wl_observada = props['rest_wl'] * (1 + redshift)
-                    if 3600 < wl_observada < 10300:
-                        plt.axvline(x=wl_observada, color=props['color'], linestyle=props['ls'], alpha=0.8, label=nombre)
-                
-                titulo = f"Espectroscopía [{tipo_evento.upper()}] (z={redshift:.4f}) - {id_evento}"
-                plt.title(titulo, fontsize=14, pad=15)
-                plt.xlabel("Longitud de Onda Observada (Angstroms)", fontsize=12)
-                plt.ylabel(r"Flujo Relativo ($10^{-17} \text{erg s}^{-1} \text{cm}^{-2} \AA^{-1}$)", fontsize=12)
-                
-                plt.legend(loc='upper right', facecolor='#111111', edgecolor='gray', fontsize=10, framealpha=0.9, borderpad=1)
-                plt.grid(True, color='gray', linestyle=':', alpha=0.4)
-                plt.tight_layout()
-                
-                guardar_grafico_memoria(fig, f"data/quimica_halfa_{id_evento}.png")
-                return hay_emision, ew_halfa, fuente_espectro, estado_radar_eso, redshift
-            else:
-                print("   [-] SDSS no registra espectro previo para esta coordenada.")
-        except Exception as e:
-            print(f"   [-] Fallo en conexión SDSS: {e}.")
-        finally:
-            signal.alarm(0)
-    else:
-        print("   [-] Coordenada austral (Dec <= -20°): fuera de cobertura SDSS.")
-
-    return hay_emision, ew_halfa, fuente_espectro, estado_radar_eso, redshift
 
 def buscar_espectro_y_fotometria(coordenadas, id_evento):
-    print(f"\n[2/4] 🌈 Iniciando análisis térmico SED Quiescente...")
-    magnitudes_finales, l_validas, e_validas = [], [] ,[]
-    es_enana_roja = None 
+    print("\n[2/3] 🌈 Evaluando distribución espectral de energía (SED quiescente)...")
+    magnitudes_finales, l_validas, e_validas = [], [], []
+    es_enana_roja = None
 
     try:
         signal.signal(signal.SIGALRM, manejador_timeout_lab)
         signal.alarm(10)
         custom_simbad = Simbad()
-        custom_simbad.TIMEOUT = 8 
-        custom_simbad.add_votable_fields('flux(V)', 'flux(R)', 'flux(J)', 'flux(H)', 'flux(K)')
-        resultado = custom_simbad.query_region(coordenadas, radius=5*u.arcsec)
+        custom_simbad.TIMEOUT = 8
+        try:
+            custom_simbad.add_votable_fields("flux(V)", "flux(R)", "flux(J)", "flux(H)", "flux(K)")
+        except Exception:
+            custom_simbad.add_votable_fields("V", "R", "J", "H", "K")
+        resultado = custom_simbad.query_region(coordenadas, radius=5 * u.arcsec)
 
         if resultado is not None and len(resultado) > 0:
-            bandas_simbad, long_onda_simbad = ['V', 'J', 'H', 'K'], [5500, 12200, 16300, 21900]
-            cols_esperadas = ['FLUX_V', 'FLUX_J', 'FLUX_H', 'FLUX_K']
-            columnas_mayusculas = [c.upper() for c in resultado.colnames]
+            bandas_simbad = ["V", "J", "H", "K"]
+            long_onda_simbad = [5500, 12200, 16300, 21900]
+            cols_posibles = [
+                ("FLUX_V", "V"),
+                ("FLUX_J", "J"),
+                ("FLUX_H", "H"),
+                ("FLUX_K", "K"),
+            ]
+            cols_upper = {c.upper(): c for c in resultado.colnames}
 
-            for i, col_esperada in enumerate(cols_esperadas):
-                if col_esperada in columnas_mayusculas:
-                    mag_raw = resultado[0][resultado.colnames[columnas_mayusculas.index(col_esperada)]]
+            for i, par_col in enumerate(cols_posibles):
+                col_encontrada = next((cols_upper[c] for c in par_col if c in cols_upper), None)
+                if col_encontrada is not None:
+                    mag_raw = resultado[0][col_encontrada]
                     if not np.ma.is_masked(mag_raw):
                         try:
-                            mag_float = float(mag_raw.value if hasattr(mag_raw, 'value') else mag_raw)
-                            if not np.isnan(mag_float):
-                                magnitudes_finales.append(mag_float); l_validas.append(long_onda_simbad[i]); e_validas.append(bandas_simbad[i])
-                        except Exception: pass
-    except Exception: print("   [-] Sin fotometría multibanda histórica en Simbad.")
+                            mag_float = float(mag_raw.value if hasattr(mag_raw, "value") else mag_raw)
+                            if np.isfinite(mag_float):
+                                magnitudes_finales.append(mag_float)
+                                l_validas.append(long_onda_simbad[i])
+                                e_validas.append(bandas_simbad[i])
+                        except Exception:
+                            pass
+    except Exception:
+        print("   [-] Sin fotometría multibanda histórica suficiente en Simbad.")
     finally:
         signal.alarm(0)
 
-    if len(magnitudes_finales) < 2: return None
+    if len(magnitudes_finales) < 2:
+        return None, "Datos insuficientes para evaluación térmica SED"
 
-    flujo_relativo = 10 ** (-0.4 * np.array(magnitudes_finales))
+    flujo_relativo = 10.0 ** (-0.4 * np.array(magnitudes_finales, dtype=float))
     flujo_relativo /= np.max(flujo_relativo)
     flujos_ir = [f for l, f in zip(l_validas, flujo_relativo) if l > 10000]
     flujos_vis = [f for l, f in zip(l_validas, flujo_relativo) if l < 7000]
-    es_enana_roja = True if (flujos_ir and flujos_vis and max(flujos_ir) > (max(flujos_vis) * 2)) or (flujos_ir and not flujos_vis) else False
+    es_enana_roja = bool(
+        (flujos_ir and flujos_vis and max(flujos_ir) > (max(flujos_vis) * 2.0))
+        or (flujos_ir and not flujos_vis)
+    )
 
-    plt.style.use('dark_background')
-    fig = plt.figure(figsize=(12, 6))
-    plt.plot(l_validas, flujo_relativo, color='#ff7700', marker='o', linestyle='-', linewidth=2, markersize=8)
-    for i, txt in enumerate(e_validas): plt.annotate(txt, (l_validas[i], flujo_relativo[i]), textcoords="offset points", xytext=(0,10), ha='center', color='cyan', fontsize=9)
-    plt.title(f"Distribución de Energía Quiescente (Histórica) - {id_evento}", color='white', pad=20)
-    plt.xlabel(r"Longitud de Onda ($\AA$)", color='lightgray')
-    plt.ylabel("Flujo Relativo (Brillo normalizado)", color='lightgray')
-    guardar_grafico_memoria(fig, f"data/espectro_sed_{id_evento}.png")
-    return es_enana_roja
+    plt.style.use("dark_background")
+    fig = plt.figure(figsize=(11, 5.2))
+    fig.patch.set_facecolor("#0f0f0f")
+    ax = fig.gca()
+    ax.set_facecolor("#141923")
+    ax.plot(l_validas, flujo_relativo, color="#ff7700", marker="o", linestyle="-", linewidth=2, markersize=8)
+    for i, txt in enumerate(e_validas):
+        ax.annotate(txt, (l_validas[i], flujo_relativo[i]), textcoords="offset points", xytext=(0, 10), ha="center", color="cyan", fontsize=10)
+    ax.set_title(f"Distribución de Energía Quiescente (Archivo) — {id_evento}", color="white", pad=16)
+    ax.set_xlabel(r"Longitud de Onda ($\AA$)", color="lightgray")
+    ax.set_ylabel("Flujo Relativo Normalizado", color="lightgray")
+    ax.grid(True, color="#2a3444", linestyle=":", alpha=0.6)
+    guardar_grafico_memoria(fig, f"data/espectro_sed_{sanitizar_oid(id_evento)}.png")
 
-def generar_circular_estelar_local(ra, dec, id_evento, tiene_planetas, es_enana_roja, planetas_info, emision_activa, valor_ew, fuente_espectro, estado_eso, tipo_evento, distancia, reporte_matematico=""):
-    fecha_emision = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
-    ruta_archivo = f"alertas/CIRCULAR_{id_evento}.txt"
-    
-    contenido = f"""=================================================================
- CIRCULAR DE OBSERVACIÓN ESTELAR LOCAL - ESTACIÓN MAGALLANES
-=================================================================
-FECHA DE EMISIÓN : {fecha_emision}
-OBJETO DETECTADO : {id_evento} ({tipo_evento.upper()})
-COORDENADAS ICRS : RA {ra:.5f} | Dec {dec:.5f}
-DISTANCIA        : {distancia}
------------------------------------------------------------------
+    estado = (
+        "Emisión infrarroja dominante en reposo (compatible con estrella fría / Enana M)"
+        if es_enana_roja
+        else "Emisión óptica dominante en reposo"
+    )
+    return es_enana_roja, estado
 
-[1] ESTADO DEL SISTEMA PLANETARIO
-"""
-    if tiene_planetas is True and planetas_info: 
-        if tipo_evento == "flare":
-            contenido += f"    SISTEMA IMPACTADO: {len(planetas_info)} exoplaneta(s) confirmado(s) en órbita local.\n"
-        else:
-            contenido += f"    ALINEACIÓN ÓPTICA: {len(planetas_info)} exoplaneta(s) confirmado(s) en la misma línea de visión (60 arcsec).\n"
-            
-        for p in planetas_info:
-            contenido += f"        * {p['nombre']} | Masa: {p['masa']} M_Tierra | Órbita: {p['periodo']} días\n"
-            
-    elif tiene_planetas is False: 
-        contenido += "    SISTEMA AISLADO: No se registran planetas confirmados (Radio revisado: 60 arcsec).\n"
-    else: 
-        contenido += "    ESTADO DESCONOCIDO: NASA Exoplanet Archive inaccesible (Timeout de red).\n"
-        
-    contenido += "\n[2] EVALUACIÓN TERMODINÁMICA (SED QUIESCENTE)\n"
-    if es_enana_roja is True: contenido += "    FIRMA TÉRMICA: Sistema Frío / Activo (Emisión Infrarroja Dominante en reposo).\n"
-    elif es_enana_roja is False: contenido += "    FIRMA TÉRMICA: Emisión Visible/Óptica Dominante.\n"
-    else: contenido += "    FIRMA TÉRMICA: Datos insuficientes para evaluación térmica SED.\n"
-        
-    contenido += f"\n[3] ACTIVIDAD CROMOSFÉRICA / QUÍMICA (Fuente: {fuente_espectro})\n"
-    if emision_activa is True: contenido += f"    ESTADO QUÍMICO: Confirmación de emisión/actividad (EW aprox: {valor_ew:.2f}).\n"
-    elif emision_activa is False and fuente_espectro != "Ninguna": contenido += f"    ESTADO QUÍMICO: Sin línea de emisión significativa detectada.\n"
-    else: contenido += f"    ESTADO QUÍMICO: {estado_eso}.\n"
 
-    contenido += "\n[4] EVALUACIÓN MAGALLANES (RECOMENDACIÓN)\n"
-    
-    if tipo_evento == "flare" and tiene_planetas is True:
-        contenido += "    PRIORIDAD    : MÁXIMA PRIORIDAD ESPACIAL (Riesgo de Habitabilidad)\n    INSTRUMENTO : Recomendado para Telescopios Espaciales (JWST / HST) o VLT.\n"
-    elif "nova" in tipo_evento.lower():
-        contenido += "    PRIORIDAD    : ALTA PRIORIDAD (Variable Cataclísmica)\n    INSTRUMENTO : Espectroscopía Terrestre (VLT / Gemini South / Magallanes).\n"
-    elif es_enana_roja is True:
-        contenido += "    PRIORIDAD    : PRIORIDAD MODERADA (Actividad Estelar Base)\n    INSTRUMENTO : Telescopios terrestres (Fotometría de seguimiento).\n"
-    else:
-        contenido += "    PRIORIDAD    : PRIORIDAD ESTÁNDAR DE MONITOREO\n    INSTRUMENTO : Telescopios terrestres (Fotometría de seguimiento).\n"
-    
-    if reporte_matematico:
-        contenido += reporte_matematico
+# =====================================================================
+# MÓDULO 2: GALAXIA ANFITRIONA (NASA NED ACOTADO Y ORDENADO POR CERCANÍA)
+# =====================================================================
+def buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30):
+    print(f"\n[1/2] 🌌 Buscando galaxia anfitriona en NASA NED (radio {radio_arcsec}\")...")
+    galaxia = "Desconocida"
+    redshift = None
+    sep_min_arcsec = None
 
-    contenido += "=================================================================\n"
-    return guardar_archivo_texto(ruta_archivo, contenido)
-
-def buscar_galaxia_anfitriona(coordenadas):
-    print(f"\n[1/2] 🌌 Buscando Galaxia Anfitriona (NASA NED - 120 arcsec)...")
-    galaxia, redshift = "Desconocida (Intergaláctica / Muy lejana)", "Desconocido"
     try:
         signal.signal(signal.SIGALRM, manejador_timeout_lab)
         signal.alarm(10)
-        Ned.TIMEOUT = 8 
-        resultado = Ned.query_region(coordenadas, radius=120*u.arcsec)
-        
+        Ned.TIMEOUT = 8
+        resultado = Ned.query_region(coordenadas, radius=radio_arcsec * u.arcsec)
+
         if resultado is not None and len(resultado) > 0:
+            candidatos_ned = []
+            cols_upper = {c.upper(): c for c in resultado.colnames}
+            col_name = cols_upper.get("OBJECT NAME")
+            col_type = cols_upper.get("TYPE")
+            col_z = cols_upper.get("REDSHIFT")
+            col_ra = cols_upper.get("RA")
+            col_dec = cols_upper.get("DEC")
+            col_sep = cols_upper.get("SEPARATION")
+
+            codigos_extragal = ("G", "GALAXY", "QSO", "AGN", "BLAZAR", "SY1", "SY2", "GPair", "GTrpl")
+            prefijos_gal = ("NGC ", "IC ", "UGC ", "ESO ", "MCG ", "2MASX", "WISEA", "LEDA", "PGC ", "SDSS ")
+
             for fila in resultado:
-                nombre_obj = fila['Object Name'].decode('utf-8') if hasattr(fila['Object Name'], 'decode') else str(fila['Object Name'])
-                otype = fila['Type'].decode('utf-8') if hasattr(fila['Type'], 'decode') else str(fila['Type'])
-                
-                tipo_upper = otype.strip().upper()
-                codigos_extragalacticos = ['G', 'GALAXY', 'QSO', 'AGN', 'BLAZAR', 'SY1', 'SY2']
-                
-                if galaxia == "Desconocida (Intergaláctica / Muy lejana)":
-                    if any(cat in tipo_upper for cat in codigos_extragalacticos) or any(prefix in nombre_obj.upper() for prefix in ['NGC ', 'IC ', 'UGC ', 'ESO ', 'MCG ']):
-                        galaxia = nombre_obj
-                        z_val = fila['Redshift']
-                        if not np.ma.is_masked(z_val) and z_val is not None and str(z_val).strip() != "":
-                            try:
-                                redshift = float(z_val)
-                            except ValueError: pass
-                        print(f"   [+] Entidad identificada (NED): {galaxia} (Tipo: {otype})")
-                        break
-    except Exception: print("   [-] Fallo al buscar galaxia en NASA NED (Timeout o error).")
+                nombre_obj = _decodificar_texto(fila[col_name]) if col_name else ""
+                otype = _decodificar_texto(fila[col_type]) if col_type else ""
+                tipo_u = otype.upper()
+
+                es_extragal = (
+                    tipo_u in [c.upper() for c in codigos_extragal]
+                    or any(c.upper() in tipo_u for c in ("GALAXY", "QSO", "AGN", "BLAZAR", "SY1", "SY2"))
+                    or any(nombre_obj.upper().startswith(p) for p in prefijos_gal)
+                )
+                if not es_extragal:
+                    continue
+
+                sep_arcsec = None
+                if col_ra and col_dec:
+                    try:
+                        ra_v = float(fila[col_ra])
+                        dec_v = float(fila[col_dec])
+                        if np.isfinite(ra_v) and np.isfinite(dec_v):
+                            sep_arcsec = float(
+                                coordenadas.separation(SkyCoord(ra=ra_v * u.deg, dec=dec_v * u.deg, frame="icrs")).arcsec
+                            )
+                    except Exception:
+                        pass
+                if sep_arcsec is None and col_sep is not None:
+                    try:
+                        sep_arcsec = float(fila[col_sep]) * 60.0
+                    except Exception:
+                        sep_arcsec = float(radio_arcsec)
+
+                z_val = None
+                if col_z is not None and not np.ma.is_masked(fila[col_z]):
+                    try:
+                        zf = float(fila[col_z])
+                        if np.isfinite(zf) and zf > 0.0005:
+                            z_val = zf
+                    except Exception:
+                        pass
+
+                candidatos_ned.append((sep_arcsec if sep_arcsec is not None else 999.0, nombre_obj, otype, z_val))
+
+            if candidatos_ned:
+                candidatos_ned.sort(key=lambda item: item[0])
+                sep_min_arcsec, galaxia, otype_sel, redshift = candidatos_ned[0]
+                print(
+                    f"   [+] Entidad más cercana en NED: {galaxia} (Tipo: {otype_sel} | Sep: {sep_min_arcsec:.2f}\" | z: {redshift})"
+                )
+    except Exception as e:
+        print(f"   [-] Sin coincidencia o timeout en NASA NED: {e}")
     finally:
         signal.alarm(0)
-    return galaxia, redshift
 
-def generar_circular_extragalactica(ra, dec, id_evento, galaxia, redshift, tipo_evento, reporte_matematico=""):
-    ruta_archivo = f"alertas/CIRCULAR_{id_evento}.txt"
-    z_str = f"{redshift:.5f}" if isinstance(redshift, float) else str(redshift)
-    rango_mpc, rango_mly = calcular_distancia_hubble(redshift)
-    
-    contenido = f"""=================================================================
- CIRCULAR DE OBSERVACIÓN EXTRAGALÁCTICA - ESTACIÓN MAGALLANES
-=================================================================
-FECHA DE EMISIÓN : {datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")}
-EVENTO DETECTADO : {id_evento} ({tipo_evento.upper()})
-COORDENADAS ICRS : RA {ra:.5f} | Dec {dec:.5f}
------------------------------------------------------------------
+    return galaxia, redshift, (round(sep_min_arcsec, 2) if sep_min_arcsec is not None else None)
 
-[1] ENTORNO COSMOLÓGICO
-    OBJETO CENTRAL / ANFITRIONA : {galaxia}
-    REDSHIFT (z)                : {z_str}
-    DISTANCIA HUBBLE            : {rango_mpc} {rango_mly}
 
-[2] EVALUACIÓN MAGALLANES
-    PRIORIDAD    : ALTA PRIORIDAD ESPECTROSCÓPICA
-    INSTRUMENTO : Observatorios masivos (VLT / Gemini).
-"""
-    if reporte_matematico:
-        contenido += reporte_matematico
+# =====================================================================
+# MÓDULO 3: ANÁLISIS ESPECTROSCÓPICO CALIBRADO (SDSS ARCHIVO EN VACÍO)
+# =====================================================================
+def _evaluar_linea_espectral(lam_v, flujo_v, sigma_v, modelo_v, linea_cfg, z_sdss):
+    """
+    Evalúa una línea de referencia en marco en reposo escalado por (1 + z):
+      - Estima el continuo local mediante interpolación lineal entre bandas laterales.
+      - Calcula la significancia integrada (SNR) en flujo observado y en el modelo SDSS.
+      - Devuelve estado ('emision', 'absorcion' o 'esperada'), SNR y EW en reposo (para Hα).
+    """
+    factor = 1.0 + z_sdss
+    lam_obs = linea_cfg["rest_wl"] * factor
+    hw_obs = linea_cfg["hw_rest"] * factor
 
-    contenido += "=================================================================\n"
-    return guardar_archivo_texto(ruta_archivo, contenido)
+    mask_win = (lam_v >= lam_obs - hw_obs) & (lam_v <= lam_obs + hw_obs)
+    if int(np.sum(mask_win)) < 3:
+        return None
 
-def ejecutar_pipeline_magallanes(ra_deg, dec_deg, id_evento="Desconocido", tipo_evento="flare", distancia_real="Desconocida", mjd_deteccion=None, reporte_matematico="", extra_datos_hunter=None):
-    if extra_datos_hunter is None: extra_datos_hunter = {}
-    
-    # 🧳 Saneamiento de mochila: Extraer redshift y evitar contaminación al Megáfono
-    redshift_cazado = extra_datos_hunter.pop("redshift_cazado", "Desconocido")
-    
-    print(f"\n[ESTACIÓN MAGALLANES] Recibida alerta para laboratorio: {id_evento}")
-    
-    # =====================================================================
-    # 🛡️ RECEPCIÓN DEL ESCUDO TNS DESDE HUNTER
-    # =====================================================================
-    escudo_hit = extra_datos_hunter.get("escudo_tns_hit")
+    c_izq_0, c_izq_1 = linea_cfg["c_izq"][0] * factor, linea_cfg["c_izq"][1] * factor
+    c_der_0, c_der_1 = linea_cfg["c_der"][0] * factor, linea_cfg["c_der"][1] * factor
+    mask_izq = (lam_v >= lam_obs + c_izq_0) & (lam_v <= lam_obs + c_izq_1)
+    mask_der = (lam_v >= lam_obs + c_der_0) & (lam_v <= lam_obs + c_der_1)
+
+    tiene_izq = int(np.sum(mask_izq)) >= 3
+    tiene_der = int(np.sum(mask_der)) >= 3
+    if not tiene_izq and not tiene_der:
+        return {
+            "nombre": linea_cfg["nombre"],
+            "rest_wl": linea_cfg["rest_wl"],
+            "lam_obs": round(lam_obs, 2),
+            "estado": "esperada",
+            "snr": None,
+            "ew_rest": None,
+        }
+
+    lam_win = lam_v[mask_win]
+    flujo_win = flujo_v[mask_win]
+    sigma_win = sigma_v[mask_win]
+    mod_win = modelo_v[mask_win]
+
+    if tiene_izq and tiene_der:
+        x1 = float(np.median(lam_v[mask_izq]))
+        x2 = float(np.median(lam_v[mask_der]))
+        y1_obs, y2_obs = float(np.median(flujo_v[mask_izq])), float(np.median(flujo_v[mask_der]))
+        y1_mod, y2_mod = float(np.median(modelo_v[mask_izq])), float(np.median(modelo_v[mask_der]))
+        if abs(x2 - x1) > 1e-6:
+            pend_obs = (y2_obs - y1_obs) / (x2 - x1)
+            pend_mod = (y2_mod - y1_mod) / (x2 - x1)
+            cont_obs = y1_obs + pend_obs * (lam_win - x1)
+            cont_mod = y1_mod + pend_mod * (lam_win - x1)
+        else:
+            cont_obs = np.full_like(lam_win, 0.5 * (y1_obs + y2_obs))
+            cont_mod = np.full_like(lam_win, 0.5 * (y1_mod + y2_mod))
+    elif tiene_izq:
+        cont_obs = np.full_like(lam_win, float(np.median(flujo_v[mask_izq])))
+        cont_mod = np.full_like(lam_win, float(np.median(modelo_v[mask_izq])))
+    else:
+        cont_obs = np.full_like(lam_win, float(np.median(flujo_v[mask_der])))
+        cont_mod = np.full_like(lam_win, float(np.median(modelo_v[mask_der])))
+
+    dlam = np.gradient(lam_win)
+    s_obs = float(np.sum((flujo_win - cont_obs) * dlam))
+    s_mod = float(np.sum((mod_win - cont_mod) * dlam))
+    sigma_s = float(np.sqrt(np.sum((sigma_win * dlam) ** 2)))
+
+    if sigma_s <= 0.0 or not np.isfinite(sigma_s):
+        snr_obs, snr_mod = 0.0, 0.0
+    else:
+        snr_obs = s_obs / sigma_s
+        snr_mod = s_mod / sigma_s
+
+    if snr_obs >= 4.0 and snr_mod >= 2.5:
+        estado = "emision"
+    elif snr_obs <= -4.0 and snr_mod <= -2.5:
+        estado = "absorcion"
+    else:
+        estado = "esperada"
+
+    ew_rest = None
+    if linea_cfg["nombre"] == "Hα":
+        cont_med = float(np.median(cont_obs))
+        if cont_med > 0.0 and np.all(cont_obs > 0.0):
+            ew_obs = _integrar_trapecio(1.0 - (flujo_win / cont_obs), lam_win)
+            ew_rest = round(ew_obs / factor, 2)
+
+    return {
+        "nombre": linea_cfg["nombre"],
+        "rest_wl": linea_cfg["rest_wl"],
+        "lam_obs": round(lam_obs, 2),
+        "estado": estado,
+        "snr": round(snr_obs, 2),
+        "ew_rest": ew_rest,
+    }
+
+
+def _dibujar_espectro_sdss(
+    lam_v, flujo_v, modelo_v, tiene_modelo_sdss,
+    id_evento, clase_sdss, subclase_sdss, z_sdss, z_err, zwarning,
+    z_confiable, sep_arcsec, lineas_detectadas, lineas_esperadas, ruta_salida
+):
+    plt.style.use("dark_background")
+    fig, ax = plt.subplots(figsize=(13.5, 6.2))
+    fig.patch.set_facecolor("#0f0f0f")
+    ax.set_facecolor("#121822")
+
+    ax.plot(
+        lam_v, flujo_v,
+        color="#38bdf8", linewidth=0.75, alpha=0.38,
+        label="Flujo observado SDSS (píxeles válidos)", zorder=2
+    )
+    etiqueta_mod = "Modelo espectral SDSS" if tiene_modelo_sdss else "Referencia suavizada"
+    ax.plot(
+        lam_v, modelo_v,
+        color="#e6f4ff", linewidth=1.25, alpha=0.92,
+        label=etiqueta_mod, zorder=3
+    )
+
+    # Límites verticales robustos para que picos de ruido telúrico no aplasten el continuo
+    f_ref = modelo_v if tiene_modelo_sdss else flujo_v
+    p_low = float(np.percentile(np.concatenate([flujo_v, f_ref]), 1.5))
+    p_high = float(np.percentile(np.concatenate([flujo_v, f_ref]), 99.0))
+    amplitud = max(p_high - p_low, 1.0)
+    y_min = p_low - 0.18 * amplitud
+    y_max = p_high + 0.28 * amplitud
+    ax.set_ylim(y_min, y_max)
+
+    lam_min, lam_max = float(lam_v.min()), float(lam_v.max())
+    ax.set_xlim(lam_min, lam_max)
+    min_dx = (lam_max - lam_min) * 0.068
+    trans_x = ax.get_xaxis_transform()
+
+    if z_confiable:
+        # 1. Referencias esperadas sin señal clara (fondo discreto + etiquetas en niveles inferiores)
+        niveles_inf = [0.03, 0.095]
+        ult_x_inf = [-1e9 for _ in niveles_inf]
+        dibujo_esp = False
+        for item in sorted(lineas_esperadas, key=lambda d: d["lam_obs"]):
+            lx = item["lam_obs"]
+            ax.axvline(
+                x=lx, color="#94a3b8", linestyle=":", linewidth=0.95, alpha=0.28,
+                label="Referencia esperada (sin señal clara)" if not dibujo_esp else None,
+                zorder=1,
+            )
+            dibujo_esp = True
+            nivel_elegido = 0
+            for idx_n, ux in enumerate(ult_x_inf):
+                if lx - ux >= min_dx:
+                    nivel_elegido = idx_n
+                    break
+            else:
+                nivel_elegido = int(np.argmin(ult_x_inf))
+            ult_x_inf[nivel_elegido] = lx
+            ax.text(
+                lx, niveles_inf[nivel_elegido], item["nombre"],
+                transform=trans_x, color="#94a3b8", alpha=0.65,
+                fontsize=8.2, ha="center", va="bottom", zorder=4,
+            )
+
+        # 2. Líneas detectadas con señal real (Emisión y Absorción)
+        niveles_sup = [0.96, 0.89, 0.82]
+        ult_x_sup = [-1e9 for _ in niveles_sup]
+        dibujo_em = False
+        dibujo_abs = False
+
+        for item in sorted(lineas_detectadas, key=lambda d: d["lam_obs"]):
+            lx = item["lam_obs"]
+            es_em = item["estado"] == "emision"
+            color_l = "#ff5c5c" if es_em else "#f5b041"
+            ls_l = "--" if es_em else "-."
+            sufijo = "Em." if es_em else "Abs."
+            etiqueta_leg = None
+            if es_em and not dibujo_em:
+                etiqueta_leg = "Línea detectada (Emisión, SNR ≥ 4)"
+                dibujo_em = True
+            elif (not es_em) and not dibujo_abs:
+                etiqueta_leg = "Línea detectada (Absorción, SNR ≤ -4)"
+                dibujo_abs = True
+
+            ax.axvline(
+                x=lx, color=color_l, linestyle=ls_l, linewidth=1.35, alpha=0.88,
+                label=etiqueta_leg, zorder=4,
+            )
+
+            nivel_elegido = 0
+            for idx_n, ux in enumerate(ult_x_sup):
+                if lx - ux >= min_dx:
+                    nivel_elegido = idx_n
+                    break
+            else:
+                nivel_elegido = int(np.argmin(ult_x_sup))
+            ult_x_sup[nivel_elegido] = lx
+
+            ax.text(
+                lx, niveles_sup[nivel_elegido], f"{item['nombre']} ({sufijo})",
+                transform=trans_x, color=color_l, fontsize=8.8, fontweight="bold",
+                ha="center", va="top", zorder=5,
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="#0f141e", edgecolor=color_l, alpha=0.82, lw=0.7),
+            )
+    else:
+        ax.text(
+            0.5, 0.93,
+            f"Redshift no confiable en SDSS (ZWARNING = {zwarning}) — Se omiten marcas de líneas espectrales",
+            transform=ax.transAxes, color="#fbbf24", fontsize=10, fontweight="bold",
+            ha="center", va="top",
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#1f1a0d", edgecolor="#f59e0b", alpha=0.9),
+        )
+
+    clase_txt = clase_sdss or "Sin clase"
+    if subclase_sdss:
+        clase_txt = f"{clase_txt} ({subclase_sdss})"
+    sep_txt = f" | Sep. {sep_arcsec:.2f}\"" if sep_arcsec is not None else ""
+    if z_confiable and z_sdss is not None:
+        z_err_txt = f" ± {z_err:.5f}" if (z_err is not None and np.isfinite(z_err)) else ""
+        subtitulo = f"Objeto base SDSS: {clase_txt} | z = {z_sdss:.5f}{z_err_txt} (vacío, ZWARNING=0){sep_txt}"
+    else:
+        subtitulo = f"Objeto base SDSS: {clase_txt} | Redshift sin validación confiable{sep_txt}"
+
+    ax.set_title(f"Análisis Espectroscópico (Archivo SDSS) — {id_evento}\n{subtitulo}", color="white", fontsize=12.5, pad=14)
+    ax.set_xlabel("Longitud de Onda Observada en Vacío (Å)", color="#cbd5e1", fontsize=11)
+    ax.set_ylabel(r"Flujo ($10^{-17}\ \mathrm{erg\ s^{-1}\ cm^{-2}\ \AA^{-1}}$)", color="#cbd5e1", fontsize=11)
+    ax.grid(True, color="#253245", linestyle=":", alpha=0.55)
+    ax.legend(loc="lower right", facecolor="#0d131d", edgecolor="#334155", fontsize=9, framealpha=0.92)
+    plt.tight_layout()
+
+    guardar_grafico_memoria(fig, ruta_salida)
+
+
+def analizar_espectroscopia_activa(coordenadas, id_evento, tipo_evento="desconocido"):
+    """
+    Consulta el espectro de archivo SDSS más cercano (<= 5"), sincroniza
+    el redshift y metadatos directamente desde el HDU 2 del archivo FITS,
+    y separa objetivamente líneas detectadas (emisión/absorción) de las
+    referencias esperadas sin señal clara.
+    """
+    print(f"\n[Espectroscopía] 🔬 Consultando archivo SDSS para {id_evento}...")
+    id_limpio = sanitizar_oid(id_evento)
+    res_vacio = {
+        "disponible": False,
+        "fuente": "Ninguna",
+        "separacion_arcsec": None,
+        "clase_sdss": None,
+        "subclase_sdss": None,
+        "redshift_sdss": None,
+        "z_err_sdss": None,
+        "zwarning": None,
+        "z_confiable": False,
+        "ew_halfa_rest": None,
+        "emision_halfa_activa": False,
+        "lineas_detectadas": [],
+        "lineas_esperadas_sin_senal": [],
+        "nota": "Sin datos espectroscópicos públicos en SDSS",
+        "ruta_grafico": None,
+    }
+
+    if coordenadas.dec.degree <= -20.0:
+        res_vacio["nota"] = "Coordenada austral (Dec <= -20°): fuera de cobertura SDSS"
+        print("   [-] Coordenada austral (Dec <= -20°): fuera de cobertura SDSS.")
+        return res_vacio
+
+    SDSS.TIMEOUT = 8
+    hdul = None
+    try:
+        signal.signal(signal.SIGALRM, manejador_timeout_lab)
+        signal.alarm(14)
+        xid = SDSS.query_region(coordenadas, radius=5 * u.arcsec, spectro=True)
+        if xid is None or len(xid) == 0:
+            print("   [-] SDSS no registra espectro de archivo para esta coordenada.")
+            return res_vacio
+
+        # Ordenar por separación angular real para descargar estrictamente el objeto más cercano
+        cols_upper = {c.upper(): c for c in xid.colnames}
+        sep_arcsec = None
+        idx_mejor = 0
+        if "RA" in cols_upper and "DEC" in cols_upper:
+            ra_arr = np.asarray(xid[cols_upper["RA"]], dtype=float)
+            dec_arr = np.asarray(xid[cols_upper["DEC"]], dtype=float)
+            seps = coordenadas.separation(SkyCoord(ra=ra_arr * u.deg, dec=dec_arr * u.deg, frame="icrs")).arcsec
+            idx_mejor = int(np.argmin(seps))
+            sep_arcsec = round(float(seps[idx_mejor]), 2)
+
+        xid_cercano = xid[[idx_mejor]]
+        espectros = SDSS.get_spectra(matches=xid_cercano)
+        signal.alarm(0)
+
+        if not espectros:
+            res_vacio["nota"] = "SDSS registró coincidencia pero no entregó el archivo FITS"
+            return res_vacio
+
+        hdul = espectros[0]
+        datos = hdul[1].data
+        col_flux = _obtener_columna_fits(datos, "flux")
+        col_loglam = _obtener_columna_fits(datos, "loglam")
+        col_ivar = _obtener_columna_fits(datos, "ivar")
+        col_model = _obtener_columna_fits(datos, "model")
+
+        if col_flux is None or col_loglam is None:
+            res_vacio["nota"] = "FITS SDSS sin columnas de flujo/longitud de onda"
+            return res_vacio
+
+        long_onda = 10.0 ** np.asarray(col_loglam, dtype=float)
+        flujo = np.asarray(col_flux, dtype=float)
+        ivar = np.asarray(col_ivar, dtype=float) if col_ivar is not None else np.ones_like(flujo)
+
+        mascara_valida = np.isfinite(long_onda) & np.isfinite(flujo) & np.isfinite(ivar) & (ivar > 0.0)
+        if int(np.sum(mascara_valida)) < 50:
+            res_vacio["nota"] = "Espectro SDSS sin suficientes píxeles válidos (ivar > 0)"
+            return res_vacio
+
+        lam_v = long_onda[mascara_valida]
+        flujo_v = flujo[mascara_valida]
+        ivar_v = ivar[mascara_valida]
+        sigma_v = 1.0 / np.sqrt(ivar_v)
+
+        tiene_modelo_sdss = False
+        if col_model is not None:
+            mod_raw = np.asarray(col_model, dtype=float)[mascara_valida]
+            if np.all(np.isfinite(mod_raw)) and np.any(mod_raw != 0.0):
+                modelo_v = mod_raw
+                tiene_modelo_sdss = True
+            else:
+                modelo_v = _suavizar_mediana(flujo_v, ventana=7)
+        else:
+            modelo_v = _suavizar_mediana(flujo_v, ventana=7)
+
+        # Lectura directa y sincronizada desde HDU 2 del mismo FITS
+        z_sdss, z_err, zwarning, clase_sdss, subclase_sdss = None, None, None, "", ""
+        if len(hdul) > 2 and hdul[2].data is not None and len(hdul[2].data) > 0:
+            meta = hdul[2].data
+            c_z = _obtener_columna_fits(meta, "Z")
+            c_zerr = _obtener_columna_fits(meta, "Z_ERR")
+            c_zwarn = _obtener_columna_fits(meta, "ZWARNING")
+            c_cls = _obtener_columna_fits(meta, "CLASS")
+            c_sub = _obtener_columna_fits(meta, "SUBCLASS")
+
+            if c_z is not None:
+                try:
+                    z_sdss = float(c_z[0])
+                except Exception:
+                    z_sdss = None
+            if c_zerr is not None:
+                try:
+                    z_err = float(c_zerr[0])
+                except Exception:
+                    z_err = None
+            if c_zwarn is not None:
+                try:
+                    zwarning = int(c_zwarn[0])
+                except Exception:
+                    zwarning = None
+            if c_cls is not None:
+                clase_sdss = _decodificar_texto(c_cls[0])
+            if c_sub is not None:
+                subclase_sdss = _decodificar_texto(c_sub[0])
+
+        z_confiable = (
+            zwarning == 0
+            and z_sdss is not None
+            and np.isfinite(z_sdss)
+            and z_sdss > -0.01
+        )
+
+        lineas_detectadas = []
+        lineas_esperadas = []
+        ew_halfa_rest = None
+        emision_halfa_activa = False
+
+        if z_confiable:
+            catalogo_lineas = obtener_catalogo_lineas_vacio(clase_sdss, tipo_evento)
+            lam_min, lam_max = float(lam_v.min()), float(lam_v.max())
+
+            for linea_cfg in catalogo_lineas:
+                lam_obs = linea_cfg["rest_wl"] * (1.0 + z_sdss)
+                if not (lam_min + 25.0 <= lam_obs <= lam_max - 25.0):
+                    continue
+                ev_linea = _evaluar_linea_espectral(lam_v, flujo_v, sigma_v, modelo_v, linea_cfg, z_sdss)
+                if ev_linea is None:
+                    continue
+                if ev_linea["nombre"] == "Hα" and ev_linea["ew_rest"] is not None:
+                    ew_halfa_rest = ev_linea["ew_rest"]
+                    emision_halfa_activa = (ev_linea["estado"] == "emision" and ew_halfa_rest < -1.0)
+
+                if ev_linea["estado"] in ("emision", "absorcion"):
+                    lineas_detectadas.append(ev_linea)
+                else:
+                    lineas_esperadas.append(ev_linea)
+
+        ruta_graf = f"data/quimica_halfa_{id_limpio}.png"
+        _dibujar_espectro_sdss(
+            lam_v, flujo_v, modelo_v, tiene_modelo_sdss,
+            id_evento, clase_sdss, subclase_sdss, z_sdss, z_err, zwarning,
+            z_confiable, sep_arcsec, lineas_detectadas, lineas_esperadas, ruta_graf
+        )
+
+        nota_final = (
+            f"Espectro de archivo SDSS ({clase_sdss or 'Sin clase'}): "
+            f"{len(lineas_detectadas)} línea(s) detectada(s), {len(lineas_esperadas)} referencia(s) esperada(s) sin señal clara."
+            if z_confiable
+            else f"Espectro de archivo SDSS con ZWARNING={zwarning}: redshift no confiable para identificación de líneas."
+        )
+        print(f"   [+] {nota_final}")
+
+        return {
+            "disponible": True,
+            "fuente": "SDSS",
+            "separacion_arcsec": sep_arcsec,
+            "clase_sdss": clase_sdss or None,
+            "subclase_sdss": subclase_sdss or None,
+            "redshift_sdss": round(z_sdss, 5) if (z_sdss is not None and np.isfinite(z_sdss)) else None,
+            "z_err_sdss": round(z_err, 5) if (z_err is not None and np.isfinite(z_err)) else None,
+            "zwarning": zwarning,
+            "z_confiable": z_confiable,
+            "ew_halfa_rest": ew_halfa_rest,
+            "emision_halfa_activa": emision_halfa_activa,
+            "lineas_detectadas": lineas_detectadas,
+            "lineas_esperadas_sin_senal": lineas_esperadas,
+            "nota": nota_final,
+            "ruta_grafico": ruta_graf,
+        }
+
+    except Exception as e:
+        print(f"   [-] Fallo en análisis espectroscópico SDSS: {e}")
+        res_vacio["nota"] = f"Error de consulta SDSS: {e}"
+        return res_vacio
+    finally:
+        signal.alarm(0)
+        if hdul is not None:
+            try:
+                hdul.close()
+            except Exception:
+                pass
+
+
+# =====================================================================
+# PIPELINE PRINCIPAL DE LABORATORIO (GENERA Y RETORNA FICHA JSON)
+# =====================================================================
+def ejecutar_pipeline_magallanes(
+    ra_deg,
+    dec_deg,
+    id_evento="Desconocido",
+    tipo_evento="supernova",
+    distancia_real="Desconocida",
+    mjd_deteccion=None,
+    reporte_matematico="",
+    extra_datos_hunter=None,
+):
+    """
+    Ejecuta el análisis astrofísico complementario (exoplanetas/SED para rama
+    estelar o NED para rama extragaláctica + análisis espectroscópico SDSS),
+    guarda alertas/FICHA_{oid}.json y devuelve el diccionario estructurado
+    a hunter.py. Ya no genera circulares de texto ni borradores comunitarios.
+    """
+    extra = dict(extra_datos_hunter) if isinstance(extra_datos_hunter, dict) else {}
+    id_limpio = sanitizar_oid(id_evento)
+    coordenadas = SkyCoord(ra=float(ra_deg) * u.degree, dec=float(dec_deg) * u.degree, frame="icrs")
+
+    print(f"\n[ESTACIÓN MAGALLANES] Iniciando análisis científico para: {id_evento} ({tipo_evento.upper()})")
+
+    escudo_hit = extra.get("escudo_tns_hit")
+    url_tns = None
     if escudo_hit:
-        print(f"   [🛡️] Escudo TNS detectado en la cascada. Inyectando marca de agua al reporte interno.")
-        aviso_escudo = f"""=================================================================
-🛡️ INTERVENCIÓN DEL ESCUDO TNS (SISTEMA ANTI-DUPLICIDAD)
-=================================================================
-ALERTA ROJA: Este candidato ya posee una designación oficial IAU.
-Nombre Oficial Asignado : {escudo_hit}
-URL de Confirmación     : https://www.wis-tns.org/object/{escudo_hit.split(' ')[-1] if ' ' in escudo_hit else escudo_hit}
--> ACCIÓN: Se aborta automáticamente la publicación de telegramas.
-=================================================================\n\n"""
-        reporte_matematico = aviso_escudo + reporte_matematico
-    # =====================================================================
+        cod_tns = str(escudo_hit).strip().split()[-1]
+        url_tns = f"https://www.wis-tns.org/object/{cod_tns}"
+
+    redshift_simbad = extra.get("redshift_cazado")
+    try:
+        z_simbad_val = float(redshift_simbad) if (redshift_simbad not in (None, "", "Desconocido")) else None
+        if z_simbad_val is not None and (not np.isfinite(z_simbad_val) or z_simbad_val <= 0.001):
+            z_simbad_val = None
+    except (ValueError, TypeError):
+        z_simbad_val = None
+
+    entorno_estelar = {
+        "distancia_estelar": distancia_real if distancia_real else "Desconocida",
+        "contraparte_catalogo": extra.get("contraparte_catalogo"),
+        "tiene_exoplanetas": None,
+        "exoplanetas": [],
+        "sed_enana_roja": None,
+        "sed_estado": "No aplica (rama extragaláctica)",
+    }
+
+    entorno_cosmologico = {
+        "galaxia_anfitriona": "No aplica (rama estelar)",
+        "separacion_galaxia_arcsec": None,
+        "redshift": None,
+        "fuente_redshift": None,
+        "distancia_hubble_mpc": None,
+        "distancia_hubble_mly": None,
+    }
+
+    vip_exoplanetas = False
 
     try:
-        coordenadas = SkyCoord(ra=ra_deg*u.degree, dec=dec_deg*u.degree, frame='icrs')
-        id_limpio = id_evento.replace(' ', '_').replace('/', '-')
-
-        if tipo_evento in ["flare", "nova"]:
+        if tipo_evento in ("flare", "nova"):
             tiene_planetas, planetas_info = buscar_exoplanetas(coordenadas, tipo_evento)
-            es_enana_roja = buscar_espectro_y_fotometria(coordenadas, id_limpio)
-            
-            # Se usa _ para desempaquetar y descartar la variable de redshift en estrellas
-            emision_activa, valor_ew, fuente_espectro, estado_eso, _ = analizar_espectroscopia_activa(coordenadas, id_limpio, tipo_evento, redshift=0.0)
-            
-            generar_circular_estelar_local(ra_deg, dec_deg, id_limpio, tiene_planetas, es_enana_roja, planetas_info, emision_activa, valor_ew, fuente_espectro, estado_eso, tipo_evento, distancia_real, reporte_matematico)
-            
-            try:
-                datos_para_megafono = {
-                    "ew_halfa": valor_ew, 
-                    "tiene_planetas": tiene_planetas, 
-                    "distancia": distancia_real,
-                    "mjd_deteccion": mjd_deteccion,
-                    "es_enana_roja": es_enana_roja,
-                    "fuente_espectro": fuente_espectro
+            es_enana_roja, estado_sed = buscar_espectro_y_fotometria(coordenadas, id_limpio)
+            info_spec = analizar_espectroscopia_activa(coordenadas, id_limpio, tipo_evento)
+
+            vip_exoplanetas = bool(tipo_evento == "flare" and tiene_planetas is True)
+            entorno_estelar.update(
+                {
+                    "tiene_exoplanetas": tiene_planetas,
+                    "exoplanetas": planetas_info,
+                    "sed_enana_roja": es_enana_roja,
+                    "sed_estado": estado_sed,
                 }
-                datos_para_megafono.update(extra_datos_hunter) 
-                generar_alerta_comunidad(id_limpio, ra_deg, dec_deg, tipo_evento=tipo_evento, extra_data=datos_para_megafono)
-            except TypeError: pass
-                
-        elif tipo_evento in ["supernova", "agn", "blazar", "tde"]:
-            galaxia, redshift_ned = buscar_galaxia_anfitriona(coordenadas)
-            
-            # --- CASCADA DE REDSHIFT (NED -> Simbad -> 0.0) ---
-            redshift_base = redshift_ned if redshift_ned != "Desconocido" else redshift_cazado
-            
-            # Protección estricta tipo Float para el motor químico
-            try:
-                z_float = float(redshift_base) if (redshift_base != "Desconocido" and redshift_base is not None) else 0.0
-            except ValueError:
-                z_float = 0.0
-            # --------------------------------------------------
-            
-            # --- LLAMADA DIRECTA A ESPECTROSCOPÍA (Omitiendo SED estelar redundante) ---
-            emision_activa, valor_ew, fuente_espectro, estado_eso, z_final = analizar_espectroscopia_activa(coordenadas, id_limpio, tipo_evento, redshift=z_float)
-            
-            # --- PARADOJA DEL TIEMPO RESUELTA: Cálculo de distancia Post-SDSS ---
-            redshift_reporte = "Desconocido" if z_final == 0.0 else z_final
-            
-            rango_mpc, rango_mly = calcular_distancia_hubble(redshift_reporte)
-            if rango_mpc != "Desconocida":
-                distancia_real = f"{rango_mpc} {rango_mly}"
-            # --------------------------------------------------------------------
-            
-            generar_circular_extragalactica(ra_deg, dec_deg, id_limpio, galaxia, redshift_reporte, tipo_evento, reporte_matematico)
-            
-            try:
-                datos_para_megafono = {
-                    "galaxia": galaxia, 
-                    "redshift": redshift_reporte, # Sincronización exacta al Megáfono
-                    "distancia": distancia_real,
-                    "mjd_deteccion": mjd_deteccion,
-                    "fuente_espectro": fuente_espectro,
-                    "ew_halfa": valor_ew
+            )
+        else:
+            galaxia, z_ned, sep_gal = buscar_galaxia_anfitriona(coordenadas, radio_arcsec=30)
+            info_spec = analizar_espectroscopia_activa(coordenadas, id_limpio, tipo_evento)
+
+            # Prioridad de redshift cosmológico: SDSS validado (no estrella) -> NED -> Simbad
+            z_final = None
+            fuente_z = None
+            if (
+                info_spec["z_confiable"]
+                and info_spec["redshift_sdss"] is not None
+                and info_spec["redshift_sdss"] > 0.001
+                and (info_spec["clase_sdss"] or "").upper() != "STAR"
+            ):
+                z_final = float(info_spec["redshift_sdss"])
+                fuente_z = "SDSS (espectroscópico, ZWARNING=0)"
+            elif z_ned is not None and z_ned > 0.001:
+                z_final = float(z_ned)
+                fuente_z = "NASA NED"
+            elif z_simbad_val is not None:
+                z_final = float(z_simbad_val)
+                fuente_z = "SIMBAD"
+
+            rango_mpc, rango_mly = calcular_distancia_hubble(z_final)
+            entorno_cosmologico.update(
+                {
+                    "galaxia_anfitriona": galaxia,
+                    "separacion_galaxia_arcsec": sep_gal,
+                    "redshift": round(z_final, 5) if z_final is not None else None,
+                    "fuente_redshift": fuente_z,
+                    "distancia_hubble_mpc": rango_mpc,
+                    "distancia_hubble_mly": rango_mly,
                 }
-                datos_para_megafono.update(extra_datos_hunter)
-                generar_alerta_comunidad(id_limpio, ra_deg, dec_deg, tipo_evento=tipo_evento, extra_data=datos_para_megafono)
-            except TypeError: pass
-        
-        print("\n=== PIPELINE AUTOMÁTICO DE LABORATORIO COMPLETADO ===")
-        return True
+            )
+
+        ficha = {
+            "version_ficha": "2.0",
+            "oid": str(id_evento),
+            "red_origen": extra.get("red_origen", "Desconocida"),
+            "categoria_final": str(tipo_evento).lower().strip(),
+            "clasificacion_detalle": extra.get("analisis_magallanes", ""),
+            "vip_exoplanetas": vip_exoplanetas,
+            "coordenadas": {
+                "ra_deg": round(float(ra_deg), 6),
+                "dec_deg": round(float(dec_deg), 6),
+            },
+            "fechas": {
+                "emision_ficha_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+                "descubrimiento_utc": extra.get("fecha_descubrimiento_utc"),
+                "actualizacion_tns_utc": extra.get("fecha_actualizacion_tns_utc"),
+                "mjd_ultima_fotometria": float(mjd_deteccion) if mjd_deteccion is not None else None,
+                "mjd_catalogo": float(mjd_deteccion) if mjd_deteccion is not None else None,
+            },
+            "clasificacion_ia": {
+                "clase_alerce": extra.get("clase_ia"),
+                "probabilidad": round(float(extra["probabilidad_ia"]), 4)
+                if extra.get("probabilidad_ia") is not None
+                else None,
+                "regla_aplicada": extra.get("regla_aplicada"),
+            },
+            "cinetica": {
+                "n_detecciones_reales": extra.get("n_detecciones_reales"),
+                "banda_evaluada": extra.get("banda_evaluada"),
+                "edad_historica_dias": round(float(extra["edad_dias"]), 2)
+                if extra.get("edad_dias") is not None
+                else None,
+                "salto_magnitud": round(float(extra["salto_luminosidad"]), 3)
+                if extra.get("salto_luminosidad") is not None
+                else None,
+                "tasa_historica_mag_dia": round(float(extra["tasa_acel_historica"]), 4)
+                if extra.get("tasa_acel_historica") is not None
+                else None,
+                "tasa_reciente_mag_dia": round(float(extra["tasa_acel_reciente"]), 4)
+                if extra.get("tasa_acel_reciente") is not None
+                else None,
+                "decaimiento_rapido_detectado": bool(extra.get("decaimiento_rapido", False)),
+                "mag_pico": round(float(extra["mag_pico"]), 2)
+                if extra.get("mag_pico") is not None
+                else None,
+            },
+            "escudo_tns": {
+                "interceptado": bool(escudo_hit),
+                "nombre_oficial": escudo_hit,
+                "url_tns": url_tns,
+            },
+            "entorno_cosmologico": entorno_cosmologico,
+            "entorno_estelar": entorno_estelar,
+            "espectroscopia": info_spec,
+        }
+
+        guardar_ficha_json(ficha, id_limpio)
+        print("=== ANÁLISIS DE LABORATORIO COMPLETADO (FICHA JSON GENERADA) ===")
+        return ficha
+
     except Exception as e:
-        print(f"\n[!] Error crítico en el pipeline: {e}")
-        return False
+        print(f"\n[!] Error crítico en laboratorio para {id_evento}: {e}")
+        return None
+
 
 if __name__ == "__main__":
     print("=====================================================")
-    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO 100% LOCAL) ")
+    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v20)  ")
     print("=====================================================")
     try:
         ra_input = float(input("\n➤ Ascensión Recta (RA) : "))
         dec_input = float(input("➤ Declinación (Dec)    : "))
         tipo_input = input("➤ Tipo (flare/nova/supernova/agn/blazar/tde): ").strip().lower()
-        if tipo_input not in ["flare", "nova", "supernova", "agn", "blazar", "tde"]: tipo_input = "flare"
+        if tipo_input not in ("flare", "nova", "supernova", "agn", "blazar", "tde"):
+            tipo_input = "supernova"
         ejecutar_pipeline_magallanes(ra_input, dec_input, f"Manual_{tipo_input.upper()}", tipo_evento=tipo_input)
-    except ValueError: print("\n[!] Error: Formato inválido.")
+    except ValueError:
+        print("\n[!] Error: Formato numérico inválido.")
