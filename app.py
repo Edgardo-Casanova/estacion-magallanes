@@ -2426,7 +2426,7 @@ elif vista == "Alertas y Expedientes":
         if survey == "ZTF" and oid_actual.startswith("ZTF"):
             url_alerce = f"https://alerce.online/object/{oid_actual}"
         elif survey == "LSST" and oid_actual.isdigit():
-            url_alerce = f"https://lsst.alerce.online/object/{oid_actual}"
+            url_alerce = f"https://lsst.alerce.online/object/{oid_actual}?oid={oid_actual}&survey=lsst"
 
         col_ins, col_links = st.columns([2.4, 1.2])
         with col_ins:
