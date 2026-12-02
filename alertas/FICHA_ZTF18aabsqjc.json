@@ -1,0 +1,74 @@
+{
+  "version_ficha": "2.0",
+  "oid": "ZTF18aabsqjc",
+  "red_origen": "ZTF",
+  "red_descubrimiento": null,
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 138.968385,
+    "dec_deg": 29.556726
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 03:07:23 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61370.4636,
+    "mjd_catalogo": 61370.46357640019
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "Blazar",
+    "probabilidad": 0.998,
+    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": 2995.9,
+    "salto_magnitud": 3.05,
+    "tasa_historica_mag_dia": 0.001,
+    "tasa_reciente_mag_dia": 0.0,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "SDSS J091544.62+293350.2",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 1.2396,
+    "fuente_redshift": "Archivo histórico",
+    "distancia_hubble_mpc": "Entre 5090.72 y 5513.69 Mpc",
+    "distancia_hubble_mly": "16603.70 a 17983.23 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Sin evaluación SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.26,
+    "clase_sdss": "QSO",
+    "subclase_sdss": null,
+    "redshift_sdss": 1.2396,
+    "z_err_sdss": 0.00021,
+    "zwarning": 4,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS con ZWARNING=4: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "data/quimica_halfa_ZTF18aabsqjc.png"
+  }
+}

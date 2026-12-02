@@ -1,0 +1,108 @@
+{
+  "version_ficha": "2.0",
+  "oid": "ZTF18abzrhtr",
+  "red_origen": "ZTF",
+  "red_descubrimiento": null,
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 2.876656,
+    "dec_deg": 0.964407
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 02:55:34 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61277.3419,
+    "mjd_catalogo": 61277.341851899866
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "Blazar",
+    "probabilidad": 0.982,
+    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": 2889.1,
+    "salto_magnitud": 3.36,
+    "tasa_historica_mag_dia": 0.008,
+    "tasa_reciente_mag_dia": 0.028,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "4FGL J0011.4+0057",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 1.49096,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 6122.99 y 6631.73 Mpc",
+    "distancia_hubble_mly": "19970.51 a 21629.78 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Sin evaluación SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.09,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "BROADLINE",
+    "redshift_sdss": 1.49096,
+    "z_err_sdss": 0.00044,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [
+      {
+        "nombre": "C IV",
+        "rest_wl": 1549.48,
+        "lam_obs": 3859.69,
+        "estado": "emision",
+        "snr": 42.89,
+        "ew_rest": null
+      },
+      {
+        "nombre": "C III]",
+        "rest_wl": 1908.73,
+        "lam_obs": 4754.57,
+        "estado": "emision",
+        "snr": 22.57,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Mg II",
+        "rest_wl": 2799.12,
+        "lam_obs": 6972.5,
+        "estado": "emision",
+        "snr": 21.98,
+        "ew_rest": null
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 9287.5,
+        "estado": "esperada",
+        "snr": 2.81,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (QSO): 3 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_ZTF18abzrhtr.png"
+  }
+}

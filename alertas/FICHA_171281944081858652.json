@@ -1,0 +1,72 @@
+{
+  "version_ficha": "2.0",
+  "oid": "171281944081858652",
+  "red_origen": "LSST",
+  "categoria_final": "supernova",
+  "clasificacion_detalle": "Candidata temprana LSST (Reclasificada tras saneamiento físico)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 34.839039,
+    "dec_deg": -4.192064
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 02:12:10 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61375.112803571916,
+    "mjd_catalogo": 61375.112803571916
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "SN",
+    "probabilidad": 0.975,
+    "regla_aplicada": "Saneamiento histórico (Compuertas 2-4: sin contraparte estelar SIMBAD/Gaia)"
+  },
+  "cinetica": {
+    "n_detecciones_reales": 1,
+    "banda_evaluada": null,
+    "edad_historica_dias": 0.0,
+    "salto_magnitud": null,
+    "tasa_historica_mag_dia": null,
+    "tasa_reciente_mag_dia": null,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 22.92
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J021921.38-041129.6",
+    "separacion_galaxia_arcsec": 1.15,
+    "redshift": 0.38676,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 1588.31 y 1720.27 Mpc",
+    "distancia_hubble_mly": "5180.36 a 5610.78 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
+    "ruta_grafico": null
+  }
+}

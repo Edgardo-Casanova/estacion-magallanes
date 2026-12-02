@@ -1,0 +1,74 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2018lvb",
+  "red_origen": "ZTF",
+  "red_descubrimiento": null,
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración) [Interceptado por TNS]",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 160.860275,
+    "dec_deg": 11.090095
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 03:27:39 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61371.4474,
+    "mjd_catalogo": 61371.44741899986
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.968,
+    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": 3126.3,
+    "salto_magnitud": 2.54,
+    "tasa_historica_mag_dia": 0.001,
+    "tasa_reciente_mag_dia": 128.266,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2018lvb",
+    "url_tns": "https://www.wis-tns.org/object/2018lvb"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "SDSS J104319.40+110610.4",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.04753,
+    "fuente_redshift": "Archivo histórico",
+    "distancia_hubble_mpc": "Entre 195.19 y 211.41 Mpc",
+    "distancia_hubble_mly": "636.64 a 689.53 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Sin evaluación SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.14,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "BROADLINE",
+    "redshift_sdss": 0.04753,
+    "z_err_sdss": 3e-05,
+    "zwarning": 16,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "data/quimica_halfa_AT_2018lvb.png"
+  }
+}

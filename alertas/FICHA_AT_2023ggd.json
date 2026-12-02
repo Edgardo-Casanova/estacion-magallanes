@@ -1,0 +1,74 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2023ggd",
+  "red_origen": "ZTF",
+  "red_descubrimiento": null,
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta) [Interceptado por TNS]",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 207.313527,
+    "dec_deg": 22.009136
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 04:10:33 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61356.5481,
+    "mjd_catalogo": 61356.54805559991
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.988,
+    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": 1324.2,
+    "salto_magnitud": 1.06,
+    "tasa_historica_mag_dia": 0.002,
+    "tasa_reciente_mag_dia": 0.0,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2023ggd",
+    "url_tns": "https://www.wis-tns.org/object/2023ggd"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "SDSS J134906.92+220009.6",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.06186,
+    "fuente_redshift": "Archivo histórico",
+    "distancia_hubble_mpc": "Entre 254.04 y 275.15 Mpc",
+    "distancia_hubble_mly": "828.58 a 897.42 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Sin evaluación SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.65,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "STARBURST BROADLINE",
+    "redshift_sdss": 0.06186,
+    "z_err_sdss": 1e-05,
+    "zwarning": 16,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "data/quimica_halfa_AT_2023ggd.png"
+  }
+}

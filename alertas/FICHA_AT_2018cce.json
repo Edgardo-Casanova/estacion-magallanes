@@ -1,0 +1,115 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2018cce",
+  "red_origen": "ZTF",
+  "red_descubrimiento": null,
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración) [Interceptado por TNS]",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 198.979863,
+    "dec_deg": 21.422643
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-02 04:29:11 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61371.5529,
+    "mjd_catalogo": 61371.552870399784
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 1.0,
+    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+  },
+  "cinetica": {
+    "n_detecciones_reales": null,
+    "banda_evaluada": null,
+    "edad_historica_dias": 3113.3,
+    "salto_magnitud": 2.46,
+    "tasa_historica_mag_dia": 0.001,
+    "tasa_reciente_mag_dia": 0.131,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": null
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2018cce",
+    "url_tns": "https://www.wis-tns.org/object/2018cce"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J131548.62+212515.7",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.08839,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 363.00 y 393.16 Mpc",
+    "distancia_hubble_mly": "1183.93 a 1282.30 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Sin evaluación SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.08,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "STARBURST BROADLINE",
+    "redshift_sdss": 0.08839,
+    "z_err_sdss": 2e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": -225.43,
+    "emision_halfa_activa": true,
+    "lineas_detectadas": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 4058.05,
+        "estado": "emision",
+        "snr": 17.42,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4725.46,
+        "estado": "emision",
+        "snr": 55.61,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 5292.51,
+        "estado": "emision",
+        "snr": 99.66,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O III]",
+        "rest_wl": 5008.24,
+        "lam_obs": 5450.94,
+        "estado": "emision",
+        "snr": 122.8,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 7144.88,
+        "estado": "emision",
+        "snr": 256.44,
+        "ew_rest": -225.43
+      }
+    ],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_AT_2018cce.png"
+  }
+}
