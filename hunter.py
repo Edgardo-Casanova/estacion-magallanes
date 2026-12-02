@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : hunter.py (El Cazador Multipropósito)
-VERSIÓN    : 27.0 (4 COMPUERTAS FÍSICAS, INTRABANDA REAL, FECHA TNS Y FICHA JSON)
+VERSIÓN    : 28.0 (4 COMPUERTAS FÍSICAS, INTRABANDA REAL, CURACIÓN SDSS Y FICHA JSON)
 =============================================================================
 """
 
@@ -285,7 +285,6 @@ def calcular_cinetica_intrabanda(det, firstmjd_obj=None):
         if dias_al_pico > 0.02:
             tasa_b = amp_b / dias_al_pico
         else:
-            # Si el brillo máximo es el primer punto, evaluar pendiente real sobre la línea base disponible
             tasa_b = amp_b / max(dt_total, 0.25)
 
         # Tasa reciente intrabanda (ventana de 30 días cuando el objeto tiene historial largo)
@@ -895,10 +894,10 @@ def registrar_evento_tns_en_catalogo(
 ):
     """
     Registra una confirmación oficial IAU/TNS:
-      - Descarga fotometría ALeRCE si existe para graficar la curva de luz.
-      - Asigna como fecha de catálogo (mjd_deteccion) la fecha de actualización
-        oficial en TNS (fecha_mod), preservando la fecha de descubrimiento y la
-        última detección fotométrica dentro de alertas/FICHA_{oid}.json.
+    - Descarga fotometría ALeRCE si existe para graficar la curva de luz.
+    - Asigna como fecha de catálogo (mjd_deteccion) la fecha de actualización
+      oficial en TNS (fecha_mod), preservando la fecha de descubrimiento y la
+      última detección fotométrica dentro de alertas/FICHA_{oid}.json.
     """
     prefijo_limpio = str(prefijo or "").strip()
     if not prefijo_limpio:
@@ -1357,7 +1356,7 @@ def consultar_tns_sur(client, catalogo_dict):
 
 
 def main():
-    print("=== INICIANDO CAZADOR MULTIPROPÓSITO (27.0 - 4 COMPUERTAS FÍSICAS, INTRABANDA REAL Y FICHA JSON) ===")
+    print("=== INICIANDO CAZADOR MULTIPROPÓSITO (28.0 - 4 COMPUERTAS FÍSICAS, INTRABANDA REAL, CURACIÓN SDSS Y FICHA JSON) ===")
     client = Alerce()
     mjd_reciente = obtener_mjd_rastreo()
     mjd_inicio_patrullaje = round(Time(datetime.now(timezone.utc)).mjd, 4)
@@ -1695,6 +1694,24 @@ def main():
                                 mjd_alerta_actual,
                                 extra_datos_hunter=extra_datos_laboratorio,
                             )
+
+                            # Sincronizar categoría y detalle si el laboratorio aplicó curación espectroscópica SDSS
+                            if isinstance(ficha_generada, dict):
+                                reclas_sdss = ficha_generada.get("reclasificacion_sdss") or {}
+                                if reclas_sdss.get("aplicada"):
+                                    tipo_previo_sdss = tipo_evento_final
+                                    tipo_evento_final = str(
+                                        ficha_generada.get("categoria_final") or tipo_evento_final
+                                    ).lower().strip()
+                                    analisis_magallanes = (
+                                        ficha_generada.get("clasificacion_detalle") or analisis_magallanes
+                                    )
+                                    registrar_log(
+                                        f"      [★] CURACIÓN ESPECTROSCÓPICA SDSS: {oid_para_laboratorio} | "
+                                        f"{tipo_previo_sdss.upper()} -> {tipo_evento_final.upper()} "
+                                        f"({reclas_sdss.get('motivo') or ''})",
+                                        log_file,
+                                    )
 
                             # Opción A: VIP exclusivamente cuando es Flare con exoplanetas confirmados
                             vip_final = bool(
