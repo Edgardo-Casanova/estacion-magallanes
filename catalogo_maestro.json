@@ -68300,13 +68300,13 @@
     },
     {
         "oid": "171141216326909962",
-        "ra": 36.395303808052766,
-        "dec": -6.2076192346075585,
+        "ra": 36.39530394614979,
+        "dec": -6.207618895168033,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61375.11280576896,
+        "mjd_deteccion": 61376.10630923338,
         "img_url": "data/curva_luz_171141216326909962.png"
     },
     {
@@ -68905,13 +68905,13 @@
     },
     {
         "oid": "170666303735464004",
-        "ra": 34.88792321051617,
-        "dec": -4.488092428864878,
+        "ra": 34.88792270554446,
+        "dec": -4.488092798240962,
         "tipo": "supernova",
         "survey": "LSST",
         "analisis": "Candidata (Esperando confirmación TNS)",
         "vip": false,
-        "mjd_deteccion": 61375.11292073365,
+        "mjd_deteccion": 61376.10659250803,
         "img_url": "data/curva_luz_170666303735464004.png"
     },
     {
@@ -77661,13 +77661,13 @@
     },
     {
         "oid": "170666303786319881",
-        "ra": 35.42358069200758,
-        "dec": -5.689951058771521,
-        "tipo": "blazar",
+        "ra": 35.423579125834536,
+        "dec": -5.689954120265067,
+        "tipo": "agn",
         "survey": "LSST",
-        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61372.11476717067,
+        "mjd_deteccion": 61376.10634875699,
         "img_url": "data/curva_luz_170666303786319881.png"
     },
     {
@@ -111893,13 +111893,13 @@
     },
     {
         "oid": "171145624810422346",
-        "ra": 36.78726852230371,
-        "dec": -4.546416308704157,
+        "ra": 36.787268839882216,
+        "dec": -4.546415997328464,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61375.112939184524,
+        "mjd_deteccion": 61376.10641007255,
         "img_url": "data/curva_luz_171145624810422346.png"
     },
     {
@@ -119032,13 +119032,13 @@
     },
     {
         "oid": "171145626161512601",
-        "ra": 34.78752267545934,
-        "dec": -4.168605855924107,
+        "ra": 34.787456082600634,
+        "dec": -4.168612212611529,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61358.14118600861,
+        "mjd_deteccion": 61376.10636367936,
         "img_url": "data/curva_luz_171145626161512601.png"
     },
     {
@@ -119230,13 +119230,13 @@
     },
     {
         "oid": "171141216013385817",
-        "ra": 35.11298225139013,
-        "dec": -4.9926106150183776,
-        "tipo": "agn",
+        "ra": 35.11298556592518,
+        "dec": -4.9926083574277484,
+        "tipo": "blazar",
         "survey": "LSST",
-        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61372.11483012591,
+        "mjd_deteccion": 61376.10646337352,
         "img_url": "data/curva_luz_171141216013385817.png"
     },
     {
@@ -124554,13 +124554,13 @@
     },
     {
         "oid": "170666303750144033",
-        "ra": 36.53237056989368,
-        "dec": -4.311992872352655,
+        "ra": 36.532370409133634,
+        "dec": -4.3119930819171985,
         "tipo": "supernova",
         "survey": "LSST",
         "analisis": "Candidata (Esperando confirmación TNS)",
         "vip": false,
-        "mjd_deteccion": 61375.112797879585,
+        "mjd_deteccion": 61376.106509763005,
         "img_url": "data/curva_luz_170666303750144033.png"
     },
     {
@@ -138271,13 +138271,13 @@
     },
     {
         "oid": "170666303741755437",
-        "ra": 35.68505286639369,
-        "dec": -4.563071105915448,
+        "ra": 35.685052510227415,
+        "dec": -4.563071411994128,
         "tipo": "nova",
         "survey": "LSST",
         "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
         "vip": false,
-        "mjd_deteccion": 61375.11279209783,
+        "mjd_deteccion": 61376.10651798242,
         "img_url": "data/curva_luz_170666303741755437.png"
     },
     {
@@ -145143,5 +145143,27 @@
         "vip": false,
         "mjd_deteccion": 61376.466631944444,
         "img_url": "data/curva_luz_SN_2026aknj.png"
+    },
+    {
+        "oid": "171141216181158015",
+        "ra": 37.0527840524511,
+        "dec": -4.954130809025931,
+        "tipo": "agn",
+        "survey": "LSST",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "mjd_deteccion": 61376.106246416864,
+        "img_url": "data/curva_luz_171141216181158015.png"
+    },
+    {
+        "oid": "SN 2026oao",
+        "ra": 187.5770124,
+        "dec": 47.2092218,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN IIn",
+        "vip": false,
+        "mjd_deteccion": 61376.53028935185,
+        "img_url": "data/curva_luz_SN_2026oao.png"
     }
 ]
