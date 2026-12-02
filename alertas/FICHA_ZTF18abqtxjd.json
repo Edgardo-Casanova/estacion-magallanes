@@ -3,8 +3,8 @@
   "oid": "ZTF18abqtxjd",
   "red_origen": "ZTF",
   "red_descubrimiento": null,
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "flare",
+  "clasificacion_detalle": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 27.868793,
@@ -20,7 +20,7 @@
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.978,
-    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como STAR (A0) (z=-0.00073, ZWARNING=0, sep=0.28\", 6 líneas detectadas)"
   },
   "cinetica": {
     "n_detecciones_reales": null,
@@ -38,10 +38,10 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J015121.81+011459.8",
+    "galaxia_anfitriona": "No aplica (rama estelar)",
     "separacion_galaxia_arcsec": null,
-    "redshift": -0.00073,
-    "fuente_redshift": "Archivo histórico",
+    "redshift": null,
+    "fuente_redshift": null,
     "distancia_hubble_mpc": null,
     "distancia_hubble_mly": null
   },
@@ -136,5 +136,14 @@
     ],
     "nota": "Espectro de archivo SDSS (STAR): 6 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
     "ruta_grafico": "data/quimica_halfa_ZTF18abqtxjd.png"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": true,
+    "categoria_previa": "agn",
+    "categoria_nueva": "flare",
+    "analisis_previo": "AGN / Cuásar (Acreción térmica - Lenta)",
+    "regla_previa": "AGN / Cuásar (Acreción térmica - Lenta)",
+    "motivo": "SDSS STAR (A0), z=-0.00073, sep=0.28\", 6 líneas",
+    "fecha_saneamiento_utc": "2026-12-02 15:34:38 UTC"
   }
 }

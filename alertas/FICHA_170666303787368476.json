@@ -2,8 +2,8 @@
   "version_ficha": "2.0",
   "oid": "170666303787368476",
   "red_origen": "LSST",
-  "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Reclasificado por espectroscopía SDSS)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 35.962903,
@@ -19,7 +19,7 @@
   "clasificacion_ia": {
     "clase_alerce": "VS",
     "probabilidad": 0.8329,
-    "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
+    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como QSO (BROADLINE) (z=1.3452, ZWARNING=0, sep=0.05\", 3 líneas detectadas)"
   },
   "cinetica": {
     "n_detecciones_reales": 31,
@@ -111,5 +111,14 @@
     ],
     "nota": "Espectro de archivo SDSS (QSO): 3 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
     "ruta_grafico": "data/quimica_halfa_170666303787368476.png"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": true,
+    "categoria_previa": "supernova",
+    "categoria_nueva": "agn",
+    "analisis_previo": "Candidata (Esperando confirmación TNS)",
+    "regla_previa": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)",
+    "motivo": "SDSS QSO (BROADLINE), z=1.3452, sep=0.05\", 3 líneas",
+    "fecha_saneamiento_utc": "2026-12-02 15:34:38 UTC"
   }
 }

@@ -3,8 +3,8 @@
   "oid": "ZTF18aazwtkh",
   "red_origen": "ZTF",
   "red_descubrimiento": null,
-  "categoria_final": "nova",
-  "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Reclasificado por espectroscopía SDSS)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 143.862952,
@@ -20,7 +20,7 @@
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
     "probabilidad": 0.967,
-    "regla_aplicada": "Variable Cataclísmica / Nova (Erupción activa)"
+    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como QSO (BROADLINE) (z=0.1221, ZWARNING=0, sep=0.42\", 5 líneas detectadas)"
   },
   "cinetica": {
     "n_detecciones_reales": null,
@@ -40,18 +40,18 @@
   "entorno_cosmologico": {
     "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "redshift": 0.1221,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 501.43 y 543.10 Mpc",
+    "distancia_hubble_mly": "1635.46 a 1771.34 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
     "contraparte_catalogo": null,
-    "tiene_exoplanetas": false,
+    "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Datos insuficientes para evaluación térmica SED."
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
@@ -111,5 +111,14 @@
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
     "ruta_grafico": "data/quimica_halfa_ZTF18aazwtkh.png"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": true,
+    "categoria_previa": "nova",
+    "categoria_nueva": "agn",
+    "analisis_previo": "Variable Cataclísmica / Nova (Erupción activa)",
+    "regla_previa": "Variable Cataclísmica / Nova (Erupción activa)",
+    "motivo": "SDSS QSO (BROADLINE), z=0.1221, sep=0.42\", 5 líneas",
+    "fecha_saneamiento_utc": "2026-12-02 15:34:38 UTC"
   }
 }
