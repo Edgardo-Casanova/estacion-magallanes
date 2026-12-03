@@ -4,18 +4,18 @@
   "red_origen": "TNS_GLOBAL",
   "red_descubrimiento": "No reportada",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "SN Ib/c",
+  "clasificacion_detalle": "SN Ib",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 180.512325,
-    "dec_deg": 29.844708
+    "ra_deg": 180.512294,
+    "dec_deg": 29.844743
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 01:54:59 UTC",
-    "descubrimiento_utc": null,
-    "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61339.537199100014,
-    "mjd_catalogo": 61339.537199100014
+    "emision_ficha_utc": "2026-12-03 03:30:33 UTC",
+    "descubrimiento_utc": "2026-10-18 20:55:20.928 UTC",
+    "actualizacion_tns_utc": "2026-12-03 02:57:01 UTC",
+    "mjd_ultima_fotometria": 61356.54136569984,
+    "mjd_catalogo": 61377.122928240744
   },
   "clasificacion_ia": {
     "clase_alerce": null,
@@ -23,14 +23,14 @@
     "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
   },
   "cinetica": {
-    "n_detecciones_reales": null,
+    "n_detecciones_reales": 17,
     "banda_evaluada": null,
     "edad_historica_dias": null,
     "salto_magnitud": null,
     "tasa_historica_mag_dia": null,
     "tasa_reciente_mag_dia": null,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 16.07
   },
   "escudo_tns": {
     "interceptado": false,
