@@ -2,7 +2,6 @@
   "version_ficha": "2.0",
   "oid": "ZTF19aalzczm",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "agn",
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
@@ -11,26 +10,34 @@
     "dec_deg": -0.887091
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:10:31 UTC",
+    "emision_ficha_utc": "2026-12-05 17:15:22 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61362.5567,
-    "mjd_catalogo": 61362.55674770009
+    "mjd_ultima_fotometria": 61379.555138899945,
+    "mjd_catalogo": 61379.555138899945
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.993,
-    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+    "probabilidad": 0.9933,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2815.2,
-    "salto_magnitud": 2.05,
-    "tasa_historica_mag_dia": 0.001,
-    "tasa_reciente_mag_dia": 0.016,
+    "n_detecciones_reales": 331,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 2832.24,
+    "salto_magnitud": 2.054,
+    "tasa_historica_mag_dia": 0.0009,
+    "tasa_reciente_mag_dia": 0.0157,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 18.1
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida (Intergaláctica / Muy lejana)",
-    "separacion_galaxia_arcsec": null,
-    "redshift": 1.33146,
-    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
-    "distancia_hubble_mpc": "Entre 5467.97 y 5922.28 Mpc",
-    "distancia_hubble_mly": "17834.11 a 19315.87 M Años luz"
+    "galaxia_anfitriona": "WISEA J125912.79-005313.6",
+    "separacion_galaxia_arcsec": 0.2,
+    "redshift": 1.33072,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 5464.95 y 5919.01 Mpc",
+    "distancia_hubble_mly": "17824.26 a 19305.21 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -51,66 +58,24 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.19,
-    "clase_sdss": "QSO",
-    "subclase_sdss": "BROADLINE",
-    "redshift_sdss": 1.33146,
-    "z_err_sdss": 0.00014,
-    "zwarning": 0,
-    "z_confiable": true,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "C IV",
-        "rest_wl": 1549.48,
-        "lam_obs": 3612.54,
-        "estado": "emision",
-        "snr": 39.65,
-        "ew_rest": null
-      },
-      {
-        "nombre": "C III]",
-        "rest_wl": 1908.73,
-        "lam_obs": 4450.12,
-        "estado": "emision",
-        "snr": 94.87,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg II",
-        "rest_wl": 2799.12,
-        "lam_obs": 6526.02,
-        "estado": "emision",
-        "snr": 97.27,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hγ",
-        "rest_wl": 4341.68,
-        "lam_obs": 10122.43,
-        "estado": "emision",
-        "snr": 14.65,
-        "ew_rest": null
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "[O II]",
-        "rest_wl": 3728.48,
-        "lam_obs": 8692.78,
-        "estado": "esperada",
-        "snr": 12.14,
-        "ew_rest": null
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (QSO): 4 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF19aalzczm.png"
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }

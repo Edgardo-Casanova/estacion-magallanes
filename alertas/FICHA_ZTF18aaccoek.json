@@ -1,0 +1,147 @@
+{
+  "version_ficha": "2.0",
+  "oid": "ZTF18aaccoek",
+  "red_origen": "ZTF",
+  "categoria_final": "flare",
+  "clasificacion_detalle": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 202.63224,
+    "dec_deg": 14.488899
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-05 16:44:55 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61379.55562500004,
+    "mjd_catalogo": 61379.55562500004
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.9948,
+    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como STAR (F5) (z=-0.00043, ZWARNING=0, sep=0.03\", 5 líneas detectadas)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": true,
+    "categoria_previa": "blazar",
+    "categoria_nueva": "flare",
+    "analisis_previo": "Blazar (Chorro relativista - Alta aceleración)",
+    "regla_previa": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)",
+    "motivo": "SDSS STAR (F5), z=-0.00043, sep=0.03\", 5 líneas"
+  },
+  "cinetica": {
+    "n_detecciones_reales": 356,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 3131.3,
+    "salto_magnitud": 2.509,
+    "tasa_historica_mag_dia": 0.0034,
+    "tasa_reciente_mag_dia": 0.1892,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 18.35
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "No aplica (rama estelar)",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": false,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.03,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "F5",
+    "redshift_sdss": -0.00043,
+    "z_err_sdss": 3e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": 2.71,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [
+      {
+        "nombre": "Ca II K",
+        "rest_wl": 3934.78,
+        "lam_obs": 3933.1,
+        "estado": "absorcion",
+        "snr": -4.7,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Ca II H",
+        "rest_wl": 3969.59,
+        "lam_obs": 3967.9,
+        "estado": "absorcion",
+        "snr": -12.9,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hδ",
+        "rest_wl": 4102.89,
+        "lam_obs": 4101.14,
+        "estado": "absorcion",
+        "snr": -10.12,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 4860.61,
+        "estado": "absorcion",
+        "snr": -8.77,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6561.81,
+        "estado": "absorcion",
+        "snr": -9.07,
+        "ew_rest": 2.71
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4339.83,
+        "estado": "esperada",
+        "snr": -8.89,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Mg b",
+        "rest_wl": 5176.7,
+        "lam_obs": 5174.5,
+        "estado": "esperada",
+        "snr": -1.14,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Na D",
+        "rest_wl": 5894.57,
+        "lam_obs": 5892.06,
+        "estado": "esperada",
+        "snr": -1.51,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (STAR): 5 línea(s) detectada(s), 3 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_ZTF18aaccoek.png"
+  }
+}

@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF18aaocvlu",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
-  "categoria_final": "flare",
-  "clasificacion_detalle": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 204.651876,
-    "dec_deg": 9.564563
+    "ra_deg": 204.651875,
+    "dec_deg": 9.564561
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:11:59 UTC",
+    "emision_ficha_utc": "2026-12-05 15:44:16 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61356.5554,
-    "mjd_catalogo": 61356.555428199936
+    "mjd_ultima_fotometria": 61379.55810189992,
+    "mjd_catalogo": 61379.55810189992
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.99,
-    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como STAR (A0) (z=+0.00012, ZWARNING=0, sep=0.13\", 5 líneas detectadas)"
+    "probabilidad": 0.9904,
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 3089.2,
-    "salto_magnitud": 3.49,
-    "tasa_historica_mag_dia": 0.012,
-    "tasa_reciente_mag_dia": 0.102,
-    "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "n_detecciones_reales": 1355,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 3112.25,
+    "salto_magnitud": 3.487,
+    "tasa_historica_mag_dia": 0.0119,
+    "tasa_reciente_mag_dia": 0.1023,
+    "decaimiento_rapido_detectado": true,
+    "mag_pico": 16.19
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "No aplica (rama estelar)",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J133836.48+093352.4",
+    "separacion_galaxia_arcsec": 0.45,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
@@ -51,99 +58,24 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.13,
-    "clase_sdss": "STAR",
-    "subclase_sdss": "A0",
-    "redshift_sdss": 0.00012,
-    "z_err_sdss": 2e-05,
-    "zwarning": 0,
-    "z_confiable": true,
-    "ew_halfa_rest": 2.55,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "Ca II H",
-        "rest_wl": 3969.59,
-        "lam_obs": 3970.08,
-        "estado": "absorcion",
-        "snr": -29.18,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hδ",
-        "rest_wl": 4102.89,
-        "lam_obs": 4103.39,
-        "estado": "absorcion",
-        "snr": -30.26,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hγ",
-        "rest_wl": 4341.68,
-        "lam_obs": 4342.21,
-        "estado": "absorcion",
-        "snr": -29.46,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hβ",
-        "rest_wl": 4862.68,
-        "lam_obs": 4863.27,
-        "estado": "absorcion",
-        "snr": -27.17,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hα",
-        "rest_wl": 6564.61,
-        "lam_obs": 6565.41,
-        "estado": "absorcion",
-        "snr": -20.39,
-        "ew_rest": 2.55
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "Ca II K",
-        "rest_wl": 3934.78,
-        "lam_obs": 3935.26,
-        "estado": "esperada",
-        "snr": -3.18,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg b",
-        "rest_wl": 5176.7,
-        "lam_obs": 5177.33,
-        "estado": "esperada",
-        "snr": -4.25,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Na D",
-        "rest_wl": 5894.57,
-        "lam_obs": 5895.29,
-        "estado": "esperada",
-        "snr": -3.29,
-        "ew_rest": null
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (STAR): 5 línea(s) detectada(s), 3 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF18aaocvlu.png"
-  },
-  "reclasificacion_sdss": {
-    "aplicada": true,
-    "categoria_previa": "blazar",
-    "categoria_nueva": "flare",
-    "analisis_previo": "Blazar (Chorro relativista - Alta aceleración)",
-    "regla_previa": "Blazar (Chorro relativista - Alta aceleración)",
-    "motivo": "SDSS STAR (A0), z=+0.00012, sep=0.13\", 5 líneas",
-    "fecha_saneamiento_utc": "2026-12-02 15:34:38 UTC"
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }

@@ -1,0 +1,81 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2018lvp",
+  "red_origen": "ZTF",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 212.018135,
+    "dec_deg": 16.727592
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-05 16:39:02 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61379.55609950004,
+    "mjd_catalogo": 61379.55609950004
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.9994,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 712,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 2907.02,
+    "salto_magnitud": 2.618,
+    "tasa_historica_mag_dia": 0.0025,
+    "tasa_reciente_mag_dia": 0.0185,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 17.8
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2018lvp",
+    "url_tns": "https://www.wis-tns.org/object/2018lvp"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J140804.35+164339.3",
+    "separacion_galaxia_arcsec": 0.02,
+    "redshift": 0.37427,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 1537.03 y 1664.73 Mpc",
+    "distancia_hubble_mly": "5013.11 a 5429.63 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
+  }
+}
