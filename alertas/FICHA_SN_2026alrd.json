@@ -1,0 +1,63 @@
+{
+  "version_ficha": "2.0",
+  "oid": "SN 2026alrd",
+  "red_origen": "TNS_GLOBAL",
+  "red_descubrimiento": "ATLAS",
+  "categoria_final": "supernova",
+  "clasificacion_detalle": "SN Ia-91T-like",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 162.237499,
+    "dec_deg": 23.200982
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-05 08:30:33 UTC",
+    "descubrimiento_utc": "2026-12-02 13:30:38.016 UTC",
+    "actualizacion_tns_utc": "2026-12-05 07:17:50 UTC",
+    "mjd_ultima_fotometria": 58425.484143500216,
+    "mjd_catalogo": 61379.30405092592
+  },
+  "clasificacion_ia": {
+    "clase_alerce": null,
+    "probabilidad": null,
+    "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
+  },
+  "cinetica": {
+    "n_detecciones_reales": 1,
+    "banda_evaluada": null,
+    "edad_historica_dias": null,
+    "salto_magnitud": null,
+    "tasa_historica_mag_dia": null,
+    "tasa_reciente_mag_dia": null,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 19.07
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": "SN 2026alrd",
+    "url_tns": "https://www.wis-tns.org/object/2026alrd"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "Ver registro TNS",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.06106,
+    "fuente_redshift": "TNS / IAU",
+    "distancia_hubble_mpc": "Entre 250.75 y 271.58 Mpc",
+    "distancia_hubble_mly": "817.84 a 885.79 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "fuente": "TNS / IAU",
+    "nota": "Clasificación espectroscópica confirmada en el Transient Name Server.",
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": []
+  }
+}

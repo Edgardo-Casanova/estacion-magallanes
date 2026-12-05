@@ -145627,5 +145627,27 @@
         "vip": false,
         "mjd_deteccion": 61379.18883100012,
         "img_url": "data/curva_luz_ZTF18acvcdir.png"
+    },
+    {
+        "oid": "SN 2026akvh",
+        "ra": 159.5876125,
+        "dec": 3.937805,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ia",
+        "vip": false,
+        "mjd_deteccion": 61379.302511574075,
+        "img_url": "data/curva_luz_SN_2026akvh.png"
+    },
+    {
+        "oid": "SN 2026alrd",
+        "ra": 162.237499091,
+        "dec": 23.2009818182,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ia-91T-like",
+        "vip": false,
+        "mjd_deteccion": 61379.30405092592,
+        "img_url": "data/curva_luz_SN_2026alrd.png"
     }
 ]
