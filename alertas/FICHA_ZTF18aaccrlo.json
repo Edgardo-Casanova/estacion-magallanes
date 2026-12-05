@@ -2,7 +2,6 @@
   "version_ficha": "2.0",
   "oid": "ZTF18aaccrlo",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "nova",
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
@@ -11,26 +10,34 @@
     "dec_deg": 17.399893
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:22:19 UTC",
+    "emision_ficha_utc": "2026-12-05 16:31:13 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61366.564,
-    "mjd_catalogo": 61366.56401620014
+    "mjd_ultima_fotometria": 61379.55609950004,
+    "mjd_catalogo": 61379.55609950004
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
-    "probabilidad": 0.989,
-    "regla_aplicada": "Variable Cataclísmica / Nova (Erupción activa)"
+    "probabilidad": 0.9886,
+    "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 3111.3,
-    "salto_magnitud": 4.47,
-    "tasa_historica_mag_dia": 0.041,
-    "tasa_reciente_mag_dia": 0.0,
+    "n_detecciones_reales": 673,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 3124.3,
+    "salto_magnitud": 4.474,
+    "tasa_historica_mag_dia": 0.0411,
+    "tasa_reciente_mag_dia": 0.0024,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 14.96
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
+    "galaxia_anfitriona": "No aplica (rama estelar)",
     "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
@@ -51,7 +58,7 @@
     "tiene_exoplanetas": false,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Datos insuficientes para evaluación térmica SED."
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
     "disponible": true,
