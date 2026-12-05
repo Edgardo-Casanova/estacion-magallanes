@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF19aapsgtb",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "blazar",
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 161.133319,
+    "ra_deg": 161.133321,
     "dec_deg": 11.018288
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 03:17:34 UTC",
+    "emision_ficha_utc": "2026-12-05 19:05:54 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61370.5081,
-    "mjd_catalogo": 61370.50810190011
+    "mjd_ultima_fotometria": 61379.57418979984,
+    "mjd_catalogo": 61379.57418979984
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.951,
-    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+    "probabilidad": 0.9509,
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2787.2,
-    "salto_magnitud": 2.37,
-    "tasa_historica_mag_dia": 0.001,
-    "tasa_reciente_mag_dia": 0.306,
+    "n_detecciones_reales": 462,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 2796.31,
+    "salto_magnitud": 2.371,
+    "tasa_historica_mag_dia": 0.0009,
+    "tasa_reciente_mag_dia": 0.3891,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.67
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J104424.78+110130.5",
+    "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
     "redshift": 0.16862,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
@@ -51,7 +58,7 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
