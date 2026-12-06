@@ -1,0 +1,147 @@
+{
+  "version_ficha": "2.0",
+  "oid": "170028510468899224",
+  "red_origen": "LSST",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 148.46328,
+    "dec_deg": 2.677899
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-06 08:48:10 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61380.289907424216,
+    "mjd_catalogo": 61380.289907424216
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "VS",
+    "probabilidad": 0.6601,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 57,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 290.11,
+    "salto_magnitud": 7.222,
+    "tasa_historica_mag_dia": 0.0249,
+    "tasa_reciente_mag_dia": 0.0,
+    "decaimiento_rapido_detectado": true,
+    "mag_pico": 21.15
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J095351.27+024040.8",
+    "separacion_galaxia_arcsec": 1.39,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 2.29,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "M5",
+    "redshift_sdss": 7e-05,
+    "z_err_sdss": 2e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": 0.65,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [
+      {
+        "nombre": "Mg b",
+        "rest_wl": 5176.7,
+        "lam_obs": 5177.04,
+        "estado": "absorcion",
+        "snr": -8.47,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Na D",
+        "rest_wl": 5894.57,
+        "lam_obs": 5894.96,
+        "estado": "absorcion",
+        "snr": -4.11,
+        "ew_rest": null
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Ca II K",
+        "rest_wl": 3934.78,
+        "lam_obs": 3935.04,
+        "estado": "esperada",
+        "snr": -0.87,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Ca II H",
+        "rest_wl": 3969.59,
+        "lam_obs": 3969.85,
+        "estado": "esperada",
+        "snr": -0.36,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hδ",
+        "rest_wl": 4102.89,
+        "lam_obs": 4103.16,
+        "estado": "esperada",
+        "snr": -0.26,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4341.97,
+        "estado": "esperada",
+        "snr": -0.64,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 4863.0,
+        "estado": "esperada",
+        "snr": -4.81,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6565.04,
+        "estado": "esperada",
+        "snr": -2.15,
+        "ew_rest": 0.65
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (STAR): 2 línea(s) detectada(s), 6 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_170028510468899224.png"
+  }
+}
