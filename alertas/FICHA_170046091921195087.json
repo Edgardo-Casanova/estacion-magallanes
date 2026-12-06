@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "170046091921195087",
   "red_origen": "LSST",
-  "red_descubrimiento": null,
   "categoria_final": "flare",
   "clasificacion_detalle": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 148.947919,
+    "ra_deg": 148.947918,
     "dec_deg": 2.870261
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:01:53 UTC",
+    "emision_ficha_utc": "2026-12-06 08:11:49 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61355.3376,
-    "mjd_catalogo": 61355.33759162058
+    "mjd_ultima_fotometria": 61380.29364793071,
+    "mjd_catalogo": 61380.29364793071
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.946,
+    "probabilidad": 0.9459,
     "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como STAR (A0) (z=+0.00087, ZWARNING=0, sep=0.10\", 5 líneas detectadas)"
   },
+  "reclasificacion_sdss": {
+    "aplicada": true,
+    "categoria_previa": "agn",
+    "categoria_nueva": "flare",
+    "analisis_previo": "AGN / Cuásar (Acreción térmica - Lenta)",
+    "regla_previa": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)",
+    "motivo": "SDSS STAR (A0), z=+0.00087, sep=0.10\", 5 líneas"
+  },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 261.2,
-    "salto_magnitud": 3.06,
-    "tasa_historica_mag_dia": 0.683,
-    "tasa_reciente_mag_dia": 122.878,
+    "n_detecciones_reales": 76,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 286.16,
+    "salto_magnitud": 3.119,
+    "tasa_historica_mag_dia": 0.0112,
+    "tasa_reciente_mag_dia": 0.0448,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 19.51
   },
   "escudo_tns": {
     "interceptado": false,
@@ -48,10 +55,10 @@
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
     "contraparte_catalogo": null,
-    "tiene_exoplanetas": null,
+    "tiene_exoplanetas": false,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
     "disponible": true,
@@ -136,14 +143,5 @@
     ],
     "nota": "Espectro de archivo SDSS (STAR): 5 línea(s) detectada(s), 3 referencia(s) esperada(s) sin señal clara.",
     "ruta_grafico": "data/quimica_halfa_170046091921195087.png"
-  },
-  "reclasificacion_sdss": {
-    "aplicada": true,
-    "categoria_previa": "blazar",
-    "categoria_nueva": "flare",
-    "analisis_previo": "Blazar (Chorro relativista - Alta aceleración)",
-    "regla_previa": "Blazar (Chorro relativista - Alta aceleración)",
-    "motivo": "SDSS STAR (A0), z=+0.00087, sep=0.10\", 5 líneas",
-    "fecha_saneamiento_utc": "2026-12-02 15:34:38 UTC"
   }
 }
