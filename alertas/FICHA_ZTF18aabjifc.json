@@ -2,7 +2,6 @@
   "version_ficha": "2.0",
   "oid": "ZTF18aabjifc",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "nova",
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
@@ -11,26 +10,34 @@
     "dec_deg": 5.44916
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 03:26:00 UTC",
+    "emision_ficha_utc": "2026-12-06 13:37:57 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61320.5263,
-    "mjd_catalogo": 61320.52629629988
+    "mjd_ultima_fotometria": 61380.45835650014,
+    "mjd_catalogo": 61380.45835650014
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
     "probabilidad": 1.0,
-    "regla_aplicada": "Variable Cataclísmica / Nova (Erupción activa)"
+    "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2859.0,
+    "n_detecciones_reales": 447,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 2918.98,
     "salto_magnitud": 5.09,
-    "tasa_historica_mag_dia": 0.01,
-    "tasa_reciente_mag_dia": 0.628,
+    "tasa_historica_mag_dia": 0.0097,
+    "tasa_reciente_mag_dia": 0.4403,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 15.41
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
+    "galaxia_anfitriona": "No aplica (rama estelar)",
     "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
@@ -46,12 +53,12 @@
     "distancia_hubble_mly": null
   },
   "entorno_estelar": {
-    "distancia_estelar": "~5430.5 Años Luz",
+    "distancia_estelar": "Desconocida",
     "contraparte_catalogo": null,
     "tiene_exoplanetas": false,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Datos insuficientes para evaluación térmica SED."
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
     "disponible": true,
