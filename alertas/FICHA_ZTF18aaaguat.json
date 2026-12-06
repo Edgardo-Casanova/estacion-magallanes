@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF18aaaguat",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "nova",
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 133.838228,
-    "dec_deg": 11.3042
+    "ra_deg": 133.838233,
+    "dec_deg": 11.304207
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 03:21:03 UTC",
+    "emision_ficha_utc": "2026-12-06 13:45:46 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61315.5252,
-    "mjd_catalogo": 61315.52520829998
+    "mjd_ultima_fotometria": 61380.457893500105,
+    "mjd_catalogo": 61380.457893500105
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
-    "probabilidad": 1.0,
-    "regla_aplicada": "Variable Cataclísmica / Nova (Erupción activa)"
+    "probabilidad": 0.9999,
+    "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2888.0,
+    "n_detecciones_reales": 681,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 2952.98,
     "salto_magnitud": 7.85,
-    "tasa_historica_mag_dia": 0.024,
+    "tasa_historica_mag_dia": 0.0244,
     "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 13.19
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
+    "galaxia_anfitriona": "No aplica (rama estelar)",
     "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
@@ -46,18 +53,18 @@
     "distancia_hubble_mly": null
   },
   "entorno_estelar": {
-    "distancia_estelar": "~1818.6 Años Luz",
+    "distancia_estelar": "Desconocida",
     "contraparte_catalogo": null,
     "tiene_exoplanetas": false,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Datos insuficientes para evaluación térmica SED."
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.21,
+    "separacion_arcsec": 0.18,
     "clase_sdss": "STAR",
     "subclase_sdss": "A6IV (28527)",
     "redshift_sdss": 0.00039,
