@@ -10,11 +10,11 @@
     "dec_deg": 17.159508
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 14:13:50 UTC",
+    "emision_ficha_utc": "2026-12-06 14:37:19 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.49192130007,
-    "mjd_catalogo": 61379.49192130007
+    "mjd_ultima_fotometria": 61380.49239580007,
+    "mjd_catalogo": 61380.49239580007
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 360,
+    "n_detecciones_reales": 363,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2550.93,
+    "edad_historica_dias": 2551.93,
     "salto_magnitud": 2.308,
     "tasa_historica_mag_dia": 0.0033,
-    "tasa_reciente_mag_dia": 0.0005,
+    "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.14
   },
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J110050.99+170934.2",
-    "separacion_galaxia_arcsec": 0.05,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": 0.34775,
-    "fuente_redshift": "NASA NED",
-    "distancia_hubble_mpc": "Entre 1428.13 y 1546.79 Mpc",
-    "distancia_hubble_mly": "4657.94 a 5044.95 M Años luz"
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 1428.12 y 1546.78 Mpc",
+    "distancia_hubble_mly": "4657.90 a 5044.91 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,21 +61,62 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
-    "z_confiable": false,
-    "ew_halfa_rest": null,
-    "emision_halfa_activa": false,
-    "lineas_detectadas": [],
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.08,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "BROADLINE",
+    "redshift_sdss": 0.34775,
+    "z_err_sdss": 2e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": -175.89,
+    "emision_halfa_activa": true,
+    "lineas_detectadas": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 5025.07,
+        "estado": "emision",
+        "snr": 6.42,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 5851.51,
+        "estado": "emision",
+        "snr": 29.24,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 6553.69,
+        "estado": "emision",
+        "snr": 68.55,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O III]",
+        "rest_wl": 5008.24,
+        "lam_obs": 6749.87,
+        "estado": "emision",
+        "snr": 79.82,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 8847.47,
+        "estado": "emision",
+        "snr": 81.5,
+        "ew_rest": -175.89
+      }
+    ],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_ZTF20aaaymrr.png"
   }
 }
