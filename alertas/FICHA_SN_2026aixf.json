@@ -2,46 +2,53 @@
   "version_ficha": "2.0",
   "oid": "SN 2026aixf",
   "red_origen": "TNS_GLOBAL",
-  "red_descubrimiento": "ZTF",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "SN Ia",
+  "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 113.62917,
-    "dec_deg": 10.109775
+    "ra_deg": 113.629206,
+    "dec_deg": 10.109705
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 01:55:01 UTC",
-    "descubrimiento_utc": "2026-10-20 12:22:13.998 UTC",
-    "actualizacion_tns_utc": "2026-11-18 10:32:10 UTC",
-    "mjd_ultima_fotometria": 61370.4426851999,
-    "mjd_catalogo": 61362.43900462963
+    "emision_ficha_utc": "2026-12-06 12:38:31 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61380.419178199954,
+    "mjd_catalogo": 61380.419178199954
   },
   "clasificacion_ia": {
-    "clase_alerce": null,
-    "probabilidad": null,
-    "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
+    "clase_alerce": "SNIa",
+    "probabilidad": 1.0,
+    "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": null,
-    "salto_magnitud": null,
-    "tasa_historica_mag_dia": null,
-    "tasa_reciente_mag_dia": null,
+    "n_detecciones_reales": 16,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 27.92,
+    "salto_magnitud": 1.613,
+    "tasa_historica_mag_dia": 0.116,
+    "tasa_reciente_mag_dia": 0.116,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 18.13
   },
   "escudo_tns": {
-    "interceptado": false,
+    "interceptado": true,
     "nombre_oficial": "SN 2026aixf",
     "url_tns": "https://www.wis-tns.org/object/2026aixf"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Ver registro TNS",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J073430.98+100634.2",
+    "separacion_galaxia_arcsec": 0.81,
     "redshift": 0.06518,
-    "fuente_redshift": "TNS / IAU",
+    "fuente_redshift": "NASA NED",
     "distancia_hubble_mpc": "Entre 267.69 y 289.93 Mpc",
     "distancia_hubble_mly": "873.09 a 945.63 M Años luz"
   },
@@ -51,13 +58,24 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "No aplica"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": false,
-    "fuente": "TNS / IAU",
-    "nota": "Clasificación espectroscópica confirmada en el Transient Name Server.",
+    "estado_consulta": "sin_espectro",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
     "lineas_detectadas": [],
-    "lineas_esperadas_sin_senal": []
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
+    "ruta_grafico": null
   }
 }
