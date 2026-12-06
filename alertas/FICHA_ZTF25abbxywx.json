@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF25abbxywx",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "agn",
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 348.788814,
-    "dec_deg": 0.17406
+    "ra_deg": 348.78881,
+    "dec_deg": 0.174058
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 03:49:49 UTC",
+    "emision_ficha_utc": "2026-12-06 03:53:22 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61369.1771,
-    "mjd_catalogo": 61369.17709490005
+    "mjd_ultima_fotometria": 61380.106597200036,
+    "mjd_catalogo": 61380.106597200036
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
-    "probabilidad": 0.981,
-    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+    "probabilidad": 0.98,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 522.8,
-    "salto_magnitud": 0.99,
-    "tasa_historica_mag_dia": 0.02,
-    "tasa_reciente_mag_dia": 0.0,
+    "n_detecciones_reales": 255,
+    "banda_evaluada": "i",
+    "edad_historica_dias": 533.68,
+    "salto_magnitud": 1.45,
+    "tasa_historica_mag_dia": 0.033,
+    "tasa_reciente_mag_dia": 0.0137,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 18.08
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "SDSS J231501.73+001023.9",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J231509.35+001026.2",
+    "separacion_galaxia_arcsec": 0.69,
     "redshift": 0.84584,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 3473.65 y 3762.26 Mpc",
@@ -51,13 +58,13 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.55,
+    "separacion_arcsec": 0.56,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 0.84584,

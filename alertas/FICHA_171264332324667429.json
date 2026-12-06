@@ -3,28 +3,36 @@
   "oid": "171264332324667429",
   "red_origen": "LSST",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata temprana LSST (Reclasificada tras saneamiento físico)",
+  "clasificacion_detalle": "Candidata temprana LSST (Ascenso extragaláctico profundo)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 9.917659,
-    "dec_deg": -44.048864
+    "ra_deg": 9.917656,
+    "dec_deg": -44.048868
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 02:11:45 UTC",
+    "emision_ficha_utc": "2026-12-06 04:45:47 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61372.06221168673,
-    "mjd_catalogo": 61372.06221168673
+    "mjd_ultima_fotometria": 61380.140615504046,
+    "mjd_catalogo": 61380.140615504046
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
-    "probabilidad": 0.98,
-    "regla_aplicada": "Saneamiento histórico (Compuertas 2-4: sin contraparte estelar SIMBAD/Gaia)"
+    "probabilidad": 0.9795,
+    "regla_aplicada": "Compuerta 4: Régimen profundo LSST (m > 21) sin contraparte estelar"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 20,
+    "n_detecciones_reales": 24,
     "banda_evaluada": "i",
-    "edad_historica_dias": 3.8,
+    "edad_historica_dias": 8.89,
     "salto_magnitud": 0.522,
     "tasa_historica_mag_dia": 0.2019,
     "tasa_reciente_mag_dia": 0.2019,
@@ -37,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J003940.22-440255.9",
-    "separacion_galaxia_arcsec": 0.1,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
@@ -54,6 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
+    "estado_consulta": "fuera_cobertura",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
