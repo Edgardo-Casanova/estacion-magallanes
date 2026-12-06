@@ -1,0 +1,81 @@
+{
+  "version_ficha": "2.0",
+  "oid": "313853533166764185",
+  "red_origen": "LSST",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 150.217958,
+    "dec_deg": 0.855989
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-06 10:25:59 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61380.32708864287,
+    "mjd_catalogo": 61380.32708864287
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "VS",
+    "probabilidad": 0.6265,
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 428,
+    "banda_evaluada": "u",
+    "edad_historica_dias": 356.01,
+    "salto_magnitud": 2.017,
+    "tasa_historica_mag_dia": 0.0068,
+    "tasa_reciente_mag_dia": 0.0507,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 22.16
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J100052.30+005121.5",
+    "separacion_galaxia_arcsec": 0.05,
+    "redshift": 1.94637,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 7993.25 y 8657.37 Mpc",
+    "distancia_hubble_mly": "26070.46 a 28236.55 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "estado_consulta": "sin_espectro",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
+    "ruta_grafico": null
+  }
+}
