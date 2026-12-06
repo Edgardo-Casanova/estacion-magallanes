@@ -3,31 +3,39 @@
   "oid": "171202835224461504",
   "red_origen": "LSST",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata temprana LSST (Reclasificada tras saneamiento físico)",
+  "clasificacion_detalle": "Candidata temprana LSST (Ascenso extragaláctico profundo)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 150.297461,
-    "dec_deg": 3.846984
+    "ra_deg": 150.297436,
+    "dec_deg": 3.84697
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 02:07:28 UTC",
+    "emision_ficha_utc": "2026-12-06 10:03:24 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61357.33615773759,
-    "mjd_catalogo": 61357.33615773759
+    "mjd_ultima_fotometria": 61380.32990995287,
+    "mjd_catalogo": 61380.32990995287
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
-    "probabilidad": 0.823,
-    "regla_aplicada": "Saneamiento histórico (Compuertas 2-4: sin contraparte estelar SIMBAD/Gaia)"
+    "probabilidad": 0.8225,
+    "regla_aplicada": "Compuerta 4: Régimen profundo LSST (m > 21) sin contraparte estelar"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1,
-    "banda_evaluada": null,
-    "edad_historica_dias": 0.0,
-    "salto_magnitud": null,
-    "tasa_historica_mag_dia": null,
-    "tasa_reciente_mag_dia": null,
+    "n_detecciones_reales": 14,
+    "banda_evaluada": "i",
+    "edad_historica_dias": 23.0,
+    "salto_magnitud": 1.142,
+    "tasa_historica_mag_dia": 0.0497,
+    "tasa_reciente_mag_dia": 0.0497,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 21.88
   },
@@ -37,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J100111.17+035047.4",
-    "separacion_galaxia_arcsec": 3.64,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
@@ -54,6 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
+    "estado_consulta": "sin_espectro",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -66,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error de consulta SDSS: Number of header columns (1) inconsistent with data columns in data line 9",
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
     "ruta_grafico": null
   }
 }
