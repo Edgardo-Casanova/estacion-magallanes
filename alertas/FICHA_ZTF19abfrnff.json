@@ -10,15 +10,15 @@
     "dec_deg": 14.537453
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 05:21:46 UTC",
+    "emision_ficha_utc": "2026-12-07 02:35:54 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.15371529991,
-    "mjd_catalogo": 61379.15371529991
+    "mjd_ultima_fotometria": 61381.08915509982,
+    "mjd_catalogo": 61381.08915509982
   },
   "clasificacion_ia": {
     "clase_alerce": "Blazar",
-    "probabilidad": 0.9965,
+    "probabilidad": 0.9967,
     "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 453,
+    "n_detecciones_reales": 457,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2706.73,
+    "edad_historica_dias": 2708.66,
     "salto_magnitud": 2.4,
     "tasa_historica_mag_dia": 0.0009,
-    "tasa_reciente_mag_dia": 0.0365,
+    "tasa_reciente_mag_dia": 0.0429,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.79
   },
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "WISEA J233453.83+143214.8",
+    "separacion_galaxia_arcsec": 0.11,
+    "redshift": 0.00378,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 15.50 y 16.79 Mpc",
+    "distancia_hubble_mly": "50.56 a 54.77 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,21 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.15,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "B9",
+    "redshift_sdss": 0.00377,
+    "z_err_sdss": 0.0002,
+    "zwarning": 12,
     "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "nota": "Espectro de archivo SDSS con ZWARNING=12: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "data/quimica_halfa_ZTF19abfrnff.png"
   }
 }
