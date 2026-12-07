@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF18accptjn",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 333.071315,
-    "dec_deg": 3.844577
+    "dec_deg": 3.844576
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 02:55:31 UTC",
+    "emision_ficha_utc": "2026-12-07 03:34:04 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61351.1632,
-    "mjd_catalogo": 61351.16321759997
+    "mjd_ultima_fotometria": 61381.11089120014,
+    "mjd_catalogo": 61381.11089120014
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.995,
-    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+    "probabilidad": 0.9953,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2950.9,
-    "salto_magnitud": 2.48,
-    "tasa_historica_mag_dia": 0.004,
-    "tasa_reciente_mag_dia": 0.127,
+    "n_detecciones_reales": 944,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 2980.86,
+    "salto_magnitud": 2.476,
+    "tasa_historica_mag_dia": 0.0039,
+    "tasa_reciente_mag_dia": 0.0076,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.73
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida (Intergaláctica / Muy lejana)",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "[LAA2023] J2212+0350 BG1",
+    "separacion_galaxia_arcsec": 0.1,
     "redshift": 0.21422,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 879.75 y 952.84 Mpc",
@@ -51,7 +58,7 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
