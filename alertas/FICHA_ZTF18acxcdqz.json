@@ -2,7 +2,6 @@
   "version_ficha": "2.0",
   "oid": "ZTF18acxcdqz",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "blazar",
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
@@ -11,26 +10,34 @@
     "dec_deg": 5.652279
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 03:32:50 UTC",
+    "emision_ficha_utc": "2026-12-07 16:04:55 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61370.5695,
-    "mjd_catalogo": 61370.56945599988
+    "mjd_ultima_fotometria": 61381.50806709984,
+    "mjd_catalogo": 61381.50806709984
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
-    "probabilidad": 0.909,
-    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+    "probabilidad": 0.9163,
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2903.0,
-    "salto_magnitud": 1.42,
-    "tasa_historica_mag_dia": 0.001,
-    "tasa_reciente_mag_dia": 0.106,
+    "n_detecciones_reales": 349,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 2913.96,
+    "salto_magnitud": 1.425,
+    "tasa_historica_mag_dia": 0.0007,
+    "tasa_reciente_mag_dia": 0.1063,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.87
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J112059.66+053910.8",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J112107.65+053908.4",
+    "separacion_galaxia_arcsec": 0.37,
     "redshift": 0.80509,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 3306.30 y 3581.01 Mpc",
@@ -51,7 +58,7 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
