@@ -6,19 +6,19 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 138.03686,
-    "dec_deg": 6.895512
+    "ra_deg": 138.036857,
+    "dec_deg": 6.895513
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 13:35:19 UTC",
+    "emision_ficha_utc": "2026-12-08 15:17:03 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.45835650014,
-    "mjd_catalogo": 61380.45835650014
+    "mjd_ultima_fotometria": 61382.52689810004,
+    "mjd_catalogo": 61382.52689810004
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
-    "probabilidad": 0.9891,
+    "probabilidad": 0.9824,
     "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 290,
+    "n_detecciones_reales": 295,
     "banda_evaluada": "r",
-    "edad_historica_dias": 1503.95,
+    "edad_historica_dias": 1506.02,
     "salto_magnitud": 1.356,
     "tasa_historica_mag_dia": 0.0012,
     "tasa_reciente_mag_dia": 0.0,
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.39,
+    "separacion_arcsec": 0.38,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 1.45852,

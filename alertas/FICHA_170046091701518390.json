@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "170046091701518390",
   "red_origen": "LSST",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 150.686593,
+    "ra_deg": 150.686586,
     "dec_deg": 2.947656
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 08:23:51 UTC",
+    "emision_ficha_utc": "2026-12-08 15:29:41 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.330062943554,
-    "mjd_catalogo": 61380.330062943554
+    "mjd_ultima_fotometria": 61382.34254174043,
+    "mjd_catalogo": 61382.34254174043
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
     "probabilidad": 0.6034,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 124,
+    "n_detecciones_reales": 179,
     "banda_evaluada": "y",
-    "edad_historica_dias": 286.2,
+    "edad_historica_dias": 288.22,
     "salto_magnitud": 2.06,
     "tasa_historica_mag_dia": 0.3731,
-    "tasa_reciente_mag_dia": 0.0,
+    "tasa_reciente_mag_dia": 0.0578,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 21.75
   },
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J100244.77+025651.4",
+    "separacion_galaxia_arcsec": 0.09,
     "redshift": 0.67836,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 2785.85 y 3017.32 Mpc",
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.07,
+    "separacion_arcsec": 0.09,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 0.67836,
