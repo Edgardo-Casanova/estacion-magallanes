@@ -157045,5 +157045,27 @@
         "vip": false,
         "mjd_deteccion": 61382.8559375,
         "img_url": "data/curva_luz_SN_2026afra.png"
+    },
+    {
+        "oid": "170028511354945949",
+        "ra": 151.7424343574037,
+        "dec": 2.8261415834058177,
+        "tipo": "supernova",
+        "survey": "LSST",
+        "analisis": "Candidata (Esperando confirmación TNS)",
+        "vip": false,
+        "mjd_deteccion": 61095.14688349991,
+        "img_url": "data/curva_luz_170028511354945949.png"
+    },
+    {
+        "oid": "SN 2026aicd",
+        "ra": 359.72607587796,
+        "dec": 12.147806285628,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ia",
+        "vip": false,
+        "mjd_deteccion": 61382.948067129626,
+        "img_url": "data/curva_luz_SN_2026aicd.png"
     }
 ]
