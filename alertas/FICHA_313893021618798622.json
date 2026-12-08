@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "313893021618798622",
   "red_origen": "LSST",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 150.102,
-    "dec_deg": 2.105453
+    "dec_deg": 2.105454
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 10:10:05 UTC",
+    "emision_ficha_utc": "2026-12-08 08:58:05 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.33010861016,
-    "mjd_catalogo": 61380.33010861016
+    "mjd_ultima_fotometria": 61382.34391701031,
+    "mjd_catalogo": 61382.34391701031
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
     "probabilidad": 0.6991,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 602,
-    "banda_evaluada": "g",
-    "edad_historica_dias": 347.05,
-    "salto_magnitud": 2.244,
-    "tasa_historica_mag_dia": 0.0081,
-    "tasa_reciente_mag_dia": 0.4747,
-    "decaimiento_rapido_detectado": false,
-    "mag_pico": 21.76
+    "n_detecciones_reales": 727,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 349.07,
+    "salto_magnitud": 2.312,
+    "tasa_historica_mag_dia": 0.0077,
+    "tasa_reciente_mag_dia": 0.0489,
+    "decaimiento_rapido_detectado": true,
+    "mag_pico": 21.69
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J100024.44+020619.5",
-    "separacion_galaxia_arcsec": 0.22,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": 2.28811,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 9396.69 y 10177.42 Mpc",

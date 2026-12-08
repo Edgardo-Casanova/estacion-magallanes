@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "313998534777503974",
   "red_origen": "LSST",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 150.696509,
-    "dec_deg": 0.86986
+    "dec_deg": 0.869861
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 08:00:57 UTC",
+    "emision_ficha_utc": "2026-12-08 09:09:37 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.330077382765,
-    "mjd_catalogo": 61380.330077382765
+    "mjd_ultima_fotometria": 61382.344017216215,
+    "mjd_catalogo": 61382.344017216215
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
     "probabilidad": 0.6056,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 309,
-    "banda_evaluada": "r",
-    "edad_historica_dias": 323.19,
-    "salto_magnitud": 3.412,
-    "tasa_historica_mag_dia": 0.0114,
-    "tasa_reciente_mag_dia": 0.0442,
+    "n_detecciones_reales": 408,
+    "banda_evaluada": "z",
+    "edad_historica_dias": 325.2,
+    "salto_magnitud": 3.741,
+    "tasa_historica_mag_dia": 0.0125,
+    "tasa_reciente_mag_dia": 0.0532,
     "decaimiento_rapido_detectado": true,
-    "mag_pico": 21.14
+    "mag_pico": 20.81
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": 2.57482,
-    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
-    "distancia_hubble_mpc": "Entre 10574.13 y 11452.69 Mpc",
-    "distancia_hubble_mly": "34488.17 a 37353.65 M Años luz"
+    "galaxia_anfitriona": "WISEA J100247.14+005211.8",
+    "separacion_galaxia_arcsec": 0.03,
+    "redshift": 2.57851,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 10589.29 y 11469.11 Mpc",
+    "distancia_hubble_mly": "34537.59 a 37407.18 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,46 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.06,
-    "clase_sdss": "QSO",
-    "subclase_sdss": "BROADLINE",
-    "redshift_sdss": 2.57482,
-    "z_err_sdss": 0.00042,
-    "zwarning": 0,
-    "z_confiable": true,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "Lyα",
-        "rest_wl": 1215.67,
-        "lam_obs": 4345.8,
-        "estado": "emision",
-        "snr": 169.72,
-        "ew_rest": null
-      },
-      {
-        "nombre": "C IV",
-        "rest_wl": 1549.48,
-        "lam_obs": 5539.11,
-        "estado": "emision",
-        "snr": 84.21,
-        "ew_rest": null
-      },
-      {
-        "nombre": "C III]",
-        "rest_wl": 1908.73,
-        "lam_obs": 6823.36,
-        "estado": "emision",
-        "snr": 83.21,
-        "ew_rest": null
-      }
-    ],
+    "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Espectro de archivo SDSS (QSO): 3 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_313998534777503974.png"
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }

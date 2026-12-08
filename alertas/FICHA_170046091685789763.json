@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "170046091685789763",
   "red_origen": "LSST",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 149.615679,
-    "dec_deg": 1.073023
+    "ra_deg": 149.615677,
+    "dec_deg": 1.073013
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 08:33:33 UTC",
+    "emision_ficha_utc": "2026-12-08 08:10:30 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.30115254356,
-    "mjd_catalogo": 61380.30115254356
+    "mjd_ultima_fotometria": 61382.34021512726,
+    "mjd_catalogo": 61382.34021512726
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.8432,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 66,
-    "banda_evaluada": "r",
-    "edad_historica_dias": 286.17,
-    "salto_magnitud": 1.64,
-    "tasa_historica_mag_dia": 0.0059,
-    "tasa_reciente_mag_dia": 0.0327,
-    "decaimiento_rapido_detectado": false,
-    "mag_pico": 22.69
+    "n_detecciones_reales": 108,
+    "banda_evaluada": "z",
+    "edad_historica_dias": 288.21,
+    "salto_magnitud": 2.161,
+    "tasa_historica_mag_dia": 0.0077,
+    "tasa_reciente_mag_dia": 0.051,
+    "decaimiento_rapido_detectado": true,
+    "mag_pico": 22.17
   },
   "escudo_tns": {
     "interceptado": false,
@@ -46,7 +46,7 @@
   },
   "entorno_cosmologico": {
     "galaxia_anfitriona": "SDSS J095827.78+010422.7",
-    "separacion_galaxia_arcsec": 0.04,
+    "separacion_galaxia_arcsec": 0.06,
     "redshift": 1.98661,
     "fuente_redshift": "NASA NED",
     "distancia_hubble_mpc": "Entre 8158.50 y 8836.36 Mpc",

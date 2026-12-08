@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 150.384889,
-    "dec_deg": 1.020129
+    "dec_deg": 1.020131
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 08:05:28 UTC",
+    "emision_ficha_utc": "2026-12-08 09:37:14 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.330326948824,
-    "mjd_catalogo": 61380.330326948824
+    "mjd_ultima_fotometria": 61382.343566167,
+    "mjd_catalogo": 61382.343566167
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1011,
+    "n_detecciones_reales": 1121,
     "banda_evaluada": "u",
-    "edad_historica_dias": 356.08,
+    "edad_historica_dias": 358.1,
     "salto_magnitud": 2.404,
     "tasa_historica_mag_dia": 0.0087,
     "tasa_reciente_mag_dia": 0.8449,
@@ -46,11 +46,11 @@
   },
   "entorno_cosmologico": {
     "galaxia_anfitriona": "WISEA J100132.35+010112.3",
-    "separacion_galaxia_arcsec": 0.04,
-    "redshift": 1.41339,
-    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
-    "distancia_hubble_mpc": "Entre 5804.43 y 6286.70 Mpc",
-    "distancia_hubble_mly": "18931.51 a 20504.45 M Años luz"
+    "separacion_galaxia_arcsec": 0.03,
+    "redshift": 1.41466,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 5809.65 y 6292.35 Mpc",
+    "distancia_hubble_mly": "18948.52 a 20522.88 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,47 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.17,
-    "clase_sdss": "QSO",
-    "subclase_sdss": "BROADLINE",
-    "redshift_sdss": 1.41339,
-    "z_err_sdss": 0.00079,
-    "zwarning": 0,
-    "z_confiable": true,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "C III]",
-        "rest_wl": 1908.73,
-        "lam_obs": 4606.52,
-        "estado": "emision",
-        "snr": 9.44,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg II",
-        "rest_wl": 2799.12,
-        "lam_obs": 6755.38,
-        "estado": "emision",
-        "snr": 24.29,
-        "ew_rest": null
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "[O II]",
-        "rest_wl": 3728.48,
-        "lam_obs": 8998.29,
-        "estado": "esperada",
-        "snr": 0.02,
-        "ew_rest": null
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (QSO): 2 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_313853517476397066.png"
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }
