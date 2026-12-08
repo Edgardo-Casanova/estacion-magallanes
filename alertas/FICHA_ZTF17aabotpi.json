@@ -6,20 +6,20 @@
   "clasificacion_detalle": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 335.457097,
-    "dec_deg": 6.853089
+    "ra_deg": 335.457096,
+    "dec_deg": 6.853093
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-07 03:41:55 UTC",
+    "emision_ficha_utc": "2026-12-08 05:07:34 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61381.11041670013,
-    "mjd_catalogo": 61381.11041670013
+    "mjd_ultima_fotometria": 61382.119085600134,
+    "mjd_catalogo": 61382.119085600134
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9917,
-    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como STAR (A2II (39866)) (z=-0.00121, ZWARNING=0, sep=0.15\", 5 líneas detectadas)"
+    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como STAR (A2II (39866)) (z=-0.00121, ZWARNING=0, sep=0.16\", 5 líneas detectadas)"
   },
   "reclasificacion_sdss": {
     "aplicada": true,
@@ -27,12 +27,12 @@
     "categoria_nueva": "flare",
     "analisis_previo": "Blazar (Chorro relativista - Alta aceleración)",
     "regla_previa": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)",
-    "motivo": "SDSS STAR (A2II (39866)), z=-0.00121, sep=0.15\", 5 líneas"
+    "motivo": "SDSS STAR (A2II (39866)), z=-0.00121, sep=0.16\", 5 líneas"
   },
   "cinetica": {
-    "n_detecciones_reales": 540,
+    "n_detecciones_reales": 542,
     "banda_evaluada": "r",
-    "edad_historica_dias": 3006.84,
+    "edad_historica_dias": 3007.84,
     "salto_magnitud": 2.62,
     "tasa_historica_mag_dia": 0.0041,
     "tasa_reciente_mag_dia": 0.0556,
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.15,
+    "separacion_arcsec": 0.16,
     "clase_sdss": "STAR",
     "subclase_sdss": "A2II (39866)",
     "redshift_sdss": -0.00121,
