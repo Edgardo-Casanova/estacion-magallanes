@@ -2,48 +2,55 @@
   "version_ficha": "2.0",
   "oid": "SN 2018hov",
   "red_origen": "TNS_GLOBAL",
-  "red_descubrimiento": "No reportada",
   "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta) [Interceptado por TNS]",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 135.501752,
     "dec_deg": 12.356421
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 01:55:00 UTC",
+    "emision_ficha_utc": "2026-12-08 14:57:22 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61352.52194439992,
-    "mjd_catalogo": 61352.52194439992
+    "mjd_ultima_fotometria": 61382.52783560008,
+    "mjd_catalogo": 61382.52783560008
   },
   "clasificacion_ia": {
-    "clase_alerce": null,
-    "probabilidad": null,
-    "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
+    "clase_alerce": "SNIbc",
+    "probabilidad": 0.9973,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": null,
-    "salto_magnitud": null,
-    "tasa_historica_mag_dia": null,
-    "tasa_reciente_mag_dia": null,
+    "n_detecciones_reales": 385,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 2955.05,
+    "salto_magnitud": 2.917,
+    "tasa_historica_mag_dia": 0.007,
+    "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 18.04
   },
   "escudo_tns": {
-    "interceptado": false,
+    "interceptado": true,
     "nombre_oficial": "SN 2018hov",
     "url_tns": "https://www.wis-tns.org/object/2018hov"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Ver registro TNS",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "WISEA J090159.96+122120.0",
+    "separacion_galaxia_arcsec": 7.31,
+    "redshift": 0.06683,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 274.47 y 297.27 Mpc",
+    "distancia_hubble_mly": "895.19 a 969.57 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -51,13 +58,24 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "No aplica"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": false,
-    "fuente": "TNS / IAU",
-    "nota": "Clasificación espectroscópica confirmada en el Transient Name Server.",
+    "estado_consulta": "sin_espectro",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
     "lineas_detectadas": [],
-    "lineas_esperadas_sin_senal": []
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
+    "ruta_grafico": null
   }
 }

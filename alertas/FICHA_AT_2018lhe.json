@@ -1,0 +1,81 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2018lhe",
+  "red_origen": "ZTF",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 130.106318,
+    "dec_deg": 3.550479
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-08 15:13:33 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61382.527361100074,
+    "mjd_catalogo": 61382.527361100074
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.9839,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 413,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 2910.03,
+    "salto_magnitud": 2.237,
+    "tasa_historica_mag_dia": 0.0059,
+    "tasa_reciente_mag_dia": 0.0149,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 18.14
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2018lhe",
+    "url_tns": "https://www.wis-tns.org/object/2018lhe"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J084025.51+033301.7",
+    "separacion_galaxia_arcsec": 0.08,
+    "redshift": 0.06039,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 247.99 y 268.60 Mpc",
+    "distancia_hubble_mly": "808.85 a 876.05 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.07,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "STARBURST BROADLINE",
+    "redshift_sdss": 0.06039,
+    "z_err_sdss": 2e-05,
+    "zwarning": 16,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "data/quimica_halfa_AT_2018lhe.png"
+  }
+}
