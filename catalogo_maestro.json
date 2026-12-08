@@ -114335,13 +114335,13 @@
     },
     {
         "oid": "313985345678475341",
-        "ra": 150.0027287164409,
-        "dec": 3.4549504593927836,
-        "tipo": "blazar",
+        "ra": 150.0027170506772,
+        "dec": 3.454962267860773,
+        "tipo": "agn",
         "survey": "LSST",
-        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61357.33349406595,
+        "mjd_deteccion": 61382.34242308563,
         "img_url": "data/curva_luz_313985345678475341.png"
     },
     {
@@ -156880,5 +156880,27 @@
         "vip": false,
         "mjd_deteccion": 61382.342325237,
         "img_url": "data/curva_luz_170028512901595181.png"
+    },
+    {
+        "oid": "170028513484079181",
+        "ra": 150.41281241507124,
+        "dec": 0.8567320181287115,
+        "tipo": "supernova",
+        "survey": "LSST",
+        "analisis": "Candidata (Esperando confirmación TNS)",
+        "vip": false,
+        "mjd_deteccion": 61095.16538822366,
+        "img_url": "data/curva_luz_170028513484079181.png"
+    },
+    {
+        "oid": "AT 2026amdr",
+        "ra": 151.2960132582733,
+        "dec": 1.8846014670402473,
+        "tipo": "supernova",
+        "survey": "LSST",
+        "analisis": "Candidata temprana LSST (Ascenso extragaláctico profundo) [Registrado en TNS]",
+        "vip": false,
+        "mjd_deteccion": 61382.34233123966,
+        "img_url": "data/curva_luz_AT_2026amdr.png"
     }
 ]
