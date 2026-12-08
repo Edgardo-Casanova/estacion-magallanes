@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 151.214026,
+    "ra_deg": 151.214025,
     "dec_deg": 2.471523
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 08:40:03 UTC",
+    "emision_ficha_utc": "2026-12-08 08:23:30 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.33022833392,
-    "mjd_catalogo": 61380.33022833392
+    "mjd_ultima_fotometria": 61382.34396679427,
+    "mjd_catalogo": 61382.34396679427
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 776,
+    "n_detecciones_reales": 844,
     "banda_evaluada": "r",
-    "edad_historica_dias": 351.01,
-    "salto_magnitud": 2.061,
-    "tasa_historica_mag_dia": 0.0069,
-    "tasa_reciente_mag_dia": 0.0471,
-    "decaimiento_rapido_detectado": false,
-    "mag_pico": 21.23
+    "edad_historica_dias": 353.02,
+    "salto_magnitud": 2.163,
+    "tasa_historica_mag_dia": 0.0072,
+    "tasa_reciente_mag_dia": 0.0474,
+    "decaimiento_rapido_detectado": true,
+    "mag_pico": 21.13
   },
   "escudo_tns": {
     "interceptado": false,
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "sin_espectro",
+    "estado_consulta": "error_red",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Sin datos espectroscópicos públicos en SDSS",
+    "nota": "Error temporal en SkyServer SDSS: HTTP 403 en SkyServer",
     "ruta_grafico": null
   }
 }
