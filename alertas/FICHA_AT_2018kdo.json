@@ -10,15 +10,15 @@
     "dec_deg": 0.756614
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 03:55:54 UTC",
+    "emision_ficha_utc": "2026-12-08 03:03:57 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.106597200036,
-    "mjd_catalogo": 61380.106597200036
+    "mjd_ultima_fotometria": 61382.08791670017,
+    "mjd_catalogo": 61382.08791670017
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.9756,
+    "probabilidad": 0.9711,
     "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 181,
+    "n_detecciones_reales": 183,
     "banda_evaluada": "r",
-    "edad_historica_dias": 3002.77,
+    "edad_historica_dias": 3004.75,
     "salto_magnitud": 2.189,
     "tasa_historica_mag_dia": 0.0008,
     "tasa_reciente_mag_dia": 0.0369,
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2018kdo"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "ZTF18abwpfja",
-    "separacion_galaxia_arcsec": 0.31,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": 0.0324,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 133.06 y 144.11 Mpc",

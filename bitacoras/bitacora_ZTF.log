@@ -31355,3 +31355,72 @@ DETAIL:  connection to server at "192.168.50.107", port 5432 failed: Connection 
 [2026-12-08 01:30:14] ==================================================
 [2026-12-08 01:30:14] APUNTANDO TELESCOPIO A RED: ZTF
 [2026-12-08 01:30:15] [+] Patrullaje completado en ZTF (0 candidatos nuevos).
+[2026-12-08 02:30:15] ==================================================
+[2026-12-08 02:30:15] APUNTANDO TELESCOPIO A RED: ZTF
+[2026-12-08 02:31:25] -> Procesando evento de interés: ZTF18accptjn (agn)
+[2026-12-08 02:31:50] -> Procesando evento de interés: ZTF19abfhtcf (agn)
+[2026-12-08 02:32:06] -> Procesando evento de interés: ZTF18abueiia (blazar)
+[2026-12-08 02:32:22] -> Procesando evento de interés: ZTF19aazsmoz (nova)
+[2026-12-08 02:34:00]       [🛡️] ALERTA TNS: ZTF18abzwgau interceptado. Ya es AT 2019gwk.
+[2026-12-08 02:34:00]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-08 02:34:00] -> Procesando evento de interés: AT 2019gwk (agn)
+[2026-12-08 02:34:28] -> Procesando evento de interés: ZTF18abvpgxm (nova)
+[2026-12-08 02:35:04] -> Procesando evento de interés: ZTF20abcxlvc (agn)
+[2026-12-08 02:35:15]       [🛡️] ALERTA TNS: ZTF19abbxvlp interceptado. Ya es AT 2019aaai.
+[2026-12-08 02:35:15]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-08 02:35:15] -> Procesando evento de interés: AT 2019aaai (agn)
+[2026-12-08 02:36:13] -> Procesando evento de interés: ZTF18aceihpq (blazar)
+[2026-12-08 02:36:18]       [★] CURACIÓN ESPECTROSCÓPICA SDSS: ZTF18aceihpq | BLAZAR -> FLARE (SDSS STAR (A0), z=-0.00112, sep=0.11", 4 líneas)
+[2026-12-08 02:36:26] -> Procesando evento de interés: ZTF24abraasg (blazar)
+[2026-12-08 02:37:01] -> Procesando evento de interés: ZTF19abnewky (agn)
+[2026-12-08 02:37:15] -> Procesando evento de interés: ZTF18adoojej (agn)
+[2026-12-08 02:38:13] -> Procesando evento de interés: ZTF19aavprpp (agn)
+[2026-12-08 02:38:25] -> Procesando evento de interés: ZTF18abxpsun (agn)
+[2026-12-08 02:39:21] -> Procesando evento de interés: ZTF18abnyfph (agn)
+[2026-12-08 02:39:40] -> Procesando evento de interés: ZTF19actayrh (agn)
+[2026-12-08 02:40:14] -> Procesando evento de interés: ZTF18aceiput (agn)
+[2026-12-08 02:40:49] -> Procesando evento de interés: ZTF19acgkvud (agn)
+[2026-12-08 02:41:42] -> Procesando evento de interés: ZTF18abvpnyr (blazar)
+[2026-12-08 02:41:57] -> Procesando evento de interés: ZTF17aaeabdq (nova)
+[2026-12-08 02:42:48] -> Procesando evento de interés: ZTF17aabuqmm (nova)
+[2026-12-08 02:43:09]       [🛡️] ALERTA TNS: ZTF18absgmhg interceptado. Ya es AT 2018jke.
+[2026-12-08 02:43:09]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-08 02:43:09] -> Procesando evento de interés: AT 2018jke (agn)
+[2026-12-08 02:43:39] -> Procesando evento de interés: ZTF18absywwf (nova)
+[2026-12-08 02:44:32] -> Procesando evento de interés: ZTF18acaturv (agn)
+[2026-12-08 02:46:41] -> Procesando evento de interés: ZTF19aawgbtl (agn)
+[2026-12-08 02:47:16] -> Procesando evento de interés: ZTF19abjoudk (agn)
+[2026-12-08 02:48:49]       [🛡️] ALERTA TNS: ZTF18abtfqdy interceptado. Ya es AT 2018iip.
+[2026-12-08 02:48:49]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-08 02:48:49] -> Procesando evento de interés: AT 2018iip (agn)
+[2026-12-08 02:49:43] -> Procesando evento de interés: ZTF19aaycngx (agn)
+[2026-12-08 02:50:05]       [🛡️] ALERTA TNS: ZTF18abtxynh interceptado. Ya es AT 2019hbj.
+[2026-12-08 02:50:05]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-08 02:50:05] -> Procesando evento de interés: AT 2019hbj (agn)
+[2026-12-08 02:50:40] -> Procesando evento de interés: ZTF18abzweqf (blazar)
+[2026-12-08 02:51:35]       [🛡️] ALERTA TNS: ZTF18abvpkqt interceptado. Ya es AT 2020tvi.
+[2026-12-08 02:51:35]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-08 02:51:35] -> Procesando evento de interés: AT 2020tvi (agn)
+[2026-12-08 02:51:54] -> Procesando evento de interés: ZTF18abvpojw (nova)
+[2026-12-08 02:53:17]       [🛡️] ALERTA TNS: ZTF18abyzlhn interceptado. Ya es SN 2018gjq.
+[2026-12-08 02:53:17]       -> [!] VETO ACTIVO: TNS dice SN, pero la física impone AGN.
+[2026-12-08 02:53:17] -> Procesando evento de interés: SN 2018gjq (agn)
+[2026-12-08 02:54:01] -> Procesando evento de interés: ZTF19ablfdho (agn)
+[2026-12-08 02:54:18] -> Procesando evento de interés: ZTF18abvpnnb (agn)
+[2026-12-08 02:54:45] -> Procesando evento de interés: ZTF19abndioh (blazar)
+[2026-12-08 02:57:02] -> Procesando evento de interés: ZTF20abpddrh (agn)
+[2026-12-08 02:57:15]       [🛡️] ALERTA TNS: ZTF19abcezdw interceptado. Ya es AT 2020acuw.
+[2026-12-08 02:57:15]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-08 02:57:15] -> Procesando evento de interés: AT 2020acuw (agn)
+[2026-12-08 02:59:06] -> Procesando evento de interés: ZTF19aazdeyg (blazar)
+[2026-12-08 03:02:04] -> Procesando evento de interés: ZTF18abolvsx (agn)
+[2026-12-08 03:02:39] -> Procesando evento de interés: ZTF19acfttni (agn)
+[2026-12-08 03:03:04] -> Procesando evento de interés: ZTF18absgnqy (nova)
+[2026-12-08 03:03:17] -> Procesando evento de interés: ZTF18admutcg (agn)
+[2026-12-08 03:03:52]       [🛡️] ALERTA TNS: ZTF18abwpfja interceptado. Ya es AT 2018kdo.
+[2026-12-08 03:03:52]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-08 03:03:52] -> Procesando evento de interés: AT 2018kdo (agn)
+[2026-12-08 03:04:50] -> Procesando evento de interés: ZTF18admuvcp (nova)
+[2026-12-08 03:05:19] -> Procesando evento de interés: ZTF17aaadqia (nova)
+[2026-12-08 03:06:29]       [★] CURACIÓN ESPECTROSCÓPICA SDSS: ZTF17aaadqia | NOVA -> AGN (SDSS QSO (BROADLINE), z=0.7772, sep=0.24", 3 líneas)
+[2026-12-08 03:06:48] [+] Patrullaje completado exitosamente en ZTF.
