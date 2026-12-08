@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 117.081694,
-    "dec_deg": 28.264985
+    "dec_deg": 28.264984
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 13:02:17 UTC",
+    "emision_ficha_utc": "2026-12-08 10:47:33 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.42533560004,
-    "mjd_catalogo": 61379.42533560004
+    "mjd_ultima_fotometria": 61382.40457180003,
+    "mjd_catalogo": 61382.40457180003
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 737,
+    "n_detecciones_reales": 753,
     "banda_evaluada": "r",
-    "edad_historica_dias": 989.07,
+    "edad_historica_dias": 992.05,
     "salto_magnitud": 1.144,
     "tasa_historica_mag_dia": 0.0033,
-    "tasa_reciente_mag_dia": 0.002,
+    "tasa_reciente_mag_dia": 0.0049,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.42
   },
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2023aclf"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J074819.61+281553.8",
-    "separacion_galaxia_arcsec": 0.1,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

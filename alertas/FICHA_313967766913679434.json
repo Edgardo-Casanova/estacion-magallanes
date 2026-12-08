@@ -2,7 +2,6 @@
   "version_ficha": "2.0",
   "oid": "313967766913679434",
   "red_origen": "LSST",
-  "red_descubrimiento": null,
   "categoria_final": "nova",
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
@@ -11,26 +10,34 @@
     "dec_deg": 3.006486
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:03:26 UTC",
+    "emision_ficha_utc": "2026-12-08 12:30:56 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61205.9904,
-    "mjd_catalogo": 61205.99041347855
+    "mjd_ultima_fotometria": 61382.27832279858,
+    "mjd_catalogo": 61382.27832279858
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
-    "probabilidad": 0.983,
-    "regla_aplicada": "Variable Cataclísmica / Nova (Erupción activa)"
+    "probabilidad": 0.9835,
+    "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 155.8,
-    "salto_magnitud": 3.33,
-    "tasa_historica_mag_dia": 0.126,
-    "tasa_reciente_mag_dia": 0.029,
+    "n_detecciones_reales": 262,
+    "banda_evaluada": "z",
+    "edad_historica_dias": 332.1,
+    "salto_magnitud": 3.327,
+    "tasa_historica_mag_dia": 0.1263,
+    "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 16.7
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
+    "galaxia_anfitriona": "No aplica (rama estelar)",
     "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
@@ -51,24 +58,24 @@
     "tiene_exoplanetas": false,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Datos insuficientes para evaluación térmica SED."
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.11,
-    "clase_sdss": "STAR",
-    "subclase_sdss": "F5",
-    "redshift_sdss": 0.00021,
-    "z_err_sdss": 1e-05,
-    "zwarning": 16,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
     "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
-    "ruta_grafico": "data/quimica_halfa_313967766913679434.png"
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }

@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 149.09023,
-    "dec_deg": 2.816624
+    "ra_deg": 149.090229,
+    "dec_deg": 2.816625
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 10:25:50 UTC",
+    "emision_ficha_utc": "2026-12-08 12:37:54 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.33032903091,
-    "mjd_catalogo": 61380.33032903091
+    "mjd_ultima_fotometria": 61382.34408751589,
+    "mjd_catalogo": 61382.34408751589
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 377,
+    "n_detecciones_reales": 495,
     "banda_evaluada": "u",
-    "edad_historica_dias": 290.22,
+    "edad_historica_dias": 292.24,
     "salto_magnitud": 3.869,
     "tasa_historica_mag_dia": 0.0133,
     "tasa_reciente_mag_dia": 0.0777,
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.05,
+    "separacion_arcsec": 0.04,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 0.95448,
