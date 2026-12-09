@@ -6,19 +6,19 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 180.880538,
+    "ra_deg": 180.880539,
     "dec_deg": 15.381909
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-07 15:40:20 UTC",
+    "emision_ficha_utc": "2026-12-09 15:36:46 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61381.5094792,
-    "mjd_catalogo": 61381.5094792
+    "mjd_ultima_fotometria": 61383.5259606,
+    "mjd_catalogo": 61383.5259606
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
-    "probabilidad": 0.9789,
+    "probabilidad": 0.9766,
     "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 801,
+    "n_detecciones_reales": 806,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2742.28,
+    "edad_historica_dias": 2744.3,
     "salto_magnitud": 1.938,
     "tasa_historica_mag_dia": 0.0009,
     "tasa_reciente_mag_dia": 0.4101,
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.59,
+    "separacion_arcsec": 0.6,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 2.97256,
