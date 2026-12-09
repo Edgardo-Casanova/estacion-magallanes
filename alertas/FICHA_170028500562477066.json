@@ -6,20 +6,20 @@
   "clasificacion_detalle": "AGN / Cuásar (Reclasificado por espectroscopía SDSS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 149.207908,
+    "ra_deg": 149.207909,
     "dec_deg": 3.230614
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-08 13:02:22 UTC",
+    "emision_ficha_utc": "2026-12-09 08:57:29 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61382.343538007,
-    "mjd_catalogo": 61382.343538007
+    "mjd_ultima_fotometria": 61383.319677548185,
+    "mjd_catalogo": 61383.319677548185
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
     "probabilidad": 0.9123,
-    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como QSO (BROADLINE) (z=1.9569, ZWARNING=0, sep=0.05\", 3 líneas detectadas)"
+    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como QSO (BROADLINE) (z=1.9569, ZWARNING=0, sep=0.04\", 3 líneas detectadas)"
   },
   "reclasificacion_sdss": {
     "aplicada": true,
@@ -27,14 +27,14 @@
     "categoria_nueva": "agn",
     "analisis_previo": "Variable Cataclísmica / Nova (Erupción activa)",
     "regla_previa": "Rama estelar local (salto intrabanda > 0.5 mag)",
-    "motivo": "SDSS QSO (BROADLINE), z=1.9569, sep=0.05\", 3 líneas"
+    "motivo": "SDSS QSO (BROADLINE), z=1.9569, sep=0.04\", 3 líneas"
   },
   "cinetica": {
-    "n_detecciones_reales": 668,
+    "n_detecciones_reales": 699,
     "banda_evaluada": "g",
-    "edad_historica_dias": 292.24,
-    "salto_magnitud": 1.435,
-    "tasa_historica_mag_dia": 1.3035,
+    "edad_historica_dias": 293.21,
+    "salto_magnitud": 1.783,
+    "tasa_historica_mag_dia": 1.6203,
     "tasa_reciente_mag_dia": 0.0234,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 20.23
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.05,
+    "separacion_arcsec": 0.04,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 1.95694,
