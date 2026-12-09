@@ -160774,5 +160774,38 @@
         "vip": false,
         "mjd_deteccion": 61383.72210648148,
         "img_url": "data/curva_luz_SN_2026akru.png"
+    },
+    {
+        "oid": "170028521217851505",
+        "ra": 149.38655238331697,
+        "dec": 0.7149706152150641,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "mjd_deteccion": 61382.291563806364,
+        "img_url": "data/curva_luz_170028521217851505.png"
+    },
+    {
+        "oid": "170028511059247234",
+        "ra": 150.72016993145675,
+        "dec": 3.1998369058873313,
+        "tipo": "supernova",
+        "survey": "LSST",
+        "analisis": "Candidata (Esperando confirmación TNS)",
+        "vip": false,
+        "mjd_deteccion": 61095.16486903033,
+        "img_url": "data/curva_luz_170028511059247234.png"
+    },
+    {
+        "oid": "170028510638768234",
+        "ra": 149.27618703179172,
+        "dec": 1.3508515206574392,
+        "tipo": "agn",
+        "survey": "LSST",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "mjd_deteccion": 61383.332829664236,
+        "img_url": "data/curva_luz_170028510638768234.png"
     }
 ]
