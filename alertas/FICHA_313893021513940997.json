@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 151.214025,
+    "ra_deg": 151.214026,
     "dec_deg": 2.471523
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-08 08:23:30 UTC",
+    "emision_ficha_utc": "2026-12-09 08:19:58 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61382.34396679427,
-    "mjd_catalogo": 61382.34396679427
+    "mjd_ultima_fotometria": 61383.32186975617,
+    "mjd_catalogo": 61383.32186975617
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 844,
+    "n_detecciones_reales": 911,
     "banda_evaluada": "r",
-    "edad_historica_dias": 353.02,
+    "edad_historica_dias": 354.0,
     "salto_magnitud": 2.163,
     "tasa_historica_mag_dia": 0.0072,
     "tasa_reciente_mag_dia": 0.0474,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J100451.41+022816.2",
-    "separacion_galaxia_arcsec": 0.05,
-    "redshift": 0.99885,
-    "fuente_redshift": "NASA NED",
-    "distancia_hubble_mpc": "Entre 4102.03 y 4442.85 Mpc",
-    "distancia_hubble_mly": "13379.02 a 14490.63 M Años luz"
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "error_red",
+    "estado_consulta": "sin_espectro",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal en SkyServer SDSS: HTTP 403 en SkyServer",
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
     "ruta_grafico": null
   }
 }

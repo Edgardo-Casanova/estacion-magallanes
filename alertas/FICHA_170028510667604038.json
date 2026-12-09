@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "170028510667604038",
   "red_origen": "LSST",
-  "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 150.091104,
     "dec_deg": 0.83424
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 10:20:02 UTC",
+    "emision_ficha_utc": "2026-12-09 09:40:32 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61204.024276705575,
-    "mjd_catalogo": 61204.024276705575
+    "mjd_ultima_fotometria": 61382.28572596934,
+    "mjd_catalogo": 61382.28572596934
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
     "probabilidad": 0.7152,
-    "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 167,
+    "n_detecciones_reales": 171,
     "banda_evaluada": "z",
-    "edad_historica_dias": 113.84,
+    "edad_historica_dias": 292.1,
     "salto_magnitud": 9.83,
-    "tasa_historica_mag_dia": 0.0864,
-    "tasa_reciente_mag_dia": 0.1085,
+    "tasa_historica_mag_dia": 0.0337,
+    "tasa_reciente_mag_dia": 3.409,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 20.7
   },
@@ -61,87 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 2.66,
-    "clase_sdss": "STAR",
-    "subclase_sdss": "K7",
-    "redshift_sdss": 0.00087,
-    "z_err_sdss": 1e-05,
-    "zwarning": 0,
-    "z_confiable": true,
-    "ew_halfa_rest": 0.23,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "Ca II H",
-        "rest_wl": 3969.59,
-        "lam_obs": 3973.04,
-        "estado": "absorcion",
-        "snr": -6.2,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hγ",
-        "rest_wl": 4341.68,
-        "lam_obs": 4345.46,
-        "estado": "emision",
-        "snr": 5.05,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg b",
-        "rest_wl": 5176.7,
-        "lam_obs": 5181.2,
-        "estado": "absorcion",
-        "snr": -23.42,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Na D",
-        "rest_wl": 5894.57,
-        "lam_obs": 5899.7,
-        "estado": "absorcion",
-        "snr": -17.97,
-        "ew_rest": null
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "Ca II K",
-        "rest_wl": 3934.78,
-        "lam_obs": 3938.2,
-        "estado": "esperada",
-        "snr": -2.03,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hδ",
-        "rest_wl": 4102.89,
-        "lam_obs": 4106.46,
-        "estado": "esperada",
-        "snr": -1.24,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hβ",
-        "rest_wl": 4862.68,
-        "lam_obs": 4866.91,
-        "estado": "esperada",
-        "snr": 0.35,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hα",
-        "rest_wl": 6564.61,
-        "lam_obs": 6570.32,
-        "estado": "esperada",
-        "snr": -2.53,
-        "ew_rest": 0.23
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (STAR): 4 línea(s) detectada(s), 4 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_170028510667604038.png"
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }
