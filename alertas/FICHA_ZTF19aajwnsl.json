@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF19aajwnsl",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "agn",
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 175.897332,
-    "dec_deg": -0.495124
+    "ra_deg": 175.897331,
+    "dec_deg": -0.495125
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:25:42 UTC",
+    "emision_ficha_utc": "2026-12-09 19:12:32 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61370.5491,
-    "mjd_catalogo": 61370.54906249978
+    "mjd_ultima_fotometria": 61383.54174769996,
+    "mjd_catalogo": 61383.54174769996
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.999,
-    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+    "probabilidad": 0.9992,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2876.0,
-    "salto_magnitud": 2.17,
-    "tasa_historica_mag_dia": 0.002,
-    "tasa_reciente_mag_dia": 0.009,
+    "n_detecciones_reales": 566,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 2889.04,
+    "salto_magnitud": 2.168,
+    "tasa_historica_mag_dia": 0.0025,
+    "tasa_reciente_mag_dia": 0.0095,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.72
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "SDSS J114328.22-002933.2",
+    "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
-    "redshift": 0.1715,
-    "fuente_redshift": "Archivo histórico",
-    "distancia_hubble_mpc": "Entre 704.31 y 762.83 Mpc",
-    "distancia_hubble_mly": "2297.14 a 2488.00 M Años luz"
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -51,13 +58,13 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.09,
+    "separacion_arcsec": 0.1,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 0.17146,
