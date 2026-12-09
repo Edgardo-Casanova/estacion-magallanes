@@ -10,11 +10,11 @@
     "dec_deg": 1.307904
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 08:24:41 UTC",
+    "emision_ficha_utc": "2026-12-09 17:43:14 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.327150803176,
-    "mjd_catalogo": 61380.327150803176
+    "mjd_ultima_fotometria": 61383.33286085802,
+    "mjd_catalogo": 61383.33286085802
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,11 +30,11 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1382,
+    "n_detecciones_reales": 1489,
     "banda_evaluada": "z",
-    "edad_historica_dias": 356.08,
-    "salto_magnitud": 1.79,
-    "tasa_historica_mag_dia": 0.1241,
+    "edad_historica_dias": 359.09,
+    "salto_magnitud": 2.346,
+    "tasa_historica_mag_dia": 0.1627,
     "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 21.55
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "error_red",
+    "estado_consulta": "sin_espectro",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal en SkyServer SDSS: HTTP 403 en SkyServer",
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
     "ruta_grafico": null
   }
 }
