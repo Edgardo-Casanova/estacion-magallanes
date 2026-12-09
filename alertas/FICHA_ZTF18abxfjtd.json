@@ -2,7 +2,6 @@
   "version_ficha": "2.0",
   "oid": "ZTF18abxfjtd",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "agn",
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
@@ -11,26 +10,34 @@
     "dec_deg": 4.156696
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 03:12:21 UTC",
+    "emision_ficha_utc": "2026-12-09 06:24:44 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61372.3032,
-    "mjd_catalogo": 61372.30318289995
+    "mjd_ultima_fotometria": 61383.190497700125,
+    "mjd_catalogo": 61383.190497700125
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.995,
-    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+    "probabilidad": 0.9952,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2992.9,
-    "salto_magnitud": 2.69,
-    "tasa_historica_mag_dia": 0.007,
-    "tasa_reciente_mag_dia": 0.016,
+    "n_detecciones_reales": 668,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 3003.82,
+    "salto_magnitud": 2.695,
+    "tasa_historica_mag_dia": 0.0073,
+    "tasa_reciente_mag_dia": 0.0141,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.58
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J005034.71+040743.1",
-    "separacion_galaxia_arcsec": null,
-    "redshift": 0.24568,
-    "fuente_redshift": "Archivo histórico",
-    "distancia_hubble_mpc": "Entre 1008.95 y 1092.77 Mpc",
-    "distancia_hubble_mly": "3290.74 a 3564.15 M Años luz"
+    "galaxia_anfitriona": "WISEA J005036.13+040924.2",
+    "separacion_galaxia_arcsec": 0.22,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -51,7 +58,7 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
