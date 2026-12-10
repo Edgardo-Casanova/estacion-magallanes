@@ -1,0 +1,122 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2021lap",
+  "red_origen": "ZTF",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 153.019883,
+    "dec_deg": 13.11298
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-10 12:45:09 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61384.48586810008,
+    "mjd_catalogo": 61384.48586810008
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.923,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 670,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 2945.09,
+    "salto_magnitud": 2.664,
+    "tasa_historica_mag_dia": 0.0018,
+    "tasa_reciente_mag_dia": 0.0,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 18.12
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2021lap",
+    "url_tns": "https://www.wis-tns.org/object/2021lap"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.25016,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 1027.34 y 1112.70 Mpc",
+    "distancia_hubble_mly": "3350.74 a 3629.14 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.12,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "STARBURST BROADLINE",
+    "redshift_sdss": 0.25016,
+    "z_err_sdss": 5e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": -236.29,
+    "emision_halfa_activa": true,
+    "lineas_detectadas": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 4661.19,
+        "estado": "emision",
+        "snr": 12.12,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 5427.79,
+        "estado": "emision",
+        "snr": 17.09,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 6079.12,
+        "estado": "emision",
+        "snr": 40.7,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O III]",
+        "rest_wl": 5008.24,
+        "lam_obs": 6261.1,
+        "estado": "emision",
+        "snr": 36.84,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 8206.81,
+        "estado": "emision",
+        "snr": 132.66,
+        "ew_rest": -236.29
+      }
+    ],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_AT_2021lap.png"
+  }
+}
