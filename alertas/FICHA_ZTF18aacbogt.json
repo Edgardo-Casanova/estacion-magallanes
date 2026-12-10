@@ -1,0 +1,147 @@
+{
+  "version_ficha": "2.0",
+  "oid": "ZTF18aacbogt",
+  "red_origen": "ZTF",
+  "categoria_final": "flare",
+  "clasificacion_detalle": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 186.091288,
+    "dec_deg": 8.696473
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-10 13:04:02 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61384.48388889991,
+    "mjd_catalogo": 61384.48388889991
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.9976,
+    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como STAR (F0II (25291)) (z=+0.00033, ZWARNING=0, sep=0.11\", 7 líneas detectadas)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": true,
+    "categoria_previa": "blazar",
+    "categoria_nueva": "flare",
+    "analisis_previo": "Blazar (Chorro relativista - Alta aceleración)",
+    "regla_previa": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)",
+    "motivo": "SDSS STAR (F0II (25291)), z=+0.00033, sep=0.11\", 7 líneas"
+  },
+  "cinetica": {
+    "n_detecciones_reales": 473,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 3142.23,
+    "salto_magnitud": 2.579,
+    "tasa_historica_mag_dia": 0.0018,
+    "tasa_reciente_mag_dia": 2.1213,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 17.86
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "No aplica (rama estelar)",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": false,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.11,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "F0II (25291)",
+    "redshift_sdss": 0.00033,
+    "z_err_sdss": 1e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": 3.14,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [
+      {
+        "nombre": "Ca II K",
+        "rest_wl": 3934.78,
+        "lam_obs": 3936.07,
+        "estado": "absorcion",
+        "snr": -12.38,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Ca II H",
+        "rest_wl": 3969.59,
+        "lam_obs": 3970.9,
+        "estado": "absorcion",
+        "snr": -55.7,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hδ",
+        "rest_wl": 4102.89,
+        "lam_obs": 4104.24,
+        "estado": "absorcion",
+        "snr": -47.4,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4343.11,
+        "estado": "absorcion",
+        "snr": -46.52,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 4864.28,
+        "estado": "absorcion",
+        "snr": -44.55,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Mg b",
+        "rest_wl": 5176.7,
+        "lam_obs": 5178.4,
+        "estado": "absorcion",
+        "snr": -6.41,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6566.77,
+        "estado": "absorcion",
+        "snr": -28.1,
+        "ew_rest": 3.14
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Na D",
+        "rest_wl": 5894.57,
+        "lam_obs": 5896.51,
+        "estado": "esperada",
+        "snr": -2.11,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (STAR): 7 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_ZTF18aacbogt.png"
+  }
+}

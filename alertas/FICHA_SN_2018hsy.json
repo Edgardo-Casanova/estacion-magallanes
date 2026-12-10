@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 142.62422,
-    "dec_deg": 16.343647
+    "dec_deg": 16.343646
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 11:52:36 UTC",
+    "emision_ficha_utc": "2026-12-10 12:42:55 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.42675929982,
-    "mjd_catalogo": 61379.42675929982
+    "mjd_ultima_fotometria": 61384.48634260008,
+    "mjd_catalogo": 61384.48634260008
   },
   "clasificacion_ia": {
     "clase_alerce": "SNIa",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 406,
+    "n_detecciones_reales": 411,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2953.93,
+    "edad_historica_dias": 2958.99,
     "salto_magnitud": 3.857,
     "tasa_historica_mag_dia": 0.0017,
     "tasa_reciente_mag_dia": 0.0,
@@ -47,10 +47,10 @@
   "entorno_cosmologico": {
     "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "redshift": 0.02891,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 118.73 y 128.59 Mpc",
+    "distancia_hubble_mly": "387.23 a 419.41 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,21 +61,119 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
-    "z_confiable": false,
-    "ew_halfa_rest": null,
-    "emision_halfa_activa": false,
-    "lineas_detectadas": [],
-    "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 1.0,
+    "clase_sdss": "GALAXY",
+    "subclase_sdss": "STARBURST",
+    "redshift_sdss": 0.02891,
+    "z_err_sdss": 1e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": -70.85,
+    "emision_halfa_activa": true,
+    "lineas_detectadas": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 3836.26,
+        "estado": "emision",
+        "snr": 55.8,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Ca II H",
+        "rest_wl": 3969.59,
+        "lam_obs": 4084.34,
+        "estado": "absorcion",
+        "snr": -10.5,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hδ",
+        "rest_wl": 4102.89,
+        "lam_obs": 4221.5,
+        "estado": "absorcion",
+        "snr": -4.92,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4467.19,
+        "estado": "emision",
+        "snr": 9.49,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 5003.25,
+        "estado": "emision",
+        "snr": 33.93,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O III]",
+        "rest_wl": 5008.24,
+        "lam_obs": 5153.02,
+        "estado": "emision",
+        "snr": 62.71,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Mg b",
+        "rest_wl": 5176.7,
+        "lam_obs": 5326.35,
+        "estado": "absorcion",
+        "snr": -4.54,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6754.38,
+        "estado": "emision",
+        "snr": 101.73,
+        "ew_rest": -70.85
+      },
+      {
+        "nombre": "[N II]",
+        "rest_wl": 6585.27,
+        "lam_obs": 6775.64,
+        "estado": "emision",
+        "snr": 47.58,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[S II]",
+        "rest_wl": 6725.5,
+        "lam_obs": 6919.92,
+        "estado": "emision",
+        "snr": 54.92,
+        "ew_rest": null
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Ca II K",
+        "rest_wl": 3934.78,
+        "lam_obs": 4048.53,
+        "estado": "esperada",
+        "snr": -2.15,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Na D",
+        "rest_wl": 5894.57,
+        "lam_obs": 6064.97,
+        "estado": "esperada",
+        "snr": -3.9,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (GALAXY): 10 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_SN_2018hsy.png"
   }
 }
