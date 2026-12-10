@@ -10,11 +10,11 @@
     "dec_deg": 8.084889
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-08 15:19:19 UTC",
+    "emision_ficha_utc": "2026-12-10 11:35:47 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61382.52689810004,
-    "mjd_catalogo": 61382.52689810004
+    "mjd_ultima_fotometria": 61384.444629599806,
+    "mjd_catalogo": 61384.444629599806
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1201,
+    "n_detecciones_reales": 1205,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2957.05,
+    "edad_historica_dias": 2958.96,
     "salto_magnitud": 2.901,
     "tasa_historica_mag_dia": 0.3218,
     "tasa_reciente_mag_dia": 0.0375,
@@ -61,21 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.12,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "BROADLINE",
+    "redshift_sdss": 0.51543,
+    "z_err_sdss": 0.00044,
+    "zwarning": 4,
     "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "nota": "Espectro de archivo SDSS con ZWARNING=4: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "data/quimica_halfa_ZTF18aalnilz.png"
   }
 }
