@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 327.424431,
-    "dec_deg": 3.380954
+    "dec_deg": 3.380953
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-08 04:59:12 UTC",
+    "emision_ficha_utc": "2026-12-10 02:33:28 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61382.11956019979,
-    "mjd_catalogo": 61382.11956019979
+    "mjd_ultima_fotometria": 61384.08782410016,
+    "mjd_catalogo": 61384.08782410016
   },
   "clasificacion_ia": {
     "clase_alerce": "Blazar",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 524,
+    "n_detecciones_reales": 527,
     "banda_evaluada": "r",
-    "edad_historica_dias": 3012.83,
+    "edad_historica_dias": 3014.79,
     "salto_magnitud": 2.074,
     "tasa_historica_mag_dia": 0.0054,
-    "tasa_reciente_mag_dia": 0.0015,
+    "tasa_reciente_mag_dia": 0.0039,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.95
   },
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J214941.86+032251.4",
-    "separacion_galaxia_arcsec": 0.11,
-    "redshift": 0.28,
-    "fuente_redshift": "NASA NED",
-    "distancia_hubble_mpc": "Entre 1149.89 y 1245.43 Mpc",
-    "distancia_hubble_mly": "3750.43 a 4062.04 M Años luz"
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,21 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.07,
-    "clase_sdss": "QSO",
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
     "subclase_sdss": null,
-    "redshift_sdss": 1.28419,
-    "z_err_sdss": 0.00026,
-    "zwarning": 4,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
     "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Espectro de archivo SDSS con ZWARNING=4: redshift no confiable para identificación de líneas.",
-    "ruta_grafico": "data/quimica_halfa_ZTF18abuehxo.png"
+    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28327.424431%2C3.380953%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x77c2e8773250>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "ruta_grafico": null
   }
 }

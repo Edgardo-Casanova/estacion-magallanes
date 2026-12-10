@@ -1,0 +1,123 @@
+{
+  "version_ficha": "2.0",
+  "oid": "ZTF18aborhof",
+  "red_origen": "ZTF",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 354.531911,
+    "dec_deg": 3.446912
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-10 03:08:57 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61384.085416700225,
+    "mjd_catalogo": 61384.085416700225
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "Blazar",
+    "probabilidad": 0.9781,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 520,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 3029.75,
+    "salto_magnitud": 2.487,
+    "tasa_historica_mag_dia": 0.0089,
+    "tasa_reciente_mag_dia": 0.0,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 17.96
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.26898,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 1104.63 y 1196.41 Mpc",
+    "distancia_hubble_mly": "3602.83 a 3902.17 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.11,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "STARFORMING BROADLINE",
+    "redshift_sdss": 0.26898,
+    "z_err_sdss": 7e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": -32.93,
+    "emision_halfa_activa": true,
+    "lineas_detectadas": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 4731.38,
+        "estado": "emision",
+        "snr": 30.06,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 6170.66,
+        "estado": "emision",
+        "snr": 11.58,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O III]",
+        "rest_wl": 5008.24,
+        "lam_obs": 6355.37,
+        "estado": "emision",
+        "snr": 25.6,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 8330.38,
+        "estado": "emision",
+        "snr": 53.67,
+        "ew_rest": -32.93
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 5509.52,
+        "estado": "esperada",
+        "snr": 3.74,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (QSO): 4 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "data/quimica_halfa_ZTF18aborhof.png"
+  }
+}
