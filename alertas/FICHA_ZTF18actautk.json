@@ -6,19 +6,19 @@
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 89.678285,
+    "ra_deg": 89.678283,
     "dec_deg": 0.107071
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 10:47:51 UTC",
+    "emision_ficha_utc": "2026-12-11 11:41:10 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.40133100003,
-    "mjd_catalogo": 61384.40133100003
+    "mjd_ultima_fotometria": 61385.42011569999,
+    "mjd_catalogo": 61385.42011569999
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
-    "probabilidad": 0.9864,
+    "probabilidad": 0.9908,
     "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 838,
+    "n_detecciones_reales": 843,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2934.04,
+    "edad_historica_dias": 2935.06,
     "salto_magnitud": 4.728,
     "tasa_historica_mag_dia": 0.0064,
     "tasa_reciente_mag_dia": 0.1093,
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "sin_espectro",
+    "estado_consulta": "error_red",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Sin datos espectroscópicos públicos en SDSS",
+    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%2889.678283%2C0.107071%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x7aead8e55f90>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
     "ruta_grafico": null
   }
 }
