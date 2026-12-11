@@ -6,19 +6,19 @@
   "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 42.171311,
+    "ra_deg": 42.171309,
     "dec_deg": 14.306226
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 05:46:50 UTC",
+    "emision_ficha_utc": "2026-12-11 05:52:14 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.17421300011,
-    "mjd_catalogo": 61380.17421300011
+    "mjd_ultima_fotometria": 61385.21357640019,
+    "mjd_catalogo": 61385.21357640019
   },
   "clasificacion_ia": {
     "clase_alerce": "SNIa",
-    "probabilidad": 0.9973,
+    "probabilidad": 0.9988,
     "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 62,
+    "n_detecciones_reales": 71,
     "banda_evaluada": "r",
-    "edad_historica_dias": 52.75,
+    "edad_historica_dias": 57.79,
     "salto_magnitud": 3.591,
     "tasa_historica_mag_dia": 0.1799,
-    "tasa_reciente_mag_dia": 0.0443,
+    "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 16.26
   },
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026afnj"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J024841.16+141800.9",
-    "separacion_galaxia_arcsec": 21.49,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
