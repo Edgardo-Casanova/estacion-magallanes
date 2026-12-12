@@ -126875,13 +126875,13 @@
     },
     {
         "oid": "ZTF17aaanptd",
-        "ra": 104.3129763125488,
-        "dec": -6.261860160069962,
+        "ra": 104.31297620875854,
+        "dec": -6.261862053387238,
         "tipo": "nova",
         "survey": "ZTF",
         "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
         "vip": false,
-        "mjd_deteccion": 61369.4146412001,
+        "mjd_deteccion": 61386.38216440007,
         "img_url": "data/curva_luz_ZTF17aaanptd.png"
     },
     {
@@ -126908,13 +126908,13 @@
     },
     {
         "oid": "ZTF18actbmbk",
-        "ra": 103.88580375768234,
-        "dec": 0.6216927529873211,
-        "tipo": "blazar",
+        "ra": 103.88580254844345,
+        "dec": 0.6216894334543833,
+        "tipo": "agn",
         "survey": "ZTF",
-        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61366.379166699946,
+        "mjd_deteccion": 61386.38216440007,
         "img_url": "data/curva_luz_ZTF18actbmbk.png"
     },
     {
@@ -126996,13 +126996,13 @@
     },
     {
         "oid": "ZTF21acmjtpr",
-        "ra": 104.51606870357902,
-        "dec": -3.3506686258630016,
+        "ra": 104.51606927161883,
+        "dec": -3.350669443024757,
         "tipo": "nova",
         "survey": "ZTF",
         "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
         "vip": false,
-        "mjd_deteccion": 61366.379166699946,
+        "mjd_deteccion": 61386.38216440007,
         "img_url": "data/curva_luz_ZTF21acmjtpr.png"
     },
     {
@@ -162523,5 +162523,93 @@
         "vip": false,
         "mjd_deteccion": 61386.35472222222,
         "img_url": "data/curva_luz_SN_2026ajsb.png"
+    },
+    {
+        "oid": "ZTF18actcrvp",
+        "ra": 116.61269403696288,
+        "dec": -2.4303666249303153,
+        "tipo": "agn",
+        "survey": "ZTF",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "mjd_deteccion": 61386.382638900075,
+        "img_url": "data/curva_luz_ZTF18actcrvp.png"
+    },
+    {
+        "oid": "ZTF20aahxuvf",
+        "ra": 107.06712851921678,
+        "dec": -3.4299775782850674,
+        "tipo": "nova",
+        "survey": "ZTF",
+        "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
+        "vip": false,
+        "mjd_deteccion": 61386.38216440007,
+        "img_url": "data/curva_luz_ZTF20aahxuvf.png"
+    },
+    {
+        "oid": "ZTF18aciahth",
+        "ra": 103.69358865275018,
+        "dec": -5.640219021682816,
+        "tipo": "agn",
+        "survey": "ZTF",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "mjd_deteccion": 61386.38216440007,
+        "img_url": "data/curva_luz_ZTF18aciahth.png"
+    },
+    {
+        "oid": "ZTF18actlexw",
+        "ra": 106.51161986901155,
+        "dec": -4.850235158598725,
+        "tipo": "agn",
+        "survey": "ZTF",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "mjd_deteccion": 61386.38216440007,
+        "img_url": "data/curva_luz_ZTF18actlexw.png"
+    },
+    {
+        "oid": "ZTF22absiyeg",
+        "ra": 104.50842447696,
+        "dec": -2.9405331264811347,
+        "tipo": "nova",
+        "survey": "ZTF",
+        "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
+        "vip": false,
+        "mjd_deteccion": 61386.38216440007,
+        "img_url": "data/curva_luz_ZTF22absiyeg.png"
+    },
+    {
+        "oid": "ZTF18actcper",
+        "ra": 105.13604146341432,
+        "dec": -5.702016778803796,
+        "tipo": "nova",
+        "survey": "ZTF",
+        "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
+        "vip": false,
+        "mjd_deteccion": 61386.38216440007,
+        "img_url": "data/curva_luz_ZTF18actcper.png"
+    },
+    {
+        "oid": "ZTF18actbpgf",
+        "ra": 105.07801528242035,
+        "dec": -3.5187802196776397,
+        "tipo": "nova",
+        "survey": "ZTF",
+        "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
+        "vip": false,
+        "mjd_deteccion": 61386.38216440007,
+        "img_url": "data/curva_luz_ZTF18actbpgf.png"
+    },
+    {
+        "oid": "ZTF18acrvcwk",
+        "ra": 107.89153354342122,
+        "dec": 0.4903211797315488,
+        "tipo": "nova",
+        "survey": "ZTF",
+        "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
+        "vip": false,
+        "mjd_deteccion": 61386.38216440007,
+        "img_url": "data/curva_luz_ZTF18acrvcwk.png"
     }
 ]
