@@ -1,0 +1,63 @@
+{
+  "version_ficha": "2.0",
+  "oid": "SN 2026akux",
+  "red_origen": "TNS_GLOBAL",
+  "red_descubrimiento": "ZTF",
+  "categoria_final": "supernova",
+  "clasificacion_detalle": "SN Ic-BL",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 13.308736,
+    "dec_deg": -13.162026
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-12 12:05:42 UTC",
+    "descubrimiento_utc": "2026-11-25 04:09:32.999 UTC",
+    "actualizacion_tns_utc": "2026-12-12 11:47:01 UTC",
+    "mjd_ultima_fotometria": 61383.1494907001,
+    "mjd_catalogo": 61386.4909837963
+  },
+  "clasificacion_ia": {
+    "clase_alerce": null,
+    "probabilidad": null,
+    "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
+  },
+  "cinetica": {
+    "n_detecciones_reales": 13,
+    "banda_evaluada": null,
+    "edad_historica_dias": null,
+    "salto_magnitud": null,
+    "tasa_historica_mag_dia": null,
+    "tasa_reciente_mag_dia": null,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 18.56
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": "SN 2026akux",
+    "url_tns": "https://www.wis-tns.org/object/2026akux"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "Ver registro TNS",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.038,
+    "fuente_redshift": "TNS / IAU",
+    "distancia_hubble_mpc": "Entre 156.06 y 169.02 Mpc",
+    "distancia_hubble_mly": "508.99 a 551.28 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "fuente": "TNS / IAU",
+    "nota": "Clasificación espectroscópica confirmada en el Transient Name Server.",
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": []
+  }
+}
