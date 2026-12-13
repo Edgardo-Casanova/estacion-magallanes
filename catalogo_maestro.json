@@ -163711,5 +163711,27 @@
         "vip": false,
         "mjd_deteccion": 61387.36984953703,
         "img_url": "data/curva_luz_SN_2026aggo.png"
+    },
+    {
+        "oid": "SN 2026aklj",
+        "ra": 66.963169736502,
+        "dec": 10.731604975245,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN II",
+        "vip": false,
+        "mjd_deteccion": 61387.40263888889,
+        "img_url": "data/curva_luz_SN_2026aklj.png"
+    },
+    {
+        "oid": "SN 2026aips",
+        "ra": 353.52645709892,
+        "dec": 1.0095726202225,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ia",
+        "vip": false,
+        "mjd_deteccion": 61387.41579861111,
+        "img_url": "data/curva_luz_SN_2026aips.png"
     }
 ]
