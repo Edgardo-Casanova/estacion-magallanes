@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF25acgdmlk",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "blazar",
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 33.070296,
-    "dec_deg": -2.365438
+    "ra_deg": 33.0703,
+    "dec_deg": -2.365444
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:24:05 UTC",
+    "emision_ficha_utc": "2026-12-14 06:44:38 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61369.2975,
-    "mjd_catalogo": 61369.29752309993
+    "mjd_ultima_fotometria": 61388.217650500126,
+    "mjd_catalogo": 61388.217650500126
   },
   "clasificacion_ia": {
-    "clase_alerce": "Blazar",
-    "probabilidad": 0.747,
-    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+    "clase_alerce": "AGN",
+    "probabilidad": 0.6998,
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 382.1,
-    "salto_magnitud": 1.6,
-    "tasa_historica_mag_dia": 0.004,
-    "tasa_reciente_mag_dia": 1.036,
+    "n_detecciones_reales": 100,
+    "banda_evaluada": "i",
+    "edad_historica_dias": 401.02,
+    "salto_magnitud": 1.758,
+    "tasa_historica_mag_dia": 0.0141,
+    "tasa_reciente_mag_dia": 0.4886,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.13
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J021216.88-022155.7",
+    "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
-    "redshift": 0.16927,
-    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
-    "distancia_hubble_mpc": "Entre 695.15 y 752.91 Mpc",
-    "distancia_hubble_mly": "2267.27 a 2455.65 M Años luz"
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -51,122 +58,24 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.27,
-    "clase_sdss": "GALAXY",
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
     "subclase_sdss": null,
-    "redshift_sdss": 0.16927,
-    "z_err_sdss": 4e-05,
-    "zwarning": 0,
-    "z_confiable": true,
-    "ew_halfa_rest": 0.85,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "Ca II K",
-        "rest_wl": 3934.78,
-        "lam_obs": 4600.81,
-        "estado": "absorcion",
-        "snr": -14.23,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Ca II H",
-        "rest_wl": 3969.59,
-        "lam_obs": 4641.51,
-        "estado": "absorcion",
-        "snr": -19.82,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hβ",
-        "rest_wl": 4862.68,
-        "lam_obs": 5685.78,
-        "estado": "absorcion",
-        "snr": -5.45,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg b",
-        "rest_wl": 5176.7,
-        "lam_obs": 6052.95,
-        "estado": "absorcion",
-        "snr": -9.52,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Na D",
-        "rest_wl": 5894.57,
-        "lam_obs": 6892.33,
-        "estado": "absorcion",
-        "snr": -11.45,
-        "ew_rest": null
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "[O II]",
-        "rest_wl": 3728.48,
-        "lam_obs": 4359.59,
-        "estado": "esperada",
-        "snr": 0.18,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hδ",
-        "rest_wl": 4102.89,
-        "lam_obs": 4797.38,
-        "estado": "esperada",
-        "snr": -2.66,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hγ",
-        "rest_wl": 4341.68,
-        "lam_obs": 5076.59,
-        "estado": "esperada",
-        "snr": 4.63,
-        "ew_rest": null
-      },
-      {
-        "nombre": "[O III]",
-        "rest_wl": 5008.24,
-        "lam_obs": 5855.98,
-        "estado": "esperada",
-        "snr": -3.16,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hα",
-        "rest_wl": 6564.61,
-        "lam_obs": 7675.79,
-        "estado": "esperada",
-        "snr": -5.53,
-        "ew_rest": 0.85
-      },
-      {
-        "nombre": "[N II]",
-        "rest_wl": 6585.27,
-        "lam_obs": 7699.95,
-        "estado": "esperada",
-        "snr": 1.28,
-        "ew_rest": null
-      },
-      {
-        "nombre": "[S II]",
-        "rest_wl": 6725.5,
-        "lam_obs": 7863.91,
-        "estado": "esperada",
-        "snr": 2.4,
-        "ew_rest": null
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (GALAXY): 5 línea(s) detectada(s), 7 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF25acgdmlk.png"
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%2833.070300%2C-2.365444%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x7c1b72ed7110>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "ruta_grafico": null
   }
 }

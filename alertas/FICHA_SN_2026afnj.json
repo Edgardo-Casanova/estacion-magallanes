@@ -10,15 +10,15 @@
     "dec_deg": 14.306226
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-11 05:52:14 UTC",
+    "emision_ficha_utc": "2026-12-14 06:31:54 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61385.21357640019,
-    "mjd_catalogo": 61385.21357640019
+    "mjd_ultima_fotometria": 61388.22047450021,
+    "mjd_catalogo": 61388.22047450021
   },
   "clasificacion_ia": {
     "clase_alerce": "SNIa",
-    "probabilidad": 0.9988,
+    "probabilidad": 0.9992,
     "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 71,
+    "n_detecciones_reales": 76,
     "banda_evaluada": "r",
-    "edad_historica_dias": 57.79,
+    "edad_historica_dias": 60.8,
     "salto_magnitud": 3.591,
     "tasa_historica_mag_dia": 0.1799,
     "tasa_reciente_mag_dia": 0.0,
