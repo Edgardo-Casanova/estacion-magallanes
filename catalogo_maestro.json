@@ -95679,13 +95679,13 @@
     },
     {
         "oid": "313853517399326846",
-        "ra": 149.1043438058367,
-        "dec": 3.300537447949839,
-        "tipo": "agn",
+        "ra": 149.10434388434265,
+        "dec": 3.300537466544554,
+        "tipo": "blazar",
         "survey": "LSST",
-        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61383.332711966345,
+        "mjd_deteccion": 61388.32780145122,
         "img_url": "data/curva_luz_313853517399326846.png"
     },
     {
@@ -148611,8 +148611,8 @@
     },
     {
         "oid": "313853518021656712",
-        "ra": 149.36386274079595,
-        "dec": 0.635155646569661,
+        "ra": 149.36386410165622,
+        "dec": 0.6351566344769293,
         "tipo": "supernova",
         "survey": "LSST",
         "analisis": "Candidata (Esperando confirmación TNS)",
@@ -149282,13 +149282,13 @@
     },
     {
         "oid": "171303967394889777",
-        "ra": 151.09812019808592,
-        "dec": 1.1442902848608647,
+        "ra": 151.09812114311623,
+        "dec": 1.1442894411786526,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61383.33269733316,
+        "mjd_deteccion": 61388.32762136205,
         "img_url": "data/curva_luz_171303967394889777.png"
     },
     {
@@ -149744,13 +149744,13 @@
     },
     {
         "oid": "313871013227528407",
-        "ra": 148.838266261643,
-        "dec": 3.065076449388002,
-        "tipo": "agn",
+        "ra": 148.83827428819865,
+        "dec": 3.0650769989316875,
+        "tipo": "blazar",
         "survey": "LSST",
-        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61380.33029906865,
+        "mjd_deteccion": 61388.32784774265,
         "img_url": "data/curva_luz_313871013227528407.png"
     },
     {
@@ -159886,13 +159886,13 @@
     },
     {
         "oid": "313871013154127902",
-        "ra": 150.74383143087258,
-        "dec": 1.9835819716867875,
+        "ra": 150.7438314347494,
+        "dec": 1.9835819610878802,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61383.33278292198,
+        "mjd_deteccion": 61388.327852871225,
         "img_url": "data/curva_luz_313871013154127902.png"
     },
     {
@@ -159919,13 +159919,13 @@
     },
     {
         "oid": "171303967389646850",
-        "ra": 150.8724346822829,
-        "dec": 3.062022449904613,
+        "ra": 150.8724348426116,
+        "dec": 3.0620218093959077,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61383.33291107605,
+        "mjd_deteccion": 61388.32797481486,
         "img_url": "data/curva_luz_171303967389646850.png"
     },
     {
@@ -165834,5 +165834,27 @@
         "vip": false,
         "mjd_deteccion": 61388.32762136205,
         "img_url": "data/curva_luz_313871013300928631.png"
+    },
+    {
+        "oid": "170032907656102757",
+        "ra": 150.85645811090038,
+        "dec": 3.768493812355179,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "mjd_deteccion": 61388.32757466912,
+        "img_url": "data/curva_luz_170032907656102757.png"
+    },
+    {
+        "oid": "AT 2026anhm",
+        "ra": 151.49999955414427,
+        "dec": 2.4558059591390062,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración) [Registrado en TNS]",
+        "vip": false,
+        "mjd_deteccion": 61388.32766957639,
+        "img_url": "data/curva_luz_AT_2026anhm.png"
     }
 ]
