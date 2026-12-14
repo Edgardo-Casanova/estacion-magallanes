@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "313875415090331669",
   "red_origen": "LSST",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 150.050561,
-    "dec_deg": 1.222373
+    "ra_deg": 150.05056,
+    "dec_deg": 1.222374
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-08 11:27:02 UTC",
+    "emision_ficha_utc": "2026-12-14 08:26:21 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61382.343961047394,
-    "mjd_catalogo": 61382.343961047394
+    "mjd_ultima_fotometria": 61388.3219509498,
+    "mjd_catalogo": 61388.3219509498
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
     "probabilidad": 0.6193,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,13 +30,13 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 867,
+    "n_detecciones_reales": 906,
     "banda_evaluada": "u",
-    "edad_historica_dias": 353.02,
+    "edad_historica_dias": 359.0,
     "salto_magnitud": 3.302,
     "tasa_historica_mag_dia": 0.011,
-    "tasa_reciente_mag_dia": 0.0468,
-    "decaimiento_rapido_detectado": false,
+    "tasa_reciente_mag_dia": 0.6041,
+    "decaimiento_rapido_detectado": true,
     "mag_pico": 20.78
   },
   "escudo_tns": {
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J100012.14+011320.5",
-    "separacion_galaxia_arcsec": 0.02,
-    "redshift": 1.6283,
-    "fuente_redshift": "NASA NED",
-    "distancia_hubble_mpc": "Entre 6687.01 y 7242.61 Mpc",
-    "distancia_hubble_mly": "21810.10 a 23622.21 M Años luz"
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",

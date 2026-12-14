@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "313756671122866189",
   "red_origen": "LSST",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 51.75396,
-    "dec_deg": -29.282217
+    "ra_deg": 51.753958,
+    "dec_deg": -29.282218
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 06:04:25 UTC",
+    "emision_ficha_utc": "2026-12-14 09:34:30 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.22824004208,
-    "mjd_catalogo": 61380.22824004208
+    "mjd_ultima_fotometria": 61388.312399509465,
+    "mjd_catalogo": 61388.312399509465
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.947,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 87,
+    "n_detecciones_reales": 91,
     "banda_evaluada": "r",
-    "edad_historica_dias": 378.0,
-    "salto_magnitud": 1.874,
-    "tasa_historica_mag_dia": 0.0068,
-    "tasa_reciente_mag_dia": 0.2159,
-    "decaimiento_rapido_detectado": true,
-    "mag_pico": 21.77
+    "edad_historica_dias": 386.09,
+    "salto_magnitud": 2.0,
+    "tasa_historica_mag_dia": 0.0065,
+    "tasa_reciente_mag_dia": 0.0376,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 21.64
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J032700.94-291656.3",
-    "separacion_galaxia_arcsec": 0.42,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
