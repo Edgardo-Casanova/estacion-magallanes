@@ -165889,5 +165889,38 @@
         "vip": false,
         "mjd_deteccion": 61388.693761574075,
         "img_url": "data/curva_luz_SN_2026aksg.png"
+    },
+    {
+        "oid": "SN 2026anil",
+        "ra": 182.1954824,
+        "dec": 19.7212373,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN",
+        "vip": false,
+        "mjd_deteccion": 61388.73310185185,
+        "img_url": "data/curva_luz_SN_2026anil.png"
+    },
+    {
+        "oid": "AT 2026amtd",
+        "ra": 101.0803205,
+        "dec": 28.8449599,
+        "tipo": "nova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "CV",
+        "vip": false,
+        "mjd_deteccion": 61388.7425,
+        "img_url": "data/curva_luz_AT_2026amtd.png"
+    },
+    {
+        "oid": "AT 2026alzq",
+        "ra": 95.0330299,
+        "dec": 1.3806958,
+        "tipo": "nova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "CV",
+        "vip": false,
+        "mjd_deteccion": 61388.745254629626,
+        "img_url": "data/curva_luz_AT_2026alzq.png"
     }
 ]
