@@ -10,11 +10,11 @@
     "dec_deg": 2.90049
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-08 11:50:59 UTC",
+    "emision_ficha_utc": "2026-12-14 10:56:39 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61382.344007039705,
-    "mjd_catalogo": 61382.344007039705
+    "mjd_ultima_fotometria": 61388.33334849153,
+    "mjd_catalogo": 61388.33334849153
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 845,
+    "n_detecciones_reales": 946,
     "banda_evaluada": "z",
-    "edad_historica_dias": 358.1,
+    "edad_historica_dias": 364.09,
     "salto_magnitud": 9.301,
     "tasa_historica_mag_dia": 0.6511,
-    "tasa_reciente_mag_dia": 0.0234,
+    "tasa_reciente_mag_dia": 1.0627,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 19.32
   },
@@ -61,87 +61,21 @@
     "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.23,
-    "clase_sdss": "STAR",
-    "subclase_sdss": "F5",
-    "redshift_sdss": 0.00032,
-    "z_err_sdss": 2e-05,
-    "zwarning": 0,
-    "z_confiable": true,
-    "ew_halfa_rest": 1.54,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "Ca II K",
-        "rest_wl": 3934.78,
-        "lam_obs": 3936.04,
-        "estado": "absorcion",
-        "snr": -21.68,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Ca II H",
-        "rest_wl": 3969.59,
-        "lam_obs": 3970.86,
-        "estado": "absorcion",
-        "snr": -22.69,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hδ",
-        "rest_wl": 4102.89,
-        "lam_obs": 4104.2,
-        "estado": "absorcion",
-        "snr": -6.32,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hβ",
-        "rest_wl": 4862.68,
-        "lam_obs": 4864.24,
-        "estado": "absorcion",
-        "snr": -16.9,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg b",
-        "rest_wl": 5176.7,
-        "lam_obs": 5178.36,
-        "estado": "absorcion",
-        "snr": -8.51,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hα",
-        "rest_wl": 6564.61,
-        "lam_obs": 6566.71,
-        "estado": "absorcion",
-        "snr": -11.8,
-        "ew_rest": 1.54
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "Hγ",
-        "rest_wl": 4341.68,
-        "lam_obs": 4343.07,
-        "estado": "esperada",
-        "snr": -4.87,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Na D",
-        "rest_wl": 5894.57,
-        "lam_obs": 5896.46,
-        "estado": "esperada",
-        "snr": 0.15,
-        "ew_rest": null
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (STAR): 6 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_313853517411385444.png"
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }

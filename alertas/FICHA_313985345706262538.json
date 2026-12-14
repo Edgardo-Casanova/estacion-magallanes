@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "313985345706262538",
   "red_origen": "LSST",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 150.700641,
-    "dec_deg": 3.532218
+    "dec_deg": 3.532219
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-08 12:29:05 UTC",
+    "emision_ficha_utc": "2026-12-14 12:30:42 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61382.34398543106,
-    "mjd_catalogo": 61382.34398543106
+    "mjd_ultima_fotometria": 61388.332754448566,
+    "mjd_catalogo": 61388.332754448566
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
     "probabilidad": 0.772,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 787,
+    "n_detecciones_reales": 912,
     "banda_evaluada": "z",
-    "edad_historica_dias": 328.2,
-    "salto_magnitud": 1.189,
-    "tasa_historica_mag_dia": 0.004,
-    "tasa_reciente_mag_dia": 0.02,
+    "edad_historica_dias": 334.19,
+    "salto_magnitud": 1.275,
+    "tasa_historica_mag_dia": 0.0042,
+    "tasa_reciente_mag_dia": 0.3551,
     "decaimiento_rapido_detectado": true,
-    "mag_pico": 19.71
+    "mag_pico": 19.63
   },
   "escudo_tns": {
     "interceptado": false,
@@ -47,10 +47,10 @@
   "entorno_cosmologico": {
     "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
-    "redshift": 1.48179,
-    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
-    "distancia_hubble_mpc": "Entre 6085.34 y 6590.94 Mpc",
-    "distancia_hubble_mly": "19847.69 a 21496.75 M Años luz"
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,55 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.04,
-    "clase_sdss": "QSO",
-    "subclase_sdss": "BROADLINE",
-    "redshift_sdss": 1.48179,
-    "z_err_sdss": 0.00013,
-    "zwarning": 0,
-    "z_confiable": true,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "C IV",
-        "rest_wl": 1549.48,
-        "lam_obs": 3845.48,
-        "estado": "emision",
-        "snr": 61.91,
-        "ew_rest": null
-      },
-      {
-        "nombre": "C III]",
-        "rest_wl": 1908.73,
-        "lam_obs": 4737.06,
-        "estado": "emision",
-        "snr": 99.69,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg II",
-        "rest_wl": 2799.12,
-        "lam_obs": 6946.82,
-        "estado": "emision",
-        "snr": 81.46,
-        "ew_rest": null
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "[O II]",
-        "rest_wl": 3728.48,
-        "lam_obs": 9253.29,
-        "estado": "esperada",
-        "snr": 1.31,
-        "ew_rest": null
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (QSO): 3 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_313985345706262538.png"
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }
