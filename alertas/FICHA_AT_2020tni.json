@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 357.904095,
+    "ra_deg": 357.904096,
     "dec_deg": -12.53737
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 05:03:53 UTC",
+    "emision_ficha_utc": "2026-12-14 05:01:09 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.16824069992,
-    "mjd_catalogo": 61379.16824069992
+    "mjd_ultima_fotometria": 61388.15364579996,
+    "mjd_catalogo": 61388.15364579996
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 587,
+    "n_detecciones_reales": 595,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2716.73,
+    "edad_historica_dias": 2725.71,
     "salto_magnitud": 1.534,
     "tasa_historica_mag_dia": 0.0007,
-    "tasa_reciente_mag_dia": 0.0019,
+    "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.23
   },
