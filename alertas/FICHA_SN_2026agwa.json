@@ -2,55 +2,48 @@
   "version_ficha": "2.0",
   "oid": "SN 2026agwa",
   "red_origen": "TNS_GLOBAL",
+  "red_descubrimiento": "ZTF",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
+  "clasificacion_detalle": "SN Ia",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 181.098588,
-    "dec_deg": 1.890669
+    "ra_deg": 181.098543,
+    "dec_deg": 1.890668
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-07 15:56:21 UTC",
-    "descubrimiento_utc": null,
-    "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61381.508530099876,
-    "mjd_catalogo": 61381.508530099876
+    "emision_ficha_utc": "2026-12-14 01:30:32 UTC",
+    "descubrimiento_utc": "2026-10-25 12:58:52.999 UTC",
+    "actualizacion_tns_utc": "2026-12-14 00:06:23 UTC",
+    "mjd_ultima_fotometria": 61381.54361109994,
+    "mjd_catalogo": 61388.00443287037
   },
   "clasificacion_ia": {
-    "clase_alerce": "SNIa",
-    "probabilidad": 0.8897,
-    "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
-  },
-  "reclasificacion_sdss": {
-    "aplicada": false,
-    "categoria_previa": null,
-    "categoria_nueva": null,
-    "analisis_previo": null,
-    "regla_previa": null,
-    "motivo": null
+    "clase_alerce": null,
+    "probabilidad": null,
+    "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
   },
   "cinetica": {
-    "n_detecciones_reales": 13,
-    "banda_evaluada": "r",
-    "edad_historica_dias": 42.97,
-    "salto_magnitud": 1.421,
-    "tasa_historica_mag_dia": 0.0331,
-    "tasa_reciente_mag_dia": 0.0,
+    "n_detecciones_reales": 14,
+    "banda_evaluada": null,
+    "edad_historica_dias": null,
+    "salto_magnitud": null,
+    "tasa_historica_mag_dia": null,
+    "tasa_reciente_mag_dia": null,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.83
   },
   "escudo_tns": {
-    "interceptado": true,
+    "interceptado": false,
     "nombre_oficial": "SN 2026agwa",
     "url_tns": "https://www.wis-tns.org/object/2026agwa"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J120423.87+015335.3",
-    "separacion_galaxia_arcsec": 9.43,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "Ver registro TNS",
+    "separacion_galaxia_arcsec": null,
+    "redshift": 0.01972,
+    "fuente_redshift": "TNS / IAU",
+    "distancia_hubble_mpc": "Entre 80.98 y 87.71 Mpc",
+    "distancia_hubble_mly": "264.12 a 286.06 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -58,24 +51,13 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "No aplica (rama extragaláctica)"
+    "sed_estado": "No aplica"
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "sin_espectro",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
-    "z_confiable": false,
-    "ew_halfa_rest": null,
-    "emision_halfa_activa": false,
+    "fuente": "TNS / IAU",
+    "nota": "Clasificación espectroscópica confirmada en el Transient Name Server.",
     "lineas_detectadas": [],
-    "lineas_esperadas_sin_senal": [],
-    "nota": "Sin datos espectroscópicos públicos en SDSS",
-    "ruta_grafico": null
+    "lineas_esperadas_sin_senal": []
   }
 }

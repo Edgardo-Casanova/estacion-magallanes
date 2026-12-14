@@ -48940,13 +48940,13 @@
     },
     {
         "oid": "SN 2026aeiq",
-        "ra": 133.84706995322125,
-        "dec": -7.561243384721068,
+        "ra": 133.84706116135,
+        "dec": -7.5613057583668,
         "tipo": "supernova",
         "survey": "TNS_GLOBAL",
-        "analisis": "Candidata (Esperando confirmación TNS) [Interceptado por TNS]",
+        "analisis": "SN Ic",
         "vip": false,
-        "mjd_deteccion": 61371.408738399856,
+        "mjd_deteccion": 61388.00387731481,
         "img_url": "data/curva_luz_SN_2026aeiq.png"
     },
     {
@@ -144552,13 +144552,13 @@
     },
     {
         "oid": "SN 2026agwa",
-        "ra": 181.09858827539932,
-        "dec": 1.8906692750976222,
+        "ra": 181.09854346481,
+        "dec": 1.8906677251053,
         "tipo": "supernova",
         "survey": "TNS_GLOBAL",
-        "analisis": "Candidata (Esperando confirmación TNS) [Registrado en TNS]",
+        "analisis": "SN Ia",
         "vip": false,
-        "mjd_deteccion": 61381.508530099876,
+        "mjd_deteccion": 61388.00443287037,
         "img_url": "data/curva_luz_SN_2026agwa.png"
     },
     {
@@ -164184,5 +164184,38 @@
         "vip": false,
         "mjd_deteccion": 61387.56185185185,
         "img_url": "data/curva_luz_SN_2026ajbt.png"
+    },
+    {
+        "oid": "SN 2026amvx",
+        "ra": 3.38107,
+        "dec": -17.0575,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ia",
+        "vip": false,
+        "mjd_deteccion": 61388.03158564815,
+        "img_url": "data/curva_luz_SN_2026amvx.png"
+    },
+    {
+        "oid": "SN 2026alpy",
+        "ra": 50.1888048,
+        "dec": 41.6036475,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Iax[02cx-like]",
+        "vip": false,
+        "mjd_deteccion": 61388.033101851855,
+        "img_url": "data/curva_luz_SN_2026alpy.png"
+    },
+    {
+        "oid": "SN 2026alxu",
+        "ra": 45.2280654545,
+        "dec": -32.5912772727,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN IIn",
+        "vip": false,
+        "mjd_deteccion": 61388.03530092593,
+        "img_url": "data/curva_luz_SN_2026alxu.png"
     }
 ]

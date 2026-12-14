@@ -2,20 +2,20 @@
   "version_ficha": "2.0",
   "oid": "SN 2026aeiq",
   "red_origen": "TNS_GLOBAL",
-  "red_descubrimiento": "No reportada",
+  "red_descubrimiento": "ZTF",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata (Esperando confirmación TNS) [Interceptado por TNS]",
+  "clasificacion_detalle": "SN Ic",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 133.84707,
-    "dec_deg": -7.561243
+    "ra_deg": 133.847061,
+    "dec_deg": -7.561306
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 01:54:58 UTC",
-    "descubrimiento_utc": null,
-    "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61371.408738399856,
-    "mjd_catalogo": 61371.408738399856
+    "emision_ficha_utc": "2026-12-14 01:30:29 UTC",
+    "descubrimiento_utc": "2026-10-01 12:34:16.000 UTC",
+    "actualizacion_tns_utc": "2026-12-14 00:05:35 UTC",
+    "mjd_ultima_fotometria": 61386.56643520016,
+    "mjd_catalogo": 61388.00387731481
   },
   "clasificacion_ia": {
     "clase_alerce": null,
@@ -23,14 +23,14 @@
     "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
   },
   "cinetica": {
-    "n_detecciones_reales": null,
+    "n_detecciones_reales": 33,
     "banda_evaluada": null,
     "edad_historica_dias": null,
     "salto_magnitud": null,
     "tasa_historica_mag_dia": null,
     "tasa_reciente_mag_dia": null,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.05
   },
   "escudo_tns": {
     "interceptado": false,
@@ -40,10 +40,10 @@
   "entorno_cosmologico": {
     "galaxia_anfitriona": "Ver registro TNS",
     "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "redshift": 0.01972,
+    "fuente_redshift": "TNS / IAU",
+    "distancia_hubble_mpc": "Entre 81.00 y 87.73 Mpc",
+    "distancia_hubble_mly": "264.19 a 286.14 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
