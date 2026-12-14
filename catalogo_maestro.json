@@ -98957,13 +98957,13 @@
     },
     {
         "oid": "170028510474666056",
-        "ra": 149.4633362502709,
-        "dec": 3.299259187726046,
+        "ra": 149.4633352383204,
+        "dec": 3.2992594482271196,
         "tipo": "nova",
         "survey": "LSST",
         "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
         "vip": false,
-        "mjd_deteccion": 61355.33762557227,
+        "mjd_deteccion": 61388.327925405705,
         "img_url": "data/curva_luz_170028510474666056.png"
     },
     {
@@ -114005,8 +114005,8 @@
     },
     {
         "oid": "170028500564049936",
-        "ra": 149.40912106698676,
-        "dec": 3.0623928531632076,
+        "ra": 149.40912104284132,
+        "dec": 3.062392803297859,
         "tipo": "nova",
         "survey": "LSST",
         "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
@@ -114313,13 +114313,13 @@
     },
     {
         "oid": "313853533167288351",
-        "ra": 149.93125498671895,
-        "dec": 1.4091369814037211,
-        "tipo": "agn",
+        "ra": 149.93125454168904,
+        "dec": 1.409136947458711,
+        "tipo": "blazar",
         "survey": "LSST",
-        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61382.34303393529,
+        "mjd_deteccion": 61388.32795333545,
         "img_url": "data/curva_luz_313853533167288351.png"
     },
     {
@@ -148908,13 +148908,13 @@
     },
     {
         "oid": "314011776286982147",
-        "ra": 150.48599958033518,
-        "dec": 3.5470080690862424,
+        "ra": 150.4859967343561,
+        "dec": 3.547009421414901,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61382.31753726747,
+        "mjd_deteccion": 61388.32778182345,
         "img_url": "data/curva_luz_314011776286982147.png"
     },
     {
@@ -165768,5 +165768,38 @@
         "vip": false,
         "mjd_deteccion": 61388.32800027993,
         "img_url": "data/curva_luz_313853517457522753.png"
+    },
+    {
+        "oid": "170028512082133896",
+        "ra": 148.52200548895044,
+        "dec": 2.718863686532072,
+        "tipo": "supernova",
+        "survey": "LSST",
+        "analisis": "Candidata (Esperando confirmación TNS)",
+        "vip": false,
+        "mjd_deteccion": 61095.148881820336,
+        "img_url": "data/curva_luz_170028512082133896.png"
+    },
+    {
+        "oid": "313888627087114293",
+        "ra": 151.39336916859878,
+        "dec": 1.8051273327355435,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "mjd_deteccion": 61383.332243397046,
+        "img_url": "data/curva_luz_313888627087114293.png"
+    },
+    {
+        "oid": "313875416836735085",
+        "ra": 150.42933003692076,
+        "dec": 1.8255257061090706,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "mjd_deteccion": 61388.32779766737,
+        "img_url": "data/curva_luz_313875416836735085.png"
     }
 ]
