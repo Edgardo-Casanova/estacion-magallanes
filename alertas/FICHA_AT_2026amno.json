@@ -10,11 +10,11 @@
     "dec_deg": 1.313141
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-09 12:15:18 UTC",
+    "emision_ficha_utc": "2026-12-15 10:20:54 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61383.3327516481,
-    "mjd_catalogo": 61383.3327516481
+    "mjd_ultima_fotometria": 61389.30167416981,
+    "mjd_catalogo": 61389.30167416981
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 172,
+    "n_detecciones_reales": 200,
     "banda_evaluada": "i",
-    "edad_historica_dias": 3.06,
+    "edad_historica_dias": 9.03,
     "salto_magnitud": 1.83,
     "tasa_historica_mag_dia": 1.0954,
     "tasa_reciente_mag_dia": 1.0954,
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026amno"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "SDSS J095753.82+011847.4",
-    "separacion_galaxia_arcsec": 0.22,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

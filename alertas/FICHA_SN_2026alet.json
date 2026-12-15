@@ -4,18 +4,18 @@
   "red_origen": "TNS_GLOBAL",
   "red_descubrimiento": "GOTO",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "SN",
+  "clasificacion_detalle": "SN IIb",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 48.765763,
     "dec_deg": -2.531047
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-04 20:30:39 UTC",
+    "emision_ficha_utc": "2026-12-15 10:38:34 UTC",
     "descubrimiento_utc": "2026-11-30 11:52:09.120 UTC",
-    "actualizacion_tns_utc": "2026-12-04 19:19:33 UTC",
-    "mjd_ultima_fotometria": 61374.29561340017,
-    "mjd_catalogo": 61378.805243055554
+    "actualizacion_tns_utc": "2026-12-15 07:56:12 UTC",
+    "mjd_ultima_fotometria": 61389.19726849999,
+    "mjd_catalogo": 61389.33069444444
   },
   "clasificacion_ia": {
     "clase_alerce": null,
@@ -23,7 +23,7 @@
     "regla_aplicada": "Confirmación espectroscópica oficial IAU / TNS"
   },
   "cinetica": {
-    "n_detecciones_reales": 1,
+    "n_detecciones_reales": 5,
     "banda_evaluada": null,
     "edad_historica_dias": null,
     "salto_magnitud": null,
