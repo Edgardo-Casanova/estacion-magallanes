@@ -6,19 +6,19 @@
   "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 143.190685,
+    "ra_deg": 143.190689,
     "dec_deg": 1.116088
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 12:37:41 UTC",
+    "emision_ficha_utc": "2026-12-15 12:37:40 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.486817100085,
-    "mjd_catalogo": 61384.486817100085
+    "mjd_ultima_fotometria": 61389.482233799994,
+    "mjd_catalogo": 61389.482233799994
   },
   "clasificacion_ia": {
     "clase_alerce": "SNIa",
-    "probabilidad": 0.9894,
+    "probabilidad": 0.9991,
     "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 15,
+    "n_detecciones_reales": 21,
     "banda_evaluada": "g",
-    "edad_historica_dias": 14.0,
-    "salto_magnitud": 0.669,
-    "tasa_historica_mag_dia": 0.0747,
-    "tasa_reciente_mag_dia": 0.0747,
+    "edad_historica_dias": 19.0,
+    "salto_magnitud": 1.42,
+    "tasa_historica_mag_dia": 0.1585,
+    "tasa_reciente_mag_dia": 0.1585,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.45
   },
