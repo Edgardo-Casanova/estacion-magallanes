@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "ZTF19aajwnsl",
   "red_origen": "ZTF",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 175.897331,
     "dec_deg": -0.495125
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-09 19:12:32 UTC",
+    "emision_ficha_utc": "2026-12-16 18:40:06 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61383.54174769996,
-    "mjd_catalogo": 61383.54174769996
+    "mjd_ultima_fotometria": 61390.57958329981,
+    "mjd_catalogo": 61390.57958329981
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9992,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 566,
+    "n_detecciones_reales": 572,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2889.04,
+    "edad_historica_dias": 2896.08,
     "salto_magnitud": 2.168,
     "tasa_historica_mag_dia": 0.0025,
-    "tasa_reciente_mag_dia": 0.0095,
+    "tasa_reciente_mag_dia": 0.0651,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.72
   },
@@ -76,6 +76,6 @@
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS con ZWARNING=80: redshift no confiable para identificación de líneas.",
-    "ruta_grafico": "data/quimica_halfa_ZTF19aajwnsl.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF19aajwnsl.webp"
   }
 }
