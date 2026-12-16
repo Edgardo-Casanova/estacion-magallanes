@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "AT 2019bzj",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración) [Interceptado por TNS]",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 121.219762,
-    "dec_deg": 21.347327
+    "ra_deg": 121.219763,
+    "dec_deg": 21.347336
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 02:58:52 UTC",
+    "emision_ficha_utc": "2026-12-16 15:08:08 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61280.5172,
-    "mjd_catalogo": 61280.517199099995
+    "mjd_ultima_fotometria": 61390.4332059999,
+    "mjd_catalogo": 61390.4332059999
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.972,
-    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2911.0,
-    "salto_magnitud": 2.99,
-    "tasa_historica_mag_dia": 0.001,
-    "tasa_reciente_mag_dia": 0.743,
+    "n_detecciones_reales": 705,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 3020.91,
+    "salto_magnitud": 2.992,
+    "tasa_historica_mag_dia": 0.0011,
+    "tasa_reciente_mag_dia": 0.003,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.04
   },
   "escudo_tns": {
     "interceptado": true,
@@ -38,7 +45,7 @@
     "url_tns": "https://www.wis-tns.org/object/2019bzj"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "SDSS J080444.77+212017.5",
+    "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
     "redshift": 0.12445,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
@@ -51,13 +58,13 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.2,
+    "separacion_arcsec": 0.23,
     "clase_sdss": "QSO",
     "subclase_sdss": "AGN BROADLINE",
     "redshift_sdss": 0.12445,
@@ -110,6 +117,6 @@
     ],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_AT_2019bzj.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_AT_2019bzj.webp"
   }
 }
