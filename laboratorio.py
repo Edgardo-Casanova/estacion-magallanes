@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : laboratorio.py (Centro de Análisis Científico Profundo)
-VERSIÓN    : 21.0 (CURACIÓN ESPECTROSCÓPICA SDSS OPCIÓN A + SQL GET + SAS LITE)
+VERSIÓN    : 22.0 (CURACIÓN ESPECTROSCÓPICA SDSS + CLOUDFLARE R2 WEBP EN RAM)
 =============================================================================
 """
 
@@ -13,11 +13,17 @@ import json
 import time
 import signal
 import warnings
+from pathlib import Path
+
+os.environ.setdefault("AWS_REQUEST_CHECKSUM_CALCULATION", "when_required")
+os.environ.setdefault("AWS_RESPONSE_CHECKSUM_VALIDATION", "when_required")
+
 import requests
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from PIL import Image
 from datetime import datetime, timezone
 from astropy.io import fits
 from astropy.coordinates import SkyCoord
@@ -27,19 +33,31 @@ from astroquery.simbad import Simbad
 from astroquery.ipac.ned import Ned
 from dotenv import load_dotenv
 
-warnings.filterwarnings("ignore")
-load_dotenv()
+try:
+    import boto3
+    from botocore.config import Config as BotoConfig
+except ImportError:
+    boto3 = None
+    BotoConfig = None
 
+warnings.filterwarnings("ignore")
+_BASE_DIR_REPO = Path(__file__).resolve().parent
+load_dotenv(_BASE_DIR_REPO / ".env")
+load_dotenv(_BASE_DIR_REPO.parent / ".env")
+
+R2_PUBLIC_URL_DEFAULT = "https://media.estacionmagallanes.org"
 SDSS_SQL_URL = "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch"
 SDSS_SAS_BASE = "https://dr17.sdss.org/sas/dr17"
 HTTP_HEADERS_MAGALLANES = {
-    "User-Agent": "EstacionMagallanes/21.0 (Observatorio Automatizado Punta Arenas)"
+    "User-Agent": "EstacionMagallanes/22.0 (Observatorio Automatizado Punta Arenas)"
 }
 
 # Parámetros de la regla conservadora de curación espectroscópica SDSS (Opción A)
 SDSS_RECLAS_MAX_SEP_ARCSEC = 1.0
 SDSS_RECLAS_MIN_LINEAS = 1
 SDSS_RECLAS_MAX_ABS_Z_STAR = 0.002
+
+_CLIENTE_R2 = None
 
 
 class TimeoutLaboratorio(Exception):
@@ -262,7 +280,7 @@ def obtener_catalogo_lineas_vacio(clase_sdss, tipo_evento="desconocido"):
 
 
 # =====================================================================
-# ALMACENAMIENTO ESTRUCTURADO Y UTILIDADES FÍSICAS
+# ALMACENAMIENTO ESTRUCTURADO, MOTOR R2 WEBP Y UTILIDADES FÍSICAS
 # =====================================================================
 def guardar_ficha_json(ficha_dict, id_evento):
     id_limpio = sanitizar_oid(id_evento)
@@ -276,13 +294,120 @@ def guardar_ficha_json(ficha_dict, id_evento):
     return ruta
 
 
-def guardar_grafico_memoria(fig, ruta_relativa):
-    os.makedirs(os.path.dirname(ruta_relativa), exist_ok=True)
-    fig.savefig(ruta_relativa, dpi=140, bbox_inches="tight")
-    fig.clf()
-    plt.close(fig)
-    plt.close("all")
-    return ruta_relativa
+def _obtener_cliente_r2():
+    global _CLIENTE_R2
+    if _CLIENTE_R2 is not None:
+        return _CLIENTE_R2
+    if boto3 is None:
+        return None
+    acc = os.getenv("R2_ACCOUNT_ID", "").strip()
+    ak = os.getenv("R2_ACCESS_KEY_ID", "").strip()
+    sk = os.getenv("R2_SECRET_ACCESS_KEY", "").strip()
+    bucket = os.getenv("R2_BUCKET", "").strip()
+    if not (acc and ak and sk and bucket):
+        return None
+    _CLIENTE_R2 = boto3.client(
+        "s3",
+        endpoint_url=f"https://{acc}.r2.cloudflarestorage.com",
+        aws_access_key_id=ak,
+        aws_secret_access_key=sk,
+        region_name="auto",
+        config=BotoConfig(
+            signature_version="s3v4",
+            retries={"max_attempts": 3, "mode": "standard"},
+        ),
+    )
+    return _CLIENTE_R2
+
+
+def sincronizar_pendientes_r2():
+    """
+    Reintenta subir a Cloudflare R2 cualquier gráfico .webp que haya quedado
+    en data/ como respaldo local ante una caída temporal de red, y lo elimina
+    del disco local únicamente tras confirmar la subida.
+    """
+    s3 = _obtener_cliente_r2()
+    bucket = os.getenv("R2_BUCKET", "").strip()
+    if s3 is None or not bucket:
+        return 0
+    carpeta_data = _BASE_DIR_REPO / "data"
+    if not carpeta_data.exists():
+        return 0
+    subidos = 0
+    for ruta_webp in sorted(carpeta_data.glob("*.webp")):
+        try:
+            s3.put_object(
+                Bucket=bucket,
+                Key=ruta_webp.name,
+                Body=ruta_webp.read_bytes(),
+                ContentType="image/webp",
+                CacheControl="public, max-age=3600",
+            )
+            ruta_webp.unlink()
+            subidos += 1
+        except Exception as e:
+            print(f"   [!] Pendiente R2 aún sin conexión ({ruta_webp.name}): {e}")
+            break
+    if subidos > 0:
+        print(f"   [☁️ R2] {subidos} gráfico(s) WebP pendiente(s) sincronizado(s) y limpiado(s) de disco.")
+    return subidos
+
+
+def guardar_grafico_memoria(fig, ruta_relativa, dpi=140):
+    """
+    Renderiza la figura Matplotlib en memoria RAM, la convierte a WebP
+    (lossless=True para quimica_halfa_* y espectro_sed_*, quality=90 para
+    curva_luz_*) y la sube directamente a Cloudflare R2 retornando su URL
+    pública. Solo escribe un respaldo .webp en data/ si la subida remota falla.
+    """
+    nombre_base = os.path.basename(str(ruta_relativa))
+    nombre_webp = os.path.splitext(nombre_base)[0] + ".webp"
+    es_lossless = nombre_webp.startswith(("quimica_halfa_", "espectro_sed_"))
+    public_url = (os.getenv("R2_PUBLIC_URL") or R2_PUBLIC_URL_DEFAULT).rstrip("/")
+
+    with io.BytesIO() as buf_png:
+        try:
+            fig.savefig(buf_png, format="png", dpi=dpi, bbox_inches="tight")
+        finally:
+            fig.clf()
+            plt.close(fig)
+            plt.close("all")
+
+        buf_png.seek(0)
+        with io.BytesIO() as buf_webp:
+            with Image.open(buf_png) as img:
+                if es_lossless:
+                    img.save(buf_webp, format="WEBP", lossless=True, method=6)
+                else:
+                    img.save(buf_webp, format="WEBP", quality=90, method=6)
+            webp_bytes = buf_webp.getvalue()
+
+    s3 = _obtener_cliente_r2()
+    bucket = os.getenv("R2_BUCKET", "").strip()
+    ruta_respaldo_abs = _BASE_DIR_REPO / "data" / nombre_webp
+    ruta_respaldo_rel = f"data/{nombre_webp}"
+
+    if s3 is not None and bucket:
+        try:
+            s3.put_object(
+                Bucket=bucket,
+                Key=nombre_webp,
+                Body=webp_bytes,
+                ContentType="image/webp",
+                CacheControl="public, max-age=3600",
+            )
+            if ruta_respaldo_abs.exists():
+                try:
+                    ruta_respaldo_abs.unlink()
+                except OSError:
+                    pass
+            return f"{public_url}/{nombre_webp}"
+        except Exception as e:
+            print(f"   [!] Error subiendo {nombre_webp} a R2 ({e}). Guardando respaldo local WebP.")
+
+    ruta_respaldo_abs.parent.mkdir(parents=True, exist_ok=True)
+    ruta_respaldo_abs.write_bytes(webp_bytes)
+    return ruta_respaldo_rel
 
 
 def extraer_valor(dato):
@@ -421,7 +546,7 @@ def buscar_espectro_y_fotometria(coordenadas, id_evento):
     ax.set_xlabel(r"Longitud de Onda ($\AA$)", color="lightgray")
     ax.set_ylabel("Flujo Relativo Normalizado", color="lightgray")
     ax.grid(True, color="#2a3444", linestyle=":", alpha=0.6)
-    guardar_grafico_memoria(fig, f"data/espectro_sed_{sanitizar_oid(id_evento)}.png")
+    guardar_grafico_memoria(fig, f"data/espectro_sed_{sanitizar_oid(id_evento)}.webp")
 
     estado = (
         "Emisión infrarroja dominante en reposo (compatible con estrella fría / Enana M)"
@@ -944,7 +1069,7 @@ def _dibujar_espectro_sdss(
     ax.legend(loc="lower right", facecolor="#0d131d", edgecolor="#334155", fontsize=9, framealpha=0.92)
     plt.tight_layout()
 
-    guardar_grafico_memoria(fig, ruta_salida)
+    return guardar_grafico_memoria(fig, ruta_salida)
 
 
 def _plantilla_spec_vacio(estado_consulta="sin_espectro", nota="Sin datos espectroscópicos públicos en SDSS"):
@@ -1102,8 +1227,8 @@ def analizar_espectroscopia_desde_meta(meta_sdss, id_evento, tipo_evento="descon
             else:
                 lineas_esperadas.append(ev_linea)
 
-    ruta_graf = f"data/quimica_halfa_{id_limpio}.png"
-    _dibujar_espectro_sdss(
+    ruta_graf = f"data/quimica_halfa_{id_limpio}.webp"
+    ruta_graf = _dibujar_espectro_sdss(
         lam_v, flujo_v, modelo_v, tiene_modelo_sdss,
         id_evento, clase_sdss, subclase_sdss, z_sdss, z_err, zwarning,
         z_confiable, sep_arcsec, lineas_detectadas, lineas_esperadas, ruta_graf
@@ -1368,7 +1493,7 @@ def ejecutar_pipeline_magallanes(
 
 if __name__ == "__main__":
     print("=====================================================")
-    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v21.0)")
+    print(" ESTACIÓN MAGALLANES - LABORATORIO (MODO LOCAL v22.0)")
     print("=====================================================")
     try:
         ra_input = float(input("\n➤ Ascensión Recta (RA) : "))
