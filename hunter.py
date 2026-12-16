@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : hunter.py (El Cazador Multipropósito)
-VERSIÓN    : 28.0 (4 COMPUERTAS FÍSICAS, INTRABANDA REAL, CURACIÓN SDSS Y FICHA JSON)
+VERSIÓN    : 29.0 (4 COMPUERTAS FÍSICAS, INTRABANDA REAL, CURACIÓN SDSS, FICHA JSON Y R2 WEBP)
 =============================================================================
 """
 
@@ -14,11 +14,14 @@ import math
 import signal
 import zipfile
 import itertools
+from pathlib import Path
 import pandas as pd
 import numpy as np
 import requests
 import json
 import re
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import matplotlib.image as mpimg
@@ -42,12 +45,16 @@ except ImportError:
 from laboratorio import (
     ejecutar_pipeline_magallanes,
     guardar_ficha_json,
+    guardar_grafico_memoria as _guardar_grafico_r2,
+    sincronizar_pendientes_r2,
     calcular_distancia_hubble,
     sanitizar_oid,
 )
 
 warnings.filterwarnings("ignore")
-load_dotenv()
+_BASE_DIR_REPO = Path(__file__).resolve().parent
+load_dotenv(_BASE_DIR_REPO / ".env")
+load_dotenv(_BASE_DIR_REPO.parent / ".env")
 
 # =====================================================================
 # CONFIGURACIÓN DEL ENTORNO LOCAL Y CONTROL DE TIMEOUT
@@ -361,12 +368,10 @@ def consultar_escudo_tns(nombre_interno):
 
 
 # =====================================================================
-# FUNCIONES DE ALMACENAMIENTO LOCAL Y MEMORIA DE TAMIZ
+# FUNCIONES DE ALMACENAMIENTO, R2 WEBP Y MEMORIA DE TAMIZ
 # =====================================================================
-def guardar_grafico_memoria(fig, ruta_relativa):
-    os.makedirs(os.path.dirname(ruta_relativa), exist_ok=True)
-    fig.savefig(ruta_relativa, dpi=150, bbox_inches="tight")
-    plt.close(fig)
+def guardar_grafico_memoria(fig, ruta_relativa, dpi=150):
+    return _guardar_grafico_r2(fig, ruta_relativa, dpi=dpi)
 
 
 def cargar_catalogo_maestro():
@@ -783,8 +788,8 @@ def graficar_curva(det, id_evento, red_descubridora, ra_float, dec_float, tipo_e
     plt.tight_layout(rect=[0, 0.02, 1.0, 0.92])
     plt.suptitle(titulo_vip, fontsize=19, color=color_destaque, fontweight="bold", y=0.98)
 
-    ruta_grafico = f"data/curva_luz_{sanitizar_oid(id_evento)}.png"
-    guardar_grafico_memoria(fig, ruta_grafico)
+    ruta_grafico = f"data/curva_luz_{sanitizar_oid(id_evento)}.webp"
+    return guardar_grafico_memoria(fig, ruta_grafico, dpi=150)
 
 
 # =====================================================================
@@ -965,8 +970,9 @@ def registrar_evento_tns_en_catalogo(
     finally:
         signal.alarm(0)
 
+    url_img_tns = None
     try:
-        graficar_curva(det, id_evento, descubridor, ra_float, dec_float, tipo_evento_final=tipo_evento_tns)
+        url_img_tns = graficar_curva(det, id_evento, descubridor, ra_float, dec_float, tipo_evento_final=tipo_evento_tns)
     except Exception:
         pass
 
@@ -1045,6 +1051,8 @@ def registrar_evento_tns_en_catalogo(
     guardar_ficha_json(ficha_tns, oid_archivo)
 
     try:
+        tiene_espectro_prev = bool(catalogo_dict.get(id_evento, {}).get("tiene_espectro", False))
+
         if clave_previa and clave_previa != id_evento:
             catalogo_dict.pop(clave_previa, None)
 
@@ -1055,7 +1063,6 @@ def registrar_evento_tns_en_catalogo(
                     if catalogo_dict[nom_limpio].get("survey") != "TNS_GLOBAL":
                         catalogo_dict.pop(nom_limpio, None)
 
-        ruta_img = f"data/curva_luz_{oid_archivo}.png"
         catalogo_dict[id_evento] = {
             "oid": id_evento,
             "ra": float(ra_float),
@@ -1064,8 +1071,9 @@ def registrar_evento_tns_en_catalogo(
             "survey": "TNS_GLOBAL",
             "analisis": clasificacion,
             "vip": False,
+            "tiene_espectro": tiene_espectro_prev,
             "mjd_deteccion": float(mjd_catalogo),
-            "img_url": ruta_img if os.path.exists(ruta_img) else None,
+            "img_url": url_img_tns,
         }
         indice_por_codigo[codigo_lower] = id_evento
         return True
@@ -1356,7 +1364,8 @@ def consultar_tns_sur(client, catalogo_dict):
 
 
 def main():
-    print("=== INICIANDO CAZADOR MULTIPROPÓSITO (28.0 - 4 COMPUERTAS FÍSICAS, INTRABANDA REAL, CURACIÓN SDSS Y FICHA JSON) ===")
+    print("=== INICIANDO CAZADOR MULTIPROPÓSITO (29.0 - 4 COMPUERTAS FÍSICAS, INTRABANDA REAL, CURACIÓN SDSS, FICHA JSON Y R2 WEBP) ===")
+    sincronizar_pendientes_r2()
     client = Alerce()
     mjd_reciente = obtener_mjd_rastreo()
     mjd_inicio_patrullaje = round(Time(datetime.now(timezone.utc)).mjd, 4)
@@ -1720,18 +1729,29 @@ def main():
                                 and ficha_generada.get("vip_exoplanetas", False)
                             )
 
-                            graficar_curva(
-                                det,
-                                oid_para_laboratorio,
-                                survey_para_laboratorio,
-                                coordenadas.ra.deg,
-                                coordenadas.dec.deg,
-                                tipo_evento_final,
-                                vip_final,
+                            url_img_cand = None
+                            try:
+                                url_img_cand = graficar_curva(
+                                    det,
+                                    oid_para_laboratorio,
+                                    survey_para_laboratorio,
+                                    coordenadas.ra.deg,
+                                    coordenadas.dec.deg,
+                                    tipo_evento_final,
+                                    vip_final,
+                                )
+                            except Exception as e_graf:
+                                registrar_log(
+                                    f"      [-] Aviso al graficar curva para {oid_para_laboratorio}: {e_graf}",
+                                    log_file,
+                                )
+
+                            tiene_espectro_ev = bool(
+                                isinstance(ficha_generada, dict)
+                                and (ficha_generada.get("espectroscopia") or {}).get("disponible", False)
                             )
 
                             try:
-                                ruta_img_cand = f"data/curva_luz_{sanitizar_oid(oid_para_laboratorio)}.png"
                                 catalogo_dict[str(oid_para_laboratorio)] = {
                                     "oid": str(oid_para_laboratorio),
                                     "ra": float(coordenadas.ra.deg),
@@ -1740,8 +1760,9 @@ def main():
                                     "survey": survey_para_laboratorio,
                                     "analisis": analisis_magallanes + (" [Registrado en TNS]" if nombre_oficial_tns else ""),
                                     "vip": vip_final,
+                                    "tiene_espectro": tiene_espectro_ev,
                                     "mjd_deteccion": float(mjd_alerta_actual),
-                                    "img_url": ruta_img_cand if os.path.exists(ruta_img_cand) else None,
+                                    "img_url": url_img_cand,
                                 }
                             except Exception as e:
                                 registrar_log(f"[!] Error al inyectar {oid_para_laboratorio} al catálogo JSON: {e}", log_file)
@@ -1767,6 +1788,7 @@ def main():
 
     guardar_catalogo_maestro(catalogo_dict)
     guardar_historial_vistos(historial_vistos)
+    sincronizar_pendientes_r2()
     print("=== CATÁLOGO MAESTRO E HISTORIAL ACTUALIZADOS Y GUARDADOS ===")
 
     guardar_mjd_rastreo(mjd_inicio_patrullaje)
