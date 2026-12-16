@@ -10,11 +10,11 @@
     "dec_deg": -1.988707
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 17:12:50 UTC",
+    "emision_ficha_utc": "2026-12-16 17:47:05 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.555138899945,
-    "mjd_catalogo": 61379.555138899945
+    "mjd_ultima_fotometria": 61390.511435199995,
+    "mjd_catalogo": 61390.511435199995
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 736,
+    "n_detecciones_reales": 738,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2910.01,
+    "edad_historica_dias": 2920.97,
     "salto_magnitud": 5.682,
     "tasa_historica_mag_dia": 0.0122,
-    "tasa_reciente_mag_dia": 0.021,
+    "tasa_reciente_mag_dia": 0.0017,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 13.68
   },
@@ -61,21 +61,21 @@
     "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.16,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "OB",
+    "redshift_sdss": 0.00021,
+    "z_err_sdss": 9e-05,
+    "zwarning": 12,
     "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "nota": "Espectro de archivo SDSS con ZWARNING=12: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18acyerom.webp"
   }
 }
