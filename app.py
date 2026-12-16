@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : app.py (Centro de Operaciones, Ciencia Abierta y Telemetría)
-VERSIÓN    : 25.0 (CLASIFICACIÓN ÚNICA, EXPEDIENTE ANCHO COMPLETO Y FICHA JSON)
+VERSIÓN    : 26.0 (CLASIFICACIÓN ÚNICA, EXPEDIENTE ANCHO COMPLETO, FICHA JSON Y R2 WEBP)
 =============================================================================
 """
 
@@ -12,11 +12,18 @@ import os
 import json
 import math
 import re
+import urllib.request
+import urllib.error
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 import plotly.graph_objects as go
 from dotenv import load_dotenv
 
-load_dotenv()
+_BASE_DIR_REPO = Path(__file__).resolve().parent
+load_dotenv(_BASE_DIR_REPO / ".env")
+load_dotenv(_BASE_DIR_REPO.parent / ".env")
+
+R2_PUBLIC_URL = (os.getenv("R2_PUBLIC_URL") or "https://media.estacionmagallanes.org").rstrip("/")
 
 st.set_page_config(
     page_title="Estación Magallanes · Observatorio Automatizado",
@@ -1235,7 +1242,7 @@ def renderizar_visor_aladin(ra_deg, dec_deg, oid_str, altura_px=540):
 
 
 # =====================================================================
-# LECTURA DE CATÁLOGO, FICHAS JSON Y COMPATIBILIDAD RETROACTIVA (.TXT)
+# LECTURA DE CATÁLOGO, CLOUDFLARE R2 WEBP Y FICHAS JSON / RETRO (.TXT)
 # =====================================================================
 def sanitizar_oid(oid):
     return str(oid).strip().replace(" ", "_").replace("/", "-")
@@ -1290,6 +1297,89 @@ def leer_archivo_json(ruta):
         except Exception:
             pass
     return None
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def _estado_url_remota(url):
+    """
+    Verifica de forma liviana y cacheada la disponibilidad de un gráfico WebP
+    en Cloudflare R2. Retorna 'ok', 'no_existe' o 'error_red'.
+    """
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        )
+    }
+    for metodo in ("HEAD", "GET"):
+        hdrs = dict(headers)
+        if metodo == "GET":
+            hdrs["Range"] = "bytes=0-0"
+        req = urllib.request.Request(url, method=metodo, headers=hdrs)
+        try:
+            with urllib.request.urlopen(req, timeout=2.5) as resp:
+                if resp.status in (200, 206):
+                    return "ok"
+            return "no_existe"
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return "no_existe"
+            if metodo == "HEAD" and e.code in (403, 405):
+                continue
+            return "error_red"
+        except Exception:
+            return "error_red"
+    return "error_red"
+
+
+def _extraer_url_r2_webp(nombre_sin_ext, url_preferida=None):
+    if url_preferida:
+        u = str(url_preferida).strip()
+        if u.startswith(("http://", "https://")):
+            if u.lower().endswith(".png"):
+                return u[:-4] + ".webp"
+            return u
+        base = os.path.splitext(os.path.basename(u))[0]
+        if base:
+            return f"{R2_PUBLIC_URL}/{base}.webp"
+    return f"{R2_PUBLIC_URL}/{nombre_sin_ext}.webp"
+
+
+def resolver_recurso_imagen(nombre_sin_ext, url_preferida=None, confirmado_en_meta=False):
+    """
+    Prioriza la imagen WebP servida desde Cloudflare R2 y mantiene respaldo
+    automático (fallback) hacia archivos locales .webp o .png en data/.
+    """
+    url_r2 = _extraer_url_r2_webp(nombre_sin_ext, url_preferida=url_preferida)
+    estado_r2 = _estado_url_remota(url_r2)
+    if estado_r2 == "ok":
+        return url_r2
+
+    for ext in (".webp", ".png"):
+        ruta_local = f"data/{nombre_sin_ext}{ext}"
+        if os.path.exists(ruta_local):
+            return ruta_local
+
+    if estado_r2 == "error_red" and confirmado_en_meta:
+        return url_r2
+    return None
+
+
+def _tiene_espectro_registrado(ev, permitir_lectura_ficha=False):
+    """
+    Determina en memoria (sin llamadas HTTP) si un evento cuenta con espectro
+    SDSS para etiquetarlo en selectores y reconstrucciones históricas.
+    """
+    if isinstance(ev, dict) and ev.get("tiene_espectro") is not None:
+        return bool(ev.get("tiene_espectro"))
+    oid_limpio = sanitizar_oid(ev.get("oid", "") if isinstance(ev, dict) else ev)
+    if os.path.exists(f"data/quimica_halfa_{oid_limpio}.webp") or os.path.exists(f"data/quimica_halfa_{oid_limpio}.png"):
+        return True
+    if permitir_lectura_ficha:
+        ficha_j = leer_archivo_json(f"alertas/FICHA_{oid_limpio}.json")
+        if isinstance(ficha_j, dict):
+            return bool((ficha_j.get("espectroscopia") or {}).get("disponible", False))
+    return False
 
 
 def _parsear_float_seguro(texto):
@@ -1372,6 +1462,7 @@ def _construir_ficha_desde_txt(ev, cont_circ):
             }
         )
     tiene_planetas = True if planetas_lista else (False if "SISTEMA AISLADO" in cont_circ else None)
+    tiene_spec_hist = _tiene_espectro_registrado(ev, permitir_lectura_ficha=False)
 
     return {
         "version_ficha": "1.0-retro",
@@ -1429,8 +1520,8 @@ def _construir_ficha_desde_txt(ev, cont_circ):
             "sed_estado": sed_est or "Sin evaluación SED",
         },
         "espectroscopia": {
-            "disponible": os.path.exists(f"data/quimica_halfa_{sanitizar_oid(oid)}.png"),
-            "fuente": "SDSS (registro histórico)" if os.path.exists(f"data/quimica_halfa_{sanitizar_oid(oid)}.png") else "Ninguna",
+            "disponible": tiene_spec_hist,
+            "fuente": "SDSS (registro histórico)" if tiene_spec_hist else "Ninguna",
             "nota": quim_est or "Sin detalle espectroscópico estructurado en registro histórico.",
             "lineas_detectadas": [],
             "lineas_esperadas_sin_senal": [],
@@ -2364,10 +2455,10 @@ elif vista == "Alertas y Expedientes":
             st.dataframe(filas_tabla, use_container_width=True, hide_index=True)
 
         opciones = {}
+        permitir_lectura_fichas_sel = len(catalogo_filtrado) <= 600
         for e in catalogo_filtrado:
             survey_origen = e.get("survey", "Desconocido")
             oid_str = str(e.get("oid", ""))
-            oid_para_check = sanitizar_oid(oid_str)
             dt_local = e.get("_dt_local")
             fecha_hora_str = dt_local.strftime("%Y-%m-%d %H:%M Local") if dt_local else "Fecha desc."
 
@@ -2380,8 +2471,11 @@ elif vista == "Alertas y Expedientes":
             else:
                 prefijo = f"🚨 [{survey_origen}]"
 
-            ruta_espectro_check = f"data/quimica_halfa_{oid_para_check}.png"
-            indicador_espectro = " 🌈 [Espectro]" if os.path.exists(ruta_espectro_check) else ""
+            indicador_espectro = (
+                " 🌈 [Espectro]"
+                if _tiene_espectro_registrado(e, permitir_lectura_ficha=permitir_lectura_fichas_sel)
+                else ""
+            )
             indicador_vip = " 🌟 [VIP]" if e.get("vip", False) else ""
             analisis_corto = str(e.get("_analisis_limpio") or "").strip()
             etiqueta_clase = analisis_corto if survey_origen == "TNS_GLOBAL" and analisis_corto else e.get("_cat_mapa")
@@ -2468,23 +2562,36 @@ elif vista == "Alertas y Expedientes":
         st.divider()
         st.subheader("📊 Evidencia Fotométrica, Espectroscópica y Celeste")
 
-        ruta_grafico = f"data/curva_luz_{oid_limpio}.png"
-        ruta_halfa = f"data/quimica_halfa_{oid_limpio}.png"
-        ruta_sed = f"data/espectro_sed_{oid_limpio}.png"
+        spec_ficha = ficha.get("espectroscopia") or {}
+        est_ficha = ficha.get("entorno_estelar") or {}
 
-        if os.path.exists(ruta_grafico):
-            st.image(ruta_grafico, use_container_width=True)
+        recurso_grafico = resolver_recurso_imagen(
+            f"curva_luz_{oid_limpio}",
+            url_preferida=evento_actual.get("img_url"),
+            confirmado_en_meta=bool(evento_actual.get("img_url")),
+        )
+        recurso_halfa = resolver_recurso_imagen(
+            f"quimica_halfa_{oid_limpio}",
+            url_preferida=spec_ficha.get("ruta_grafico"),
+            confirmado_en_meta=bool(evento_actual.get("tiene_espectro") or spec_ficha.get("disponible")),
+        )
+        recurso_sed = resolver_recurso_imagen(
+            f"espectro_sed_{oid_limpio}",
+            confirmado_en_meta=(est_ficha.get("sed_enana_roja") is not None),
+        )
+
+        if recurso_grafico:
+            st.image(recurso_grafico, use_container_width=True)
         else:
-            st.info("Curva de luz y carta DSS2 no disponibles localmente para este objeto.")
+            st.info("Curva de luz y carta DSS2 no disponibles para este objeto.")
 
-        if os.path.exists(ruta_halfa):
+        if recurso_halfa:
             st.markdown("#### 🌈 Análisis Espectroscópico (Archivo SDSS)")
-            st.image(ruta_halfa, use_container_width=True)
+            st.image(recurso_halfa, use_container_width=True)
 
-            spec = ficha.get("espectroscopia", {})
-            lineas_det = spec.get("lineas_detectadas") or []
-            lineas_esp = spec.get("lineas_esperadas_sin_senal") or []
-            if lineas_det or lineas_esp or spec.get("clase_sdss"):
+            lineas_det = spec_ficha.get("lineas_detectadas") or []
+            lineas_esp = spec_ficha.get("lineas_esperadas_sin_senal") or []
+            if lineas_det or lineas_esp or spec_ficha.get("clase_sdss"):
                 sp_c1, sp_c2 = st.columns(2)
                 with sp_c1:
                     tags_det = []
@@ -2519,9 +2626,9 @@ elif vista == "Alertas y Expedientes":
                         unsafe_allow_html=True,
                     )
 
-        if os.path.exists(ruta_sed):
+        if recurso_sed:
             with st.expander("📈 Distribución Espectral de Energía Quiescente (SED histórica)"):
-                st.image(ruta_sed, use_container_width=True)
+                st.image(recurso_sed, use_container_width=True)
 
         if ra_obj is not None and dec_obj is not None:
             st.markdown("#### 🌌 Visor Celeste Interactivo (Aladin Lite)")
