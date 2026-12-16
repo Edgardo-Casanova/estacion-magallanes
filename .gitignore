@@ -6,3 +6,7 @@ __pycache__/
 boletin_tns.txt
 cron_log.txt
 tracker_mjd.txt
+
+# 3. Gráficos astronómicos servidos desde Cloudflare R2
+data/*.png
+data/*.webp
