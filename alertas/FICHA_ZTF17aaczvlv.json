@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 157.591075,
-    "dec_deg": 8.341527
+    "ra_deg": 157.591076,
+    "dec_deg": 8.341528
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 14:42:35 UTC",
+    "emision_ficha_utc": "2026-12-17 16:53:23 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.575914400164,
-    "mjd_catalogo": 61384.575914400164
+    "mjd_ultima_fotometria": 61391.50430560019,
+    "mjd_catalogo": 61391.50430560019
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 768,
+    "n_detecciones_reales": 777,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2955.05,
+    "edad_historica_dias": 2961.98,
     "salto_magnitud": 3.335,
     "tasa_historica_mag_dia": 0.0047,
     "tasa_reciente_mag_dia": 0.1859,
@@ -142,6 +142,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (STAR): 7 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF17aaczvlv.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF17aaczvlv.webp"
   }
 }
