@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Candidata temprana LSST (Ascenso extragaláctico profundo)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 57.747046,
+    "ra_deg": 57.747044,
     "dec_deg": -48.581145
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-14 09:17:03 UTC",
+    "emision_ficha_utc": "2026-12-17 01:46:29 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61388.31589508415,
-    "mjd_catalogo": 61388.31589508415
+    "mjd_ultima_fotometria": 61391.05369812778,
+    "mjd_catalogo": 61391.05369812778
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 8,
+    "n_detecciones_reales": 11,
     "banda_evaluada": "r",
-    "edad_historica_dias": 14.16,
-    "salto_magnitud": 0.99,
-    "tasa_historica_mag_dia": 0.1415,
-    "tasa_reciente_mag_dia": 0.1415,
+    "edad_historica_dias": 16.89,
+    "salto_magnitud": 1.148,
+    "tasa_historica_mag_dia": 0.1642,
+    "tasa_reciente_mag_dia": 0.1642,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 21.9
   },
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026anem"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J035059.17-483455.2",
+    "separacion_galaxia_arcsec": 3.34,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
