@@ -104497,15 +104497,15 @@
     },
     {
         "oid": "170046091954225174",
-        "ra": 149.5704771734435,
-        "dec": 1.0487520992295707,
+        "ra": 149.57047955886046,
+        "dec": 1.0487535104743388,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61389.30273791163,
-        "img_url": "data/curva_luz_170046091954225174.png",
-        "tiene_espectro": false
+        "tiene_espectro": false,
+        "mjd_deteccion": 61391.30938846146,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_170046091954225174.webp"
     },
     {
         "oid": "171194031255060511",
@@ -123325,15 +123325,15 @@
     },
     {
         "oid": "313871013292539959",
-        "ra": 150.82469108877757,
-        "dec": 2.398788083653085,
+        "ra": 150.82469097492728,
+        "dec": 2.3987884729136733,
         "tipo": "agn",
         "survey": "LSST",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61389.30283523834,
-        "img_url": "data/curva_luz_313871013292539959.png",
-        "tiene_espectro": false
+        "tiene_espectro": false,
+        "mjd_deteccion": 61391.30949587138,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_313871013292539959.webp"
     },
     {
         "oid": "170424318868062365",
@@ -190834,5 +190834,17 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61204.020949575475,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_314007379573211243.webp"
+    },
+    {
+        "oid": "170028511353372791",
+        "ra": 151.56461523297546,
+        "dec": 3.0378226498722856,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61391.30848906739,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_170028511353372791.webp"
     }
 ]
