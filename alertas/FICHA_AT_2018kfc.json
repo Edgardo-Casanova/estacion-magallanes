@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 167.422926,
-    "dec_deg": -3.657466
+    "ra_deg": 167.422921,
+    "dec_deg": -3.657469
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 13:33:34 UTC",
+    "emision_ficha_utc": "2026-12-17 17:52:33 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.49476849986,
-    "mjd_catalogo": 61379.49476849986
+    "mjd_ultima_fotometria": 61391.54276619991,
+    "mjd_catalogo": 61391.54276619991
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 542,
+    "n_detecciones_reales": 569,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2911.95,
+    "edad_historica_dias": 2924.0,
     "salto_magnitud": 2.065,
     "tasa_historica_mag_dia": 0.0014,
     "tasa_reciente_mag_dia": 0.7953,
@@ -45,12 +45,12 @@
     "url_tns": "https://www.wis-tns.org/object/2018kfc"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "CGCG 011-012 NED01",
+    "separacion_galaxia_arcsec": 0.35,
+    "redshift": 0.03861,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 158.55 y 171.72 Mpc",
+    "distancia_hubble_mly": "517.12 a 560.08 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
