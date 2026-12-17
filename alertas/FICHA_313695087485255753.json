@@ -1,0 +1,81 @@
+{
+  "version_ficha": "2.0",
+  "oid": "313695087485255753",
+  "red_origen": "LSST",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 10.240454,
+    "dec_deg": -43.631762
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-17 03:39:45 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61235.40611068574,
+    "mjd_catalogo": 61235.40611068574
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.8896,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 166,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 241.32,
+    "salto_magnitud": 1.75,
+    "tasa_historica_mag_dia": 63.4071,
+    "tasa_reciente_mag_dia": 0.0014,
+    "decaimiento_rapido_detectado": true,
+    "mag_pico": 21.68
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J004057.70-433754.5",
+    "separacion_galaxia_arcsec": 0.22,
+    "redshift": 0.95,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 3901.41 y 4225.56 Mpc",
+    "distancia_hubble_mly": "12724.68 a 13781.92 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "estado_consulta": "fuera_cobertura",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Coordenada austral (Dec <= -20°): fuera de cobertura SDSS",
+    "ruta_grafico": null
+  }
+}
