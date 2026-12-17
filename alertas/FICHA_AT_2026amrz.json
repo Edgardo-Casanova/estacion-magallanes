@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Candidata temprana LSST (Ascenso extragaláctico profundo)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 54.29594,
-    "dec_deg": -29.115066
+    "ra_deg": 54.295951,
+    "dec_deg": -29.115065
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-14 09:35:17 UTC",
+    "emision_ficha_utc": "2026-12-17 05:36:11 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61388.31234936758,
-    "mjd_catalogo": 61388.31234936758
+    "mjd_ultima_fotometria": 61391.20718835821,
+    "mjd_catalogo": 61391.20718835821
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 8,
+    "n_detecciones_reales": 15,
     "banda_evaluada": "r",
-    "edad_historica_dias": 8.09,
-    "salto_magnitud": 0.996,
-    "tasa_historica_mag_dia": 0.1231,
-    "tasa_reciente_mag_dia": 0.1231,
+    "edad_historica_dias": 10.98,
+    "salto_magnitud": 1.129,
+    "tasa_historica_mag_dia": 0.1301,
+    "tasa_reciente_mag_dia": 0.1301,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 21.97
+    "mag_pico": 21.84
   },
   "escudo_tns": {
     "interceptado": true,
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026amrz"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J033711.03-290653.8",
+    "separacion_galaxia_arcsec": 0.36,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

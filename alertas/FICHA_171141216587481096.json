@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "171141216587481096",
   "red_origen": "LSST",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 52.321724,
-    "dec_deg": -29.181238
+    "ra_deg": 52.321721,
+    "dec_deg": -29.181239
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-14 09:23:49 UTC",
+    "emision_ficha_utc": "2026-12-17 05:31:11 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61388.31236956266,
-    "mjd_catalogo": 61388.31236956266
+    "mjd_ultima_fotometria": 61391.20718108412,
+    "mjd_catalogo": 61391.20718108412
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9027,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 30,
+    "n_detecciones_reales": 36,
     "banda_evaluada": "z",
-    "edad_historica_dias": 45.18,
+    "edad_historica_dias": 48.07,
     "salto_magnitud": 0.98,
     "tasa_historica_mag_dia": 0.0297,
-    "tasa_reciente_mag_dia": 0.0316,
+    "tasa_reciente_mag_dia": 0.1103,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 21.68
   },
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J032917.20-291052.5",
+    "separacion_galaxia_arcsec": 0.19,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

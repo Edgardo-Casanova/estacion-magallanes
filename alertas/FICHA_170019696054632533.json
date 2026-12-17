@@ -10,11 +10,11 @@
     "dec_deg": -27.19423
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-14 09:42:37 UTC",
+    "emision_ficha_utc": "2026-12-17 06:05:05 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61388.31232663353,
-    "mjd_catalogo": 61388.31232663353
+    "mjd_ultima_fotometria": 61391.2073247961,
+    "mjd_catalogo": 61391.2073247961
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 45,
+    "n_detecciones_reales": 50,
     "banda_evaluada": "z",
-    "edad_historica_dias": 300.22,
-    "salto_magnitud": 1.566,
-    "tasa_historica_mag_dia": 0.0054,
-    "tasa_reciente_mag_dia": 0.0249,
+    "edad_historica_dias": 303.11,
+    "salto_magnitud": 1.608,
+    "tasa_historica_mag_dia": 0.0053,
+    "tasa_reciente_mag_dia": 0.0225,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 22.18
+    "mag_pico": 22.14
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "[FPC2015] 094363",
+    "separacion_galaxia_arcsec": 0.22,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

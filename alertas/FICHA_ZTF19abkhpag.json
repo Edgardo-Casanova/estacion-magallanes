@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 34.838119,
-    "dec_deg": -18.710707
+    "ra_deg": 34.838124,
+    "dec_deg": -18.710698
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-14 03:32:13 UTC",
+    "emision_ficha_utc": "2026-12-17 04:31:43 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61388.12814809987,
-    "mjd_catalogo": 61388.12814809987
+    "mjd_ultima_fotometria": 61391.16401620023,
+    "mjd_catalogo": 61391.16401620023
   },
   "clasificacion_ia": {
     "clase_alerce": "Blazar",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 96,
+    "n_detecciones_reales": 101,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2693.64,
+    "edad_historica_dias": 2696.68,
     "salto_magnitud": 2.069,
     "tasa_historica_mag_dia": 0.0414,
     "tasa_reciente_mag_dia": 0.0815,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "PKS 0217-189",
+    "separacion_galaxia_arcsec": 0.27,
+    "redshift": 0.6,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 2464.05 y 2668.78 Mpc",
+    "distancia_hubble_mly": "8036.64 a 8704.37 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",

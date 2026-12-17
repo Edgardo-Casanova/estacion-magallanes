@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "AT 2020abea",
   "red_origen": "ZTF",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 56.012091,
-    "dec_deg": -18.624645
+    "ra_deg": 56.012093,
+    "dec_deg": -18.624648
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-13 08:00:17 UTC",
+    "emision_ficha_utc": "2026-12-17 04:42:00 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61387.2684491002,
-    "mjd_catalogo": 61387.2684491002
+    "mjd_ultima_fotometria": 61391.16165510006,
+    "mjd_catalogo": 61391.16165510006
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9995,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 505,
+    "n_detecciones_reales": 510,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2493.13,
+    "edad_historica_dias": 2497.02,
     "salto_magnitud": 2.577,
     "tasa_historica_mag_dia": 0.0012,
-    "tasa_reciente_mag_dia": 0.0331,
+    "tasa_reciente_mag_dia": 0.1752,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.38
   },
@@ -45,12 +45,12 @@
     "url_tns": "https://www.wis-tns.org/object/2020abea"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "AT 2020abea",
+    "separacion_galaxia_arcsec": 0.01,
+    "redshift": 0.08623,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 354.14 y 383.57 Mpc",
+    "distancia_hubble_mly": "1155.05 a 1251.02 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
