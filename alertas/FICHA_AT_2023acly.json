@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 171.466666,
-    "dec_deg": -7.705867
+    "ra_deg": 171.466665,
+    "dec_deg": -7.705868
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-12 13:44:26 UTC",
+    "emision_ficha_utc": "2026-12-17 18:41:03 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61386.54171299981,
-    "mjd_catalogo": 61386.54171299981
+    "mjd_ultima_fotometria": 61391.57945600012,
+    "mjd_catalogo": 61391.57945600012
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 246,
+    "n_detecciones_reales": 252,
     "banda_evaluada": "g",
-    "edad_historica_dias": 1099.06,
-    "salto_magnitud": 1.535,
-    "tasa_historica_mag_dia": 0.0021,
-    "tasa_reciente_mag_dia": 0.1082,
+    "edad_historica_dias": 1104.1,
+    "salto_magnitud": 1.61,
+    "tasa_historica_mag_dia": 0.0015,
+    "tasa_reciente_mag_dia": 0.8648,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 17.75
+    "mag_pico": 17.69
   },
   "escudo_tns": {
     "interceptado": true,
@@ -45,12 +45,12 @@
     "url_tns": "https://www.wis-tns.org/object/2023acly"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "WISEA J112551.97-074221.0",
+    "separacion_galaxia_arcsec": 0.35,
+    "redshift": 0.279,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 1145.78 y 1240.98 Mpc",
+    "distancia_hubble_mly": "3737.04 a 4047.53 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",

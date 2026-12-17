@@ -6,19 +6,19 @@
   "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 164.599958,
-    "dec_deg": 17.220854
+    "ra_deg": 164.599959,
+    "dec_deg": 17.22085
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 12:57:44 UTC",
+    "emision_ficha_utc": "2026-12-17 18:34:33 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.48442129977,
-    "mjd_catalogo": 61384.48442129977
+    "mjd_ultima_fotometria": 61391.58045140002,
+    "mjd_catalogo": 61391.58045140002
   },
   "clasificacion_ia": {
     "clase_alerce": "SNIa",
-    "probabilidad": 0.9805,
+    "probabilidad": 0.9983,
     "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 25,
+    "n_detecciones_reales": 38,
     "banda_evaluada": "g",
-    "edad_historica_dias": 29.95,
-    "salto_magnitud": 1.207,
-    "tasa_historica_mag_dia": 0.0926,
-    "tasa_reciente_mag_dia": 0.0926,
+    "edad_historica_dias": 37.05,
+    "salto_magnitud": 1.883,
+    "tasa_historica_mag_dia": 0.0938,
+    "tasa_reciente_mag_dia": 0.0938,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.0
   },
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026ajjz"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J105824.00+171316.2",
+    "separacion_galaxia_arcsec": 1.19,
     "redshift": 0.02925,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 120.12 y 130.10 Mpc",
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 1.09,
+    "separacion_arcsec": 1.1,
     "clase_sdss": "GALAXY",
     "subclase_sdss": null,
     "redshift_sdss": 0.02925,
@@ -166,6 +166,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (GALAXY): 9 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_SN_2026ajjz.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_SN_2026ajjz.webp"
   }
 }
