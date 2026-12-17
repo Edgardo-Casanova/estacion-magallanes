@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 60.093374,
-    "dec_deg": -6.824625
+    "dec_deg": -6.824624
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 09:33:56 UTC",
+    "emision_ficha_utc": "2026-12-17 06:40:34 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.27106480021,
-    "mjd_catalogo": 61380.27106480021
+    "mjd_ultima_fotometria": 61391.2331019002,
+    "mjd_catalogo": 61391.2331019002
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 337,
+    "n_detecciones_reales": 340,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2616.85,
+    "edad_historica_dias": 2627.82,
     "salto_magnitud": 1.295,
     "tasa_historica_mag_dia": 0.0007,
     "tasa_reciente_mag_dia": 0.0,
@@ -76,6 +76,6 @@
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS con ZWARNING=64: redshift no confiable para identificación de líneas.",
-    "ruta_grafico": "data/quimica_halfa_ZTF19acdihrk.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF19acdihrk.webp"
   }
 }
