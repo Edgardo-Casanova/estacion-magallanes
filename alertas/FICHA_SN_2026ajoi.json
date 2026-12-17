@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 151.516578,
+    "ra_deg": 151.516579,
     "dec_deg": 2.43583
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-16 15:51:19 UTC",
+    "emision_ficha_utc": "2026-12-17 09:07:47 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61390.319381406356,
-    "mjd_catalogo": 61390.319381406356
+    "mjd_ultima_fotometria": 61391.31151918828,
+    "mjd_catalogo": 61391.31151918828
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 293,
+    "n_detecciones_reales": 358,
     "banda_evaluada": "r",
-    "edad_historica_dias": 34.99,
+    "edad_historica_dias": 35.98,
     "salto_magnitud": 2.721,
     "tasa_historica_mag_dia": 0.109,
-    "tasa_reciente_mag_dia": 0.0378,
+    "tasa_reciente_mag_dia": 0.0344,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 18.97
   },
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026ajoi"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J100603.55+022634.8",
+    "separacion_galaxia_arcsec": 26.66,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

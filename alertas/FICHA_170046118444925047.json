@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 150.869107,
-    "dec_deg": 3.426054
+    "dec_deg": 3.426053
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-16 15:42:34 UTC",
+    "emision_ficha_utc": "2026-12-17 09:44:29 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61390.3291468275,
-    "mjd_catalogo": 61390.3291468275
+    "mjd_ultima_fotometria": 61391.30906291481,
+    "mjd_catalogo": 61391.30906291481
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,13 +30,13 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 290,
+    "n_detecciones_reales": 352,
     "banda_evaluada": "z",
-    "edad_historica_dias": 296.06,
+    "edad_historica_dias": 297.04,
     "salto_magnitud": 2.071,
     "tasa_historica_mag_dia": 0.0098,
     "tasa_reciente_mag_dia": 0.1457,
-    "decaimiento_rapido_detectado": false,
+    "decaimiento_rapido_detectado": true,
     "mag_pico": 21.87
   },
   "escudo_tns": {
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "SDSS J100328.58+032533.8",
+    "separacion_galaxia_arcsec": 0.05,
+    "redshift": 2.90636,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 11935.68 y 12927.37 Mpc",
+    "distancia_hubble_mly": "38928.94 a 42163.40 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "error_red",
+    "estado_consulta": "sin_espectro",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28150.869107%2C3.426054%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x7092875ddf90>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
     "ruta_grafico": null
   }
 }
