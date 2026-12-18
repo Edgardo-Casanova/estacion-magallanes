@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF19aacivlx",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "blazar",
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 237.487077,
-    "dec_deg": 7.012498
+    "dec_deg": 7.012499
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 02:54:07 UTC",
+    "emision_ficha_utc": "2026-12-18 18:31:41 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61284.2222,
-    "mjd_catalogo": 61284.22223380022
+    "mjd_ultima_fotometria": 61392.56755790021,
+    "mjd_catalogo": 61392.56755790021
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.984,
-    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2791.7,
-    "salto_magnitud": 1.82,
-    "tasa_historica_mag_dia": 0.001,
-    "tasa_reciente_mag_dia": 0.36,
+    "n_detecciones_reales": 500,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 2900.02,
+    "salto_magnitud": 2.038,
+    "tasa_historica_mag_dia": 0.0007,
+    "tasa_reciente_mag_dia": 0.0703,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.79
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J154950.19+070145.7",
+    "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
     "redshift": 0.79841,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
@@ -51,7 +58,7 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
@@ -110,6 +117,6 @@
     ],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF19aacivlx.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF19aacivlx.webp"
   }
 }
