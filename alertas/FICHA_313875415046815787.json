@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 149.582809,
+    "ra_deg": 149.58281,
     "dec_deg": 2.48431
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-15 09:13:57 UTC",
+    "emision_ficha_utc": "2026-12-18 10:37:43 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61389.302835672774,
-    "mjd_catalogo": 61389.302835672774
+    "mjd_ultima_fotometria": 61392.32829812741,
+    "mjd_catalogo": 61392.32829812741
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1283,
+    "n_detecciones_reales": 1345,
     "banda_evaluada": "g",
-    "edad_historica_dias": 359.98,
+    "edad_historica_dias": 363.01,
     "salto_magnitud": 1.555,
     "tasa_historica_mag_dia": 0.1089,
     "tasa_reciente_mag_dia": 0.0512,
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.07,
+    "separacion_arcsec": 0.06,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 0.34521,
@@ -118,6 +118,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (QSO): 4 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_313875415046815787.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_313875415046815787.webp"
   }
 }

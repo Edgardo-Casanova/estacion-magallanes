@@ -10,11 +10,11 @@
     "dec_deg": 2.90709
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-14 11:14:34 UTC",
+    "emision_ficha_utc": "2026-12-18 10:20:47 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61388.33294669518,
-    "mjd_catalogo": 61388.33294669518
+    "mjd_ultima_fotometria": 61389.28647033204,
+    "mjd_catalogo": 61389.28647033204
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 347,
+    "n_detecciones_reales": 352,
     "banda_evaluada": "g",
-    "edad_historica_dias": 355.05,
+    "edad_historica_dias": 356.01,
     "salto_magnitud": 5.954,
     "tasa_historica_mag_dia": 0.0194,
-    "tasa_reciente_mag_dia": 0.1172,
+    "tasa_reciente_mag_dia": 0.105,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 20.13
   },
@@ -61,21 +61,87 @@
     "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
-    "z_confiable": false,
-    "ew_halfa_rest": null,
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.11,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "A0",
+    "redshift_sdss": -8e-05,
+    "z_err_sdss": 2e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": 4.65,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [],
-    "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "lineas_detectadas": [
+      {
+        "nombre": "Ca II K",
+        "rest_wl": 3934.78,
+        "lam_obs": 3934.47,
+        "estado": "emision",
+        "snr": 9.23,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Ca II H",
+        "rest_wl": 3969.59,
+        "lam_obs": 3969.28,
+        "estado": "absorcion",
+        "snr": -28.84,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hδ",
+        "rest_wl": 4102.89,
+        "lam_obs": 4102.57,
+        "estado": "absorcion",
+        "snr": -36.35,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4341.34,
+        "estado": "absorcion",
+        "snr": -36.58,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 4862.3,
+        "estado": "absorcion",
+        "snr": -34.2,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6564.09,
+        "estado": "absorcion",
+        "snr": -19.61,
+        "ew_rest": 4.65
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Mg b",
+        "rest_wl": 5176.7,
+        "lam_obs": 5176.29,
+        "estado": "esperada",
+        "snr": -4.99,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Na D",
+        "rest_wl": 5894.57,
+        "lam_obs": 5894.1,
+        "estado": "esperada",
+        "snr": 0.41,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (STAR): 6 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_313893021597302819.webp"
   }
 }

@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "313853517445988413",
   "red_origen": "LSST",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 150.105541,
-    "dec_deg": 2.126305
+    "dec_deg": 2.126306
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-15 09:10:09 UTC",
+    "emision_ficha_utc": "2026-12-18 10:49:20 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61389.30274543961,
-    "mjd_catalogo": 61389.30274543961
+    "mjd_ultima_fotometria": 61392.32818470712,
+    "mjd_catalogo": 61392.32818470712
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9423,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1728,
-    "banda_evaluada": "i",
-    "edad_historica_dias": 365.06,
-    "salto_magnitud": 1.436,
-    "tasa_historica_mag_dia": 13.7908,
-    "tasa_reciente_mag_dia": 0.1908,
+    "n_detecciones_reales": 1790,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 368.08,
+    "salto_magnitud": 1.477,
+    "tasa_historica_mag_dia": 0.0048,
+    "tasa_reciente_mag_dia": 0.0413,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 22.01
+    "mag_pico": 21.97
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "SDSS J100025.32+020734.6",
+    "separacion_galaxia_arcsec": 0.11,
+    "redshift": 0.9612,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 3947.39 y 4275.36 Mpc",
+    "distancia_hubble_mly": "12874.64 a 13944.35 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
