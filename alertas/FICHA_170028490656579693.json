@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "170028490656579693",
   "red_origen": "LSST",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 58.792151,
+    "ra_deg": 58.79215,
     "dec_deg": -49.360776
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-17 02:01:13 UTC",
+    "emision_ficha_utc": "2026-12-18 05:14:50 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61391.05323316134,
-    "mjd_catalogo": 61391.05323316134
+    "mjd_ultima_fotometria": 61392.20565508587,
+    "mjd_catalogo": 61392.20565508587
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.8251,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 38,
-    "banda_evaluada": "g",
-    "edad_historica_dias": 300.98,
-    "salto_magnitud": 1.299,
-    "tasa_historica_mag_dia": 0.0093,
-    "tasa_reciente_mag_dia": 0.2018,
+    "n_detecciones_reales": 39,
+    "banda_evaluada": "z",
+    "edad_historica_dias": 302.14,
+    "salto_magnitud": 1.436,
+    "tasa_historica_mag_dia": 0.009,
+    "tasa_reciente_mag_dia": 0.0306,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 22.42
+    "mag_pico": 22.28
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J035510.11-492138.7",
+    "separacion_galaxia_arcsec": 0.06,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
