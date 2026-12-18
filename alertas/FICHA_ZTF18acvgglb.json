@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF18acvgglb",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "blazar",
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 143.796229,
-    "dec_deg": 21.053305
+    "ra_deg": 143.79622,
+    "dec_deg": 21.053318
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 03:07:28 UTC",
+    "emision_ficha_utc": "2026-12-18 18:09:01 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61356.4629,
-    "mjd_catalogo": 61356.46287039993
+    "mjd_ultima_fotometria": 61392.52644680021,
+    "mjd_catalogo": 61392.52644680021
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
-    "probabilidad": 0.959,
-    "regla_aplicada": "Blazar (Chorro relativista - Alta aceleración)"
+    "probabilidad": 0.9587,
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2922.0,
-    "salto_magnitud": 1.55,
-    "tasa_historica_mag_dia": 0.001,
-    "tasa_reciente_mag_dia": 0.722,
+    "n_detecciones_reales": 241,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 2958.03,
+    "salto_magnitud": 1.644,
+    "tasa_historica_mag_dia": 0.0006,
+    "tasa_reciente_mag_dia": 0.072,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.98
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida (Intergaláctica / Muy lejana)",
+    "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
     "redshift": 0.77387,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
@@ -51,13 +58,13 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.4,
+    "separacion_arcsec": 0.35,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 0.77387,
@@ -110,6 +117,6 @@
     ],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF18acvgglb.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18acvgglb.webp"
   }
 }

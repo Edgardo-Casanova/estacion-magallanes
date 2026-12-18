@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 140.410142,
-    "dec_deg": 28.235484
+    "ra_deg": 140.410144,
+    "dec_deg": 28.235486
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 13:49:01 UTC",
+    "emision_ficha_utc": "2026-12-18 17:53:53 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.52968750009,
-    "mjd_catalogo": 61384.52968750009
+    "mjd_ultima_fotometria": 61392.52789349994,
+    "mjd_catalogo": 61392.52789349994
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 882,
+    "n_detecciones_reales": 895,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2956.03,
+    "edad_historica_dias": 2964.03,
     "salto_magnitud": 1.987,
     "tasa_historica_mag_dia": 0.0014,
-    "tasa_reciente_mag_dia": 0.0076,
+    "tasa_reciente_mag_dia": 0.0078,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.33
   },
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.2,
+    "separacion_arcsec": 0.21,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 1.82684,
@@ -101,6 +101,6 @@
     ],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS (QSO): 3 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF18aaekubn.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18aaekubn.webp"
   }
 }
