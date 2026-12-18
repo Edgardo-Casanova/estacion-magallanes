@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Candidata temprana LSST (Ascenso extragaláctico profundo)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 52.623769,
-    "dec_deg": -27.795082
+    "ra_deg": 52.623768,
+    "dec_deg": -27.795081
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-17 06:03:13 UTC",
+    "emision_ficha_utc": "2026-12-18 08:22:54 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61391.20720837612,
-    "mjd_catalogo": 61391.20720837612
+    "mjd_ultima_fotometria": 61392.21866116685,
+    "mjd_catalogo": 61392.21866116685
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 19,
+    "n_detecciones_reales": 20,
     "banda_evaluada": "r",
-    "edad_historica_dias": 32.94,
+    "edad_historica_dias": 33.95,
     "salto_magnitud": 0.734,
     "tasa_historica_mag_dia": 0.0411,
     "tasa_reciente_mag_dia": 0.1302,
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026ankn"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J033030.26-274753.0",
-    "separacion_galaxia_arcsec": 13.04,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

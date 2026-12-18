@@ -3,23 +3,23 @@
   "oid": "AT 2026amrz",
   "red_origen": "LSST",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata temprana LSST (Ascenso extragaláctico profundo)",
+  "clasificacion_detalle": "Candidata temprana LSST (Primera detección - Esperando seguimiento)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 54.295951,
+    "ra_deg": 54.295946,
     "dec_deg": -29.115065
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-17 05:36:11 UTC",
+    "emision_ficha_utc": "2026-12-18 08:35:48 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61391.20718835821,
-    "mjd_catalogo": 61391.20718835821
+    "mjd_ultima_fotometria": 61392.21701697487,
+    "mjd_catalogo": 61392.21701697487
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
     "probabilidad": 0.9508,
-    "regla_aplicada": "Compuerta 4: Régimen profundo LSST (m > 21) sin contraparte estelar"
+    "regla_aplicada": "Compuerta 4: Detección temprana única LSST preservada en rama SN"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 15,
-    "banda_evaluada": "r",
-    "edad_historica_dias": 10.98,
-    "salto_magnitud": 1.129,
-    "tasa_historica_mag_dia": 0.1301,
-    "tasa_reciente_mag_dia": 0.1301,
+    "n_detecciones_reales": 1,
+    "banda_evaluada": null,
+    "edad_historica_dias": 11.99,
+    "salto_magnitud": null,
+    "tasa_historica_mag_dia": null,
+    "tasa_reciente_mag_dia": null,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 21.84
   },
@@ -46,7 +46,7 @@
   },
   "entorno_cosmologico": {
     "galaxia_anfitriona": "WISEA J033711.03-290653.8",
-    "separacion_galaxia_arcsec": 0.36,
+    "separacion_galaxia_arcsec": 0.37,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
