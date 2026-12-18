@@ -1,0 +1,81 @@
+{
+  "version_ficha": "2.0",
+  "oid": "ZTF18abqypjf",
+  "red_origen": "ZTF",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 21.963583,
+    "dec_deg": -8.476709
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-18 03:42:13 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61392.12494210014,
+    "mjd_catalogo": 61392.12494210014
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "CV/Nova",
+    "probabilidad": 0.6688,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 6,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 2692.67,
+    "salto_magnitud": 2.838,
+    "tasa_historica_mag_dia": 0.0011,
+    "tasa_reciente_mag_dia": 0.0,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 16.15
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J012751.18-082836.5",
+    "separacion_galaxia_arcsec": 1.23,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 1.49,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "M4",
+    "redshift_sdss": 6e-05,
+    "z_err_sdss": 2e-05,
+    "zwarning": 16,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18abqypjf.webp"
+  }
+}
