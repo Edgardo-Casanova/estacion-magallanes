@@ -34938,3 +34938,89 @@ DETAIL:  connection to server at "192.168.50.107", port 5432 failed: Connection 
 [2026-12-19 04:50:01] -> Procesando evento de interés: ZTF18acvbqtc (agn)
 [2026-12-19 04:50:16] -> Procesando evento de interés: ZTF17aaanzaz (nova)
 [2026-12-19 04:54:20] [+] Patrullaje completado exitosamente en ZTF.
+[2026-12-19 05:30:17] ==================================================
+[2026-12-19 05:30:17] APUNTANDO TELESCOPIO A RED: ZTF
+[2026-12-19 05:30:25]       [🛡️] ALERTA TNS: ZTF26abenjab interceptado. Ya es SN 2026reb.
+[2026-12-19 05:30:25]       -> [!] VETO ACTIVO: TNS dice SN, pero la física impone AGN.
+[2026-12-19 05:30:25] -> Procesando evento de interés: SN 2026reb (agn)
+[2026-12-19 05:30:39]       [🛡️] ALERTA TNS: ZTF26aceacnz interceptado. Ya es SN 2026ahsn.
+[2026-12-19 05:30:39]       -> [!] TNS Confirma: Magallanes acata la clasificación IAU.
+[2026-12-19 05:30:39] -> Procesando evento de interés: SN 2026ahsn (supernova)
+[2026-12-19 05:30:54] -> Procesando evento de interés: ZTF19abvgsul (blazar)
+[2026-12-19 05:31:19] -> Procesando evento de interés: ZTF18abvxopk (agn)
+[2026-12-19 05:31:38] -> Procesando evento de interés: ZTF22aapjrzm (agn)
+[2026-12-19 05:31:51] -> Procesando evento de interés: ZTF18abzsaee (agn)
+[2026-12-19 05:32:03] -> Procesando evento de interés: ZTF18aczovdc (nova)
+[2026-12-19 05:32:17] -> Procesando evento de interés: ZTF18aczovpa (blazar)
+[2026-12-19 05:32:21]       [★] CURACIÓN ESPECTROSCÓPICA SDSS: ZTF18aczovpa | BLAZAR -> NOVA (SDSS STAR (CV), z=+0.00018, sep=0.10", 7 líneas)
+[2026-12-19 05:36:53] -> Procesando evento de interés: ZTF19abobfva (blazar)
+[2026-12-19 05:37:03] -> Procesando evento de interés: ZTF18acbxrwy (blazar)
+[2026-12-19 05:37:21] -> Procesando evento de interés: ZTF25aabwqrq (agn)
+[2026-12-19 05:37:34] -> Procesando evento de interés: ZTF18abslbyb (agn)
+[2026-12-19 05:37:56]       [🛡️] ALERTA TNS: ZTF18abzsimu interceptado. Ya es AT 2019ldb.
+[2026-12-19 05:37:56]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-19 05:37:56] -> Procesando evento de interés: AT 2019ldb (agn)
+[2026-12-19 05:38:18] -> Procesando evento de interés: ZTF19abdkcvf (agn)
+[2026-12-19 05:38:31] -> Procesando evento de interés: ZTF18acekiwb (agn)
+[2026-12-19 05:39:02] -> Procesando evento de interés: ZTF18abodptn (blazar)
+[2026-12-19 05:39:14]       [🛡️] ALERTA TNS: ZTF18abotthu interceptado. Ya es AT 2019lcy.
+[2026-12-19 05:39:14]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-19 05:39:14] -> Procesando evento de interés: AT 2019lcy (agn)
+[2026-12-19 05:39:28] -> Procesando evento de interés: ZTF18admvfjr (nova)
+[2026-12-19 05:40:25] -> Procesando evento de interés: ZTF18abwpsur (nova)
+[2026-12-19 05:40:45] -> Procesando evento de interés: ZTF18acaixop (agn)
+[2026-12-19 05:40:59] -> Procesando evento de interés: ZTF19acmkdii (agn)
+[2026-12-19 05:41:21] -> Procesando evento de interés: ZTF18achoxcf (agn)
+[2026-12-19 05:41:34] -> Procesando evento de interés: ZTF20acuyfgx (nova)
+[2026-12-19 05:41:47] -> Procesando evento de interés: ZTF19abpfnxh (agn)
+[2026-12-19 05:42:03] -> Procesando evento de interés: ZTF19achobie (agn)
+[2026-12-19 05:42:49] -> Procesando evento de interés: ZTF18abrbgvm (agn)
+[2026-12-19 05:43:03] -> Procesando evento de interés: ZTF25acczpdr (nova)
+[2026-12-19 05:43:19] -> Procesando evento de interés: ZTF20acpkpoi (agn)
+[2026-12-19 05:43:46] -> Procesando evento de interés: ZTF18aboebre (agn)
+[2026-12-19 05:44:07] -> Procesando evento de interés: ZTF18aboebug (nova)
+[2026-12-19 05:45:20] -> Procesando evento de interés: ZTF17aaclfym (blazar)
+[2026-12-19 05:45:35]       [🛡️] ALERTA TNS: ZTF26acjlyvn interceptado. Ya es SN 2026alwq.
+[2026-12-19 05:45:35]       -> [!] TNS Confirma: Magallanes acata la clasificación IAU.
+[2026-12-19 05:45:35] -> Procesando evento de interés: SN 2026alwq (supernova)
+[2026-12-19 05:45:50] -> Procesando evento de interés: ZTF18abraajk (blazar)
+[2026-12-19 05:46:17] -> Procesando evento de interés: ZTF18acaiyae (agn)
+[2026-12-19 05:46:49] -> Procesando evento de interés: ZTF20abmssia (agn)
+[2026-12-19 05:47:30] -> Procesando evento de interés: ZTF18abtywim (agn)
+[2026-12-19 05:48:50] -> Procesando evento de interés: ZTF18abqvkuc (agn)
+[2026-12-19 05:49:39] -> Procesando evento de interés: ZTF18abppdvg (agn)
+[2026-12-19 05:49:51] -> Procesando evento de interés: ZTF18acakzzx (agn)
+[2026-12-19 05:50:19] -> Procesando evento de interés: ZTF18acsyaxc (nova)
+[2026-12-19 05:52:02] -> Procesando evento de interés: ZTF18abtyruo (nova)
+[2026-12-19 05:52:13] -> Procesando evento de interés: ZTF18abtrgck (agn)
+[2026-12-19 05:52:31] -> Procesando evento de interés: ZTF18abtyruq (nova)
+[2026-12-19 05:52:50] -> Procesando evento de interés: ZTF18abxqdli (agn)
+[2026-12-19 05:53:09]       [🛡️] ALERTA TNS: ZTF19abjgazt interceptado. Ya es AT 2019mdz.
+[2026-12-19 05:53:09]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-19 05:53:09] -> Procesando evento de interés: AT 2019mdz (agn)
+[2026-12-19 05:54:05] -> Procesando evento de interés: ZTF18adptlqu (agn)
+[2026-12-19 05:54:21] -> Procesando evento de interés: ZTF25abmydet (blazar)
+[2026-12-19 05:54:30] -> Procesando evento de interés: ZTF18acxhtrl (nova)
+[2026-12-19 05:54:41]       [🛡️] ALERTA TNS: ZTF18acalfiy interceptado. Ya es AT 2018iwr.
+[2026-12-19 05:54:41]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: blazar.
+[2026-12-19 05:54:41] -> Procesando evento de interés: AT 2018iwr (blazar)
+[2026-12-19 05:55:16] -> Procesando evento de interés: ZTF19aaayswv (nova)
+[2026-12-19 05:55:28] -> Procesando evento de interés: ZTF22abhuarb (blazar)
+[2026-12-19 05:55:38] -> Procesando evento de interés: ZTF21abxnbvk (agn)
+[2026-12-19 05:56:06] -> Procesando evento de interés: ZTF19aaepgxy (agn)
+[2026-12-19 05:56:27] -> Procesando evento de interés: ZTF18abwbjzs (nova)
+[2026-12-19 05:57:00] -> Procesando evento de interés: ZTF18abwbjjy (nova)
+[2026-12-19 05:57:16] -> Procesando evento de interés: ZTF18abvtcyi (agn)
+[2026-12-19 05:57:34] -> Procesando evento de interés: ZTF18abvtcve (agn)
+[2026-12-19 05:58:09] -> Procesando evento de interés: ZTF18abwbjuv (nova)
+[2026-12-19 05:58:33]       [🛡️] ALERTA TNS: ZTF26accuybn interceptado. Ya es SN 2026aguc.
+[2026-12-19 05:58:33]       -> [!] TNS Confirma: Magallanes acata la clasificación IAU.
+[2026-12-19 05:58:33] -> Procesando evento de interés: SN 2026aguc (supernova)
+[2026-12-19 05:59:03] -> Procesando evento de interés: ZTF18adbckei (agn)
+[2026-12-19 05:59:15] -> Procesando evento de interés: ZTF18abxvxht (agn)
+[2026-12-19 05:59:35] -> Procesando evento de interés: ZTF17aabuzzq (nova)
+[2026-12-19 05:59:58] -> Procesando evento de interés: ZTF18abxbjdw (nova)
+[2026-12-19 06:01:14] -> Procesando evento de interés: ZTF18abupvkk (nova)
+[2026-12-19 06:01:29] -> Procesando evento de interés: ZTF19aagwzdl (agn)
+[2026-12-19 06:01:56] -> Procesando evento de interés: ZTF17aacosvc (nova)
+[2026-12-19 06:02:02] [+] Patrullaje completado exitosamente en ZTF.

@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 149.362558,
-    "dec_deg": 2.332786
+    "ra_deg": 149.362549,
+    "dec_deg": 2.332795
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-09 12:19:31 UTC",
+    "emision_ficha_utc": "2026-12-19 06:54:10 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61383.33285216194,
-    "mjd_catalogo": 61383.33285216194
+    "mjd_ultima_fotometria": 61393.25445841808,
+    "mjd_catalogo": 61393.25445841808
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 24,
-    "banda_evaluada": "i",
-    "edad_historica_dias": 330.08,
-    "salto_magnitud": 0.826,
-    "tasa_historica_mag_dia": 0.4109,
-    "tasa_reciente_mag_dia": 0.4109,
+    "n_detecciones_reales": 76,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 340.0,
+    "salto_magnitud": 1.013,
+    "tasa_historica_mag_dia": 0.1132,
+    "tasa_reciente_mag_dia": 0.1132,
     "decaimiento_rapido_detectado": true,
-    "mag_pico": 23.3
+    "mag_pico": 23.12
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "WISEA J095726.90+021957.8",
+    "separacion_galaxia_arcsec": 0.05,
+    "redshift": 1.00423,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 4124.12 y 4466.77 Mpc",
+    "distancia_hubble_mly": "13451.06 a 14568.65 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",

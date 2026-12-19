@@ -6,19 +6,19 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 2.489888,
+    "ra_deg": 2.489886,
     "dec_deg": 0.099962
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-07 02:32:39 UTC",
+    "emision_ficha_utc": "2026-12-19 05:30:30 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61381.090104199946,
-    "mjd_catalogo": 61381.090104199946
+    "mjd_ultima_fotometria": 61393.19266200019,
+    "mjd_catalogo": 61393.19266200019
   },
   "clasificacion_ia": {
     "clase_alerce": "SNII",
-    "probabilidad": 0.9998,
+    "probabilidad": 0.9982,
     "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,11 +30,11 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 85,
+    "n_detecciones_reales": 95,
     "banda_evaluada": "g",
-    "edad_historica_dias": 158.65,
+    "edad_historica_dias": 170.75,
     "salto_magnitud": 1.379,
-    "tasa_historica_mag_dia": 0.0091,
+    "tasa_historica_mag_dia": 0.0084,
     "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.06
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026reb"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J000957.56+000602.4",
+    "separacion_galaxia_arcsec": 2.55,
     "redshift": 0.05488,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 225.38 y 244.10 Mpc",
@@ -174,6 +174,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (GALAXY): 8 línea(s) detectada(s), 4 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_SN_2026reb.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_SN_2026reb.webp"
   }
 }

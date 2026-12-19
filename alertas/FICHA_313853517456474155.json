@@ -10,11 +10,11 @@
     "dec_deg": 1.798179
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-15 07:00:13 UTC",
+    "emision_ficha_utc": "2026-12-19 06:09:10 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61389.29001196124,
-    "mjd_catalogo": 61389.29001196124
+    "mjd_ultima_fotometria": 61393.239710822236,
+    "mjd_catalogo": 61393.239710822236
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1446,
+    "n_detecciones_reales": 1521,
     "banda_evaluada": "r",
-    "edad_historica_dias": 365.04,
+    "edad_historica_dias": 368.99,
     "salto_magnitud": 1.397,
     "tasa_historica_mag_dia": 0.0232,
-    "tasa_reciente_mag_dia": 0.0728,
+    "tasa_reciente_mag_dia": 0.0507,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 21.93
   },
@@ -118,6 +118,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (QSO): 2 línea(s) detectada(s), 3 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_313853517456474155.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_313853517456474155.webp"
   }
 }

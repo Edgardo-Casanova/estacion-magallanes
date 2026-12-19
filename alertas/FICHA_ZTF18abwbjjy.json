@@ -6,19 +6,19 @@
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 65.658859,
-    "dec_deg": -13.358526
+    "ra_deg": 65.65886,
+    "dec_deg": -13.358527
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-15 06:32:07 UTC",
+    "emision_ficha_utc": "2026-12-19 05:57:02 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61389.26215279987,
-    "mjd_catalogo": 61389.26215279987
+    "mjd_ultima_fotometria": 61393.18780090008,
+    "mjd_catalogo": 61393.18780090008
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
-    "probabilidad": 0.9998,
+    "probabilidad": 0.9999,
     "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1013,
+    "n_detecciones_reales": 1026,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3011.82,
+    "edad_historica_dias": 3015.75,
     "salto_magnitud": 6.556,
     "tasa_historica_mag_dia": 0.0154,
-    "tasa_reciente_mag_dia": 0.2498,
+    "tasa_reciente_mag_dia": 1.3628,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 13.55
   },

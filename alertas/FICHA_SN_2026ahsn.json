@@ -6,19 +6,19 @@
   "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 3.167326,
-    "dec_deg": -0.036844
+    "ra_deg": 3.167327,
+    "dec_deg": -0.036843
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-07 02:32:25 UTC",
+    "emision_ficha_utc": "2026-12-19 05:30:42 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61381.090104199946,
-    "mjd_catalogo": 61381.090104199946
+    "mjd_ultima_fotometria": 61393.19266200019,
+    "mjd_catalogo": 61393.19266200019
   },
   "clasificacion_ia": {
     "clase_alerce": "SNII",
-    "probabilidad": 0.991,
+    "probabilidad": 0.9984,
     "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 41,
+    "n_detecciones_reales": 56,
     "banda_evaluada": "g",
-    "edad_historica_dias": 33.91,
-    "salto_magnitud": 0.893,
-    "tasa_historica_mag_dia": 0.2237,
-    "tasa_reciente_mag_dia": 0.0053,
+    "edad_historica_dias": 46.02,
+    "salto_magnitud": 1.247,
+    "tasa_historica_mag_dia": 0.3124,
+    "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.98
   },
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026ahsn"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "KUG 0010-003",
+    "separacion_galaxia_arcsec": 2.63,
     "redshift": 0.03972,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 163.12 y 176.67 Mpc",
@@ -174,6 +174,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (GALAXY): 9 línea(s) detectada(s), 3 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_SN_2026ahsn.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_SN_2026ahsn.webp"
   }
 }

@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 20.131851,
-    "dec_deg": -27.023478
+    "ra_deg": 20.131849,
+    "dec_deg": -27.023477
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-14 03:38:27 UTC",
+    "emision_ficha_utc": "2026-12-19 05:41:22 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61388.1257755002,
-    "mjd_catalogo": 61388.1257755002
+    "mjd_ultima_fotometria": 61393.19167819992,
+    "mjd_catalogo": 61393.19167819992
   },
   "clasificacion_ia": {
     "clase_alerce": "Blazar",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 321,
+    "n_detecciones_reales": 329,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2953.83,
+    "edad_historica_dias": 2958.9,
     "salto_magnitud": 3.297,
     "tasa_historica_mag_dia": 0.0018,
     "tasa_reciente_mag_dia": 0.0,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "PKS 0118-272",
+    "separacion_galaxia_arcsec": 0.29,
+    "redshift": 0.559,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 2295.67 y 2486.41 Mpc",
+    "distancia_hubble_mly": "7487.47 a 8109.57 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
