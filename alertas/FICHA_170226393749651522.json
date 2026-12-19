@@ -6,11 +6,11 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 149.912441,
-    "dec_deg": 2.200317
+    "ra_deg": 149.912444,
+    "dec_deg": 2.200315
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-15 07:05:57 UTC",
+    "emision_ficha_utc": "2026-12-19 08:15:57 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
     "mjd_ultima_fotometria": 61204.98256281014,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "SDSS J095938.98+021201.1",
+    "separacion_galaxia_arcsec": 0.2,
     "redshift": 0.68562,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 2815.67 y 3049.61 Mpc",
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.09,
+    "separacion_arcsec": 0.1,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 0.68562,
@@ -118,6 +118,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (QSO): 4 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_170226393749651522.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_170226393749651522.webp"
   }
 }

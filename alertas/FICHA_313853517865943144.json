@@ -10,11 +10,11 @@
     "dec_deg": 0.820854
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-09 13:37:26 UTC",
+    "emision_ficha_utc": "2026-12-19 08:03:59 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61383.33274392854,
-    "mjd_catalogo": 61383.33274392854
+    "mjd_ultima_fotometria": 61393.33023622868,
+    "mjd_catalogo": 61393.33023622868
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,11 +30,11 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 650,
+    "n_detecciones_reales": 692,
     "banda_evaluada": "g",
-    "edad_historica_dias": 359.09,
-    "salto_magnitud": 2.149,
-    "tasa_historica_mag_dia": 0.0405,
+    "edad_historica_dias": 369.08,
+    "salto_magnitud": 2.157,
+    "tasa_historica_mag_dia": 0.0406,
     "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 21.46
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J095619.34+004915.3",
+    "separacion_galaxia_arcsec": 0.02,
     "redshift": 1.64087,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 6738.64 y 7298.52 Mpc",
@@ -101,6 +101,6 @@
     ],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS (QSO): 3 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_313853517865943144.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_313853517865943144.webp"
   }
 }
