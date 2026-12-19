@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 31.759171,
-    "dec_deg": 29.512829
+    "ra_deg": 31.759167,
+    "dec_deg": 29.512849
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-07 06:46:24 UTC",
+    "emision_ficha_utc": "2026-12-19 02:30:48 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61381.21146989986,
-    "mjd_catalogo": 61381.21146989986
+    "mjd_ultima_fotometria": 61393.08910880005,
+    "mjd_catalogo": 61393.08910880005
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 806,
+    "n_detecciones_reales": 825,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2842.08,
+    "edad_historica_dias": 2853.95,
     "salto_magnitud": 2.779,
     "tasa_historica_mag_dia": 0.0016,
     "tasa_reciente_mag_dia": 0.0,
@@ -45,12 +45,12 @@
     "url_tns": "https://www.wis-tns.org/object/2019cak"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "3C 059 NED01",
+    "separacion_galaxia_arcsec": 0.26,
+    "redshift": 0.1096,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 450.10 y 487.50 Mpc",
+    "distancia_hubble_mly": "1468.03 a 1590.00 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
