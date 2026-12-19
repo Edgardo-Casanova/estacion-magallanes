@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 123.466839,
-    "dec_deg": 28.221419
+    "dec_deg": 28.221418
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-16 16:45:58 UTC",
+    "emision_ficha_utc": "2026-12-19 17:54:44 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61390.48550930014,
-    "mjd_catalogo": 61390.48550930014
+    "mjd_ultima_fotometria": 61393.52886570012,
+    "mjd_catalogo": 61393.52886570012
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1051,
+    "n_detecciones_reales": 1060,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3017.97,
+    "edad_historica_dias": 3021.01,
     "salto_magnitud": 3.827,
     "tasa_historica_mag_dia": 0.0262,
-    "tasa_reciente_mag_dia": 0.014,
+    "tasa_reciente_mag_dia": 0.0199,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 16.59
   },
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.33,
+    "separacion_arcsec": 0.34,
     "clase_sdss": "STAR",
     "subclase_sdss": "CV",
     "redshift_sdss": 0.00018,

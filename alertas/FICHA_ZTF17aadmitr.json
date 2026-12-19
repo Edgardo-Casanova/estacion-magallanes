@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 126.916626,
-    "dec_deg": 34.933937
+    "ra_deg": 126.916625,
+    "dec_deg": 34.933944
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-09 14:42:39 UTC",
+    "emision_ficha_utc": "2026-12-19 17:44:25 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61383.48692130018,
-    "mjd_catalogo": 61383.48692130018
+    "mjd_ultima_fotometria": 61393.52934029978,
+    "mjd_catalogo": 61393.52934029978
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
@@ -30,13 +30,13 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 463,
+    "n_detecciones_reales": 476,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3010.97,
+    "edad_historica_dias": 3021.01,
     "salto_magnitud": 3.017,
     "tasa_historica_mag_dia": 0.0188,
-    "tasa_reciente_mag_dia": 0.2959,
-    "decaimiento_rapido_detectado": true,
+    "tasa_reciente_mag_dia": 0.2907,
+    "decaimiento_rapido_detectado": false,
     "mag_pico": 17.46
   },
   "escudo_tns": {
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.08,
+    "separacion_arcsec": 0.05,
     "clase_sdss": "STAR",
     "subclase_sdss": "A2II (39866)",
     "redshift_sdss": -0.00013,
@@ -142,6 +142,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (STAR): 6 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF17aadmitr.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF17aadmitr.webp"
   }
 }
