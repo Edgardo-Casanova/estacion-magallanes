@@ -1,0 +1,122 @@
+{
+  "version_ficha": "2.0",
+  "oid": "AT 2018dit",
+  "red_origen": "ZTF",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 140.644979,
+    "dec_deg": 5.144347
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-20 09:44:17 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61394.33180559985,
+    "mjd_catalogo": 61394.33180559985
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "AGN",
+    "probabilidad": 0.991,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 465,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 2932.85,
+    "salto_magnitud": 1.789,
+    "tasa_historica_mag_dia": 0.0007,
+    "tasa_reciente_mag_dia": 0.0259,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 18.22
+  },
+  "escudo_tns": {
+    "interceptado": true,
+    "nombre_oficial": "AT 2018dit",
+    "url_tns": "https://www.wis-tns.org/object/2018dit"
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "CGCG 034-039",
+    "separacion_galaxia_arcsec": 0.12,
+    "redshift": 0.05891,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 241.93 y 262.03 Mpc",
+    "distancia_hubble_mly": "789.06 a 854.62 M Años luz"
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.16,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "STARFORMING BROADLINE",
+    "redshift_sdss": 0.05891,
+    "z_err_sdss": 2e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": -66.87,
+    "emision_halfa_activa": true,
+    "lineas_detectadas": [
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 3948.12,
+        "estado": "emision",
+        "snr": 4.1,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4597.45,
+        "estado": "emision",
+        "snr": 12.44,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 5149.14,
+        "estado": "emision",
+        "snr": 33.86,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O III]",
+        "rest_wl": 5008.24,
+        "lam_obs": 5303.27,
+        "estado": "emision",
+        "snr": 24.76,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6951.33,
+        "estado": "emision",
+        "snr": 135.04,
+        "ew_rest": -66.87
+      }
+    ],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Espectro de archivo SDSS (QSO): 5 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_AT_2018dit.webp"
+  }
+}

@@ -10,11 +10,11 @@
     "dec_deg": 2.00145
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 11:37:05 UTC",
+    "emision_ficha_utc": "2026-12-20 09:46:24 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.444629599806,
-    "mjd_catalogo": 61384.444629599806
+    "mjd_ultima_fotometria": 61394.33180559985,
+    "mjd_catalogo": 61394.33180559985
   },
   "clasificacion_ia": {
     "clase_alerce": "Blazar",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 599,
+    "n_detecciones_reales": 619,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2940.98,
+    "edad_historica_dias": 2950.87,
     "salto_magnitud": 3.388,
     "tasa_historica_mag_dia": 0.0246,
-    "tasa_reciente_mag_dia": 0.0311,
+    "tasa_reciente_mag_dia": 0.0128,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 16.9
   },
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "PKS 0907+022",
+    "separacion_galaxia_arcsec": 0.05,
+    "redshift": 1.60107,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 6575.18 y 7121.48 Mpc",
+    "distancia_hubble_mly": "21445.33 a 23227.14 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -76,6 +76,6 @@
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS con ZWARNING=4: redshift no confiable para identificación de líneas.",
-    "ruta_grafico": "data/quimica_halfa_ZTF17aaapjmw.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF17aaapjmw.webp"
   }
 }
