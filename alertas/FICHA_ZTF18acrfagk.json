@@ -7,18 +7,18 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 68.281476,
-    "dec_deg": 32.47802
+    "dec_deg": 32.478019
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-11 06:37:40 UTC",
+    "emision_ficha_utc": "2026-12-20 08:42:42 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61385.25951390015,
-    "mjd_catalogo": 61385.25951390015
+    "mjd_ultima_fotometria": 61394.296423600055,
+    "mjd_catalogo": 61394.296423600055
   },
   "clasificacion_ia": {
     "clase_alerce": "Blazar",
-    "probabilidad": 0.9982,
+    "probabilidad": 0.9985,
     "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 387,
+    "n_detecciones_reales": 400,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2929.97,
+    "edad_historica_dias": 2939.01,
     "salto_magnitud": 2.756,
     "tasa_historica_mag_dia": 0.0015,
-    "tasa_reciente_mag_dia": 0.0083,
+    "tasa_reciente_mag_dia": 0.0207,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.94
   },
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J043307.54+322840.7",
+    "separacion_galaxia_arcsec": 0.15,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
