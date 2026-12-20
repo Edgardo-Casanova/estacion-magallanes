@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 8.81131,
-    "dec_deg": 15.25114
+    "ra_deg": 8.811312,
+    "dec_deg": 15.251142
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-14 02:56:53 UTC",
+    "emision_ficha_utc": "2026-12-20 05:31:08 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61388.09232639987,
-    "mjd_catalogo": 61388.09232639987
+    "mjd_ultima_fotometria": 61394.21457180008,
+    "mjd_catalogo": 61394.21457180008
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 571,
+    "n_detecciones_reales": 580,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3023.82,
+    "edad_historica_dias": 3029.94,
     "salto_magnitud": 2.216,
     "tasa_historica_mag_dia": 0.0013,
     "tasa_reciente_mag_dia": 0.0566,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "WISEA J003514.72+151504.0",
+    "separacion_galaxia_arcsec": 0.14,
+    "redshift": 1.40965,
+    "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
+    "distancia_hubble_mpc": "Entre 5789.07 y 6270.07 Mpc",
+    "distancia_hubble_mly": "18881.41 a 20450.20 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,21 +61,47 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.13,
+    "clase_sdss": "QSO",
     "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
-    "z_confiable": false,
+    "redshift_sdss": 1.40965,
+    "z_err_sdss": 33.15151,
+    "zwarning": 0,
+    "z_confiable": true,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [],
-    "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "lineas_detectadas": [
+      {
+        "nombre": "C III]",
+        "rest_wl": 1908.73,
+        "lam_obs": 4599.37,
+        "estado": "absorcion",
+        "snr": -9.35,
+        "ew_rest": null
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Mg II",
+        "rest_wl": 2799.12,
+        "lam_obs": 6744.9,
+        "estado": "esperada",
+        "snr": -0.06,
+        "ew_rest": null
+      },
+      {
+        "nombre": "[O II]",
+        "rest_wl": 3728.48,
+        "lam_obs": 8984.33,
+        "estado": "esperada",
+        "snr": -0.59,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (QSO): 1 línea(s) detectada(s), 2 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18abnyznq.webp"
   }
 }
