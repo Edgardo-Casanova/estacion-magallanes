@@ -35622,3 +35622,6 @@ DETAIL:  connection to server at "192.168.50.107", port 5432 failed: Connection 
 [2026-12-20 09:57:48] -> Procesando evento de interés: ZTF18acwwlwy (nova)
 [2026-12-20 09:58:12] -> Procesando evento de interés: ZTF18adayksg (blazar)
 [2026-12-20 09:58:29] [+] Patrullaje completado exitosamente en ZTF.
+[2026-12-20 10:30:20] ==================================================
+[2026-12-20 10:30:20] APUNTANDO TELESCOPIO A RED: ZTF
+[2026-12-20 10:33:15] Error TAP ADQL: 502 Server Error: Bad Gateway for url: https://tap.alerce.online/tap/sync
