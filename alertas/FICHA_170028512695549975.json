@@ -1,0 +1,81 @@
+{
+  "version_ficha": "2.0",
+  "oid": "170028512695549975",
+  "red_origen": "LSST",
+  "categoria_final": "supernova",
+  "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 151.593605,
+    "dec_deg": 2.684058
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-21 07:34:26 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61095.15897129849,
+    "mjd_catalogo": 61095.15897129849
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "VS",
+    "probabilidad": 0.6031,
+    "regla_aplicada": "Rama SN extragaláctica (salto intrabanda >= 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
+  },
+  "cinetica": {
+    "n_detecciones_reales": 18,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 4.97,
+    "salto_magnitud": 4.292,
+    "tasa_historica_mag_dia": 4.2086,
+    "tasa_reciente_mag_dia": 4.2086,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 21.38
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "WISEA J100622.48+024102.6",
+    "separacion_galaxia_arcsec": 0.27,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": null,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "No aplica (rama extragaláctica)"
+  },
+  "espectroscopia": {
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28151.593605%2C2.684058%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x7e4ea52df110>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "ruta_grafico": null
+  }
+}
