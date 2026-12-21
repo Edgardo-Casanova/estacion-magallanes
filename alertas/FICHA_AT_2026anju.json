@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 9.445819,
-    "dec_deg": -45.144164
+    "ra_deg": 9.445842,
+    "dec_deg": -45.144163
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-17 03:02:36 UTC",
+    "emision_ficha_utc": "2026-12-21 01:47:25 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61391.065818940195,
-    "mjd_catalogo": 61391.065818940195
+    "mjd_ultima_fotometria": 61395.06017756645,
+    "mjd_catalogo": 61395.06017756645
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 8,
+    "n_detecciones_reales": 10,
     "banda_evaluada": "i",
-    "edad_historica_dias": 9.99,
-    "salto_magnitud": 2.235,
-    "tasa_historica_mag_dia": 0.2481,
-    "tasa_reciente_mag_dia": 0.2481,
+    "edad_historica_dias": 13.98,
+    "salto_magnitud": 2.474,
+    "tasa_historica_mag_dia": 0.1902,
+    "tasa_reciente_mag_dia": 0.1902,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 22.03
+    "mag_pico": 21.79
   },
   "escudo_tns": {
     "interceptado": true,
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026anju"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J003746.99-450839.1",
-    "separacion_galaxia_arcsec": 0.14,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
