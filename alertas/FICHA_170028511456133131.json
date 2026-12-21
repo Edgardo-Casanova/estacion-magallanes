@@ -10,11 +10,11 @@
     "dec_deg": 2.154415
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-19 08:50:15 UTC",
+    "emision_ficha_utc": "2026-12-21 05:43:42 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61393.32038656813,
-    "mjd_catalogo": 61393.32038656813
+    "mjd_ultima_fotometria": 61395.22859752747,
+    "mjd_catalogo": 61395.22859752747
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 82,
+    "n_detecciones_reales": 87,
     "banda_evaluada": "y",
-    "edad_historica_dias": 303.14,
-    "salto_magnitud": 8.497,
-    "tasa_historica_mag_dia": 0.0281,
-    "tasa_reciente_mag_dia": 1.112,
-    "decaimiento_rapido_detectado": true,
-    "mag_pico": 21.3
+    "edad_historica_dias": 305.04,
+    "salto_magnitud": 8.64,
+    "tasa_historica_mag_dia": 0.0283,
+    "tasa_reciente_mag_dia": 0.5912,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 21.15
   },
   "escudo_tns": {
     "interceptado": false,

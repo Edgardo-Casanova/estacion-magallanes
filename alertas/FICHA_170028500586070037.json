@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "170028500586070037",
   "red_origen": "LSST",
-  "red_descubrimiento": null,
-  "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 149.892273,
     "dec_deg": 2.959838
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:17:21 UTC",
+    "emision_ficha_utc": "2026-12-21 06:11:05 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61204.021,
-    "mjd_catalogo": 61204.02102926414
+    "mjd_ultima_fotometria": 61395.23823305287,
+    "mjd_catalogo": 61395.23823305287
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
-    "probabilidad": 0.705,
-    "regla_aplicada": "Candidata (Esperando confirmación TNS)"
+    "probabilidad": 0.7048,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 113.9,
+    "n_detecciones_reales": 247,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 305.13,
     "salto_magnitud": 8.07,
-    "tasa_historica_mag_dia": 7.326,
-    "tasa_reciente_mag_dia": 0.23,
+    "tasa_historica_mag_dia": 7.3265,
+    "tasa_reciente_mag_dia": 0.0359,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 20.54
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,10 +45,10 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida (Intergaláctica / Muy lejana)",
-    "separacion_galaxia_arcsec": null,
-    "redshift": 0.00033,
-    "fuente_redshift": "Archivo histórico",
+    "galaxia_anfitriona": "DESI J149.8924+02.9601",
+    "separacion_galaxia_arcsec": 1.32,
+    "redshift": null,
+    "fuente_redshift": null,
     "distancia_hubble_mpc": null,
     "distancia_hubble_mly": null
   },
@@ -51,90 +58,24 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 3.29,
-    "clase_sdss": "STAR",
-    "subclase_sdss": "CV",
-    "redshift_sdss": 0.00033,
-    "z_err_sdss": 6e-05,
-    "zwarning": 0,
-    "z_confiable": true,
-    "ew_halfa_rest": 5.08,
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
     "emision_halfa_activa": false,
-    "lineas_detectadas": [
-      {
-        "nombre": "Ca II H",
-        "rest_wl": 3969.59,
-        "lam_obs": 3970.91,
-        "estado": "absorcion",
-        "snr": -10.01,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hδ",
-        "rest_wl": 4102.89,
-        "lam_obs": 4104.25,
-        "estado": "absorcion",
-        "snr": -15.05,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hγ",
-        "rest_wl": 4341.68,
-        "lam_obs": 4343.12,
-        "estado": "absorcion",
-        "snr": -16.38,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hβ",
-        "rest_wl": 4862.68,
-        "lam_obs": 4864.3,
-        "estado": "absorcion",
-        "snr": -24.02,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hα",
-        "rest_wl": 6564.61,
-        "lam_obs": 6566.79,
-        "estado": "absorcion",
-        "snr": -26.5,
-        "ew_rest": 5.08
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "Ca II K",
-        "rest_wl": 3934.78,
-        "lam_obs": 3936.09,
-        "estado": "esperada",
-        "snr": -0.77,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg b",
-        "rest_wl": 5176.7,
-        "lam_obs": 5178.42,
-        "estado": "esperada",
-        "snr": 1.5,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Na D",
-        "rest_wl": 5894.57,
-        "lam_obs": 5896.53,
-        "estado": "esperada",
-        "snr": -0.47,
-        "ew_rest": null
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (STAR): 5 línea(s) detectada(s), 3 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_170028500586070037.png"
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28149.892273%2C2.959838%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x7531661e6490>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "ruta_grafico": null
   }
 }
