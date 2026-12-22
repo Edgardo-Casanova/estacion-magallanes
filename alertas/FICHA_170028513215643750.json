@@ -1,0 +1,147 @@
+{
+  "version_ficha": "2.0",
+  "oid": "170028513215643750",
+  "red_origen": "LSST",
+  "categoria_final": "flare",
+  "clasificacion_detalle": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
+  "vip_exoplanetas": false,
+  "coordenadas": {
+    "ra_deg": 150.633118,
+    "dec_deg": 0.808245
+  },
+  "fechas": {
+    "emision_ficha_utc": "2026-12-22 09:42:14 UTC",
+    "descubrimiento_utc": null,
+    "actualizacion_tns_utc": null,
+    "mjd_ultima_fotometria": 61396.302872191896,
+    "mjd_catalogo": 61396.302872191896
+  },
+  "clasificacion_ia": {
+    "clase_alerce": "VS",
+    "probabilidad": 0.6135,
+    "regla_aplicada": "Reclasificación espectroscópica SDSS DR17: contraparte confirmada como STAR (A0) (z=+0.00032, ZWARNING=0, sep=0.17\", 5 líneas detectadas)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": true,
+    "categoria_previa": "blazar",
+    "categoria_nueva": "flare",
+    "analisis_previo": "Blazar (Chorro relativista - Alta aceleración)",
+    "regla_previa": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)",
+    "motivo": "SDSS STAR (A0), z=+0.00032, sep=0.17\", 5 líneas"
+  },
+  "cinetica": {
+    "n_detecciones_reales": 90,
+    "banda_evaluada": "z",
+    "edad_historica_dias": 343.05,
+    "salto_magnitud": 5.842,
+    "tasa_historica_mag_dia": 0.0186,
+    "tasa_reciente_mag_dia": 0.1461,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 22.77
+  },
+  "escudo_tns": {
+    "interceptado": false,
+    "nombre_oficial": null,
+    "url_tns": null
+  },
+  "entorno_cosmologico": {
+    "galaxia_anfitriona": "No aplica (rama estelar)",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
+  },
+  "entorno_estelar": {
+    "distancia_estelar": "Desconocida",
+    "contraparte_catalogo": null,
+    "tiene_exoplanetas": false,
+    "exoplanetas": [],
+    "sed_enana_roja": null,
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
+  },
+  "espectroscopia": {
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.17,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "A0",
+    "redshift_sdss": 0.00032,
+    "z_err_sdss": 5e-05,
+    "zwarning": 0,
+    "z_confiable": true,
+    "ew_halfa_rest": 2.79,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [
+      {
+        "nombre": "Ca II H",
+        "rest_wl": 3969.59,
+        "lam_obs": 3970.88,
+        "estado": "absorcion",
+        "snr": -10.32,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hδ",
+        "rest_wl": 4102.89,
+        "lam_obs": 4104.22,
+        "estado": "absorcion",
+        "snr": -8.92,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hγ",
+        "rest_wl": 4341.68,
+        "lam_obs": 4343.09,
+        "estado": "absorcion",
+        "snr": -8.55,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hβ",
+        "rest_wl": 4862.68,
+        "lam_obs": 4864.26,
+        "estado": "absorcion",
+        "snr": -11.6,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Hα",
+        "rest_wl": 6564.61,
+        "lam_obs": 6566.74,
+        "estado": "absorcion",
+        "snr": -12.94,
+        "ew_rest": 2.79
+      }
+    ],
+    "lineas_esperadas_sin_senal": [
+      {
+        "nombre": "Ca II K",
+        "rest_wl": 3934.78,
+        "lam_obs": 3936.06,
+        "estado": "esperada",
+        "snr": -2.23,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Mg b",
+        "rest_wl": 5176.7,
+        "lam_obs": 5178.38,
+        "estado": "esperada",
+        "snr": -1.03,
+        "ew_rest": null
+      },
+      {
+        "nombre": "Na D",
+        "rest_wl": 5894.57,
+        "lam_obs": 5896.48,
+        "estado": "esperada",
+        "snr": 1.57,
+        "ew_rest": null
+      }
+    ],
+    "nota": "Espectro de archivo SDSS (STAR): 5 línea(s) detectada(s), 3 referencia(s) esperada(s) sin señal clara.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_170028513215643750.webp"
+  }
+}

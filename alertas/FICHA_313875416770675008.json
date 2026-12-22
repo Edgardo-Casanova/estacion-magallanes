@@ -10,11 +10,11 @@
     "dec_deg": 3.502056
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-22 06:49:01 UTC",
+    "emision_ficha_utc": "2026-12-22 09:08:46 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61396.266371601174,
-    "mjd_catalogo": 61396.266371601174
+    "mjd_ultima_fotometria": 61396.30420214454,
+    "mjd_catalogo": 61396.30420214454
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1272,
+    "n_detecciones_reales": 1325,
     "banda_evaluada": "z",
-    "edad_historica_dias": 366.94,
+    "edad_historica_dias": 366.97,
     "salto_magnitud": 4.137,
     "tasa_historica_mag_dia": 0.0138,
     "tasa_reciente_mag_dia": 0.5755,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J095559.44+033007.3",
+    "separacion_galaxia_arcsec": 0.05,
     "redshift": 2.2856,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 9386.38 y 10166.26 Mpc",
