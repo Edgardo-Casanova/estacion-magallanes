@@ -106501,14 +106501,14 @@
     },
     {
         "oid": "170028510694342861",
-        "ra": 151.38129849387036,
-        "dec": 1.155849557916762,
+        "ra": 151.38129875522557,
+        "dec": 1.1558498881165329,
         "tipo": "agn",
         "survey": "LSST",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61396.259080521275,
+        "mjd_deteccion": 61396.30479720862,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_170028510694342861.webp"
     },
     {
@@ -202582,5 +202582,17 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61396.303963591316,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_170028511224397970.webp"
+    },
+    {
+        "oid": "170046093972734115",
+        "ra": 150.06490918084688,
+        "dec": 1.8961885478869058,
+        "tipo": "agn",
+        "survey": "LSST",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61396.30349829249,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_170046093972734115.webp"
     }
 ]
