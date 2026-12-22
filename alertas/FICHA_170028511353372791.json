@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 151.564615,
+    "ra_deg": 151.564614,
     "dec_deg": 3.037823
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-21 06:07:06 UTC",
+    "emision_ficha_utc": "2026-12-22 07:34:58 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61395.231200734735,
-    "mjd_catalogo": 61395.231200734735
+    "mjd_ultima_fotometria": 61396.25001344933,
+    "mjd_catalogo": 61396.25001344933
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 95,
+    "n_detecciones_reales": 106,
     "banda_evaluada": "y",
-    "edad_historica_dias": 305.05,
+    "edad_historica_dias": 306.07,
     "salto_magnitud": 7.662,
     "tasa_historica_mag_dia": 0.0253,
     "tasa_reciente_mag_dia": 0.4126,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J100615.54+030217.1",
-    "separacion_galaxia_arcsec": 1.16,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "error_red",
+    "estado_consulta": "sin_espectro",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28151.564615%2C3.037823%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x753166999810>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
     "ruta_grafico": null
   }
 }

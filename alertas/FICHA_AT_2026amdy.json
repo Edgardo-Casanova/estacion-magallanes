@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Candidata temprana LSST (Ascenso extragaláctico profundo)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 149.345702,
+    "ra_deg": 149.345703,
     "dec_deg": 1.305541
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-15 09:26:19 UTC",
+    "emision_ficha_utc": "2026-12-22 07:28:35 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61389.302777365854,
-    "mjd_catalogo": 61389.302777365854
+    "mjd_ultima_fotometria": 61396.26674013426,
+    "mjd_catalogo": 61396.26674013426
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 272,
+    "n_detecciones_reales": 540,
     "banda_evaluada": "z",
-    "edad_historica_dias": 9.03,
-    "salto_magnitud": 1.073,
-    "tasa_historica_mag_dia": 0.1331,
-    "tasa_reciente_mag_dia": 0.1331,
+    "edad_historica_dias": 16.0,
+    "salto_magnitud": 1.37,
+    "tasa_historica_mag_dia": 0.1053,
+    "tasa_reciente_mag_dia": 0.1053,
     "decaimiento_rapido_detectado": true,
-    "mag_pico": 21.97
+    "mag_pico": 21.88
   },
   "escudo_tns": {
     "interceptado": true,
