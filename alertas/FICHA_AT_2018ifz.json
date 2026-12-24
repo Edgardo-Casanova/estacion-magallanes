@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 140.9292,
-    "dec_deg": 22.909097
+    "dec_deg": 22.909101
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 13:49:45 UTC",
+    "emision_ficha_utc": "2026-12-24 11:56:39 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.52968750009,
-    "mjd_catalogo": 61384.52968750009
+    "mjd_ultima_fotometria": 61398.4064468001,
+    "mjd_catalogo": 61398.4064468001
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1105,
+    "n_detecciones_reales": 1123,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2996.0,
+    "edad_historica_dias": 3009.88,
     "salto_magnitud": 3.744,
     "tasa_historica_mag_dia": 0.0036,
-    "tasa_reciente_mag_dia": 0.011,
+    "tasa_reciente_mag_dia": 0.0059,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 15.2
   },
@@ -45,12 +45,12 @@
     "url_tns": "https://www.wis-tns.org/object/2018ifz"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "CGCG 121-075",
+    "separacion_galaxia_arcsec": 0.22,
+    "redshift": 0.03311,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 135.96 y 147.25 Mpc",
+    "distancia_hubble_mly": "443.43 a 480.28 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.13,
+    "separacion_arcsec": 0.14,
     "clase_sdss": "QSO",
     "subclase_sdss": "STARBURST BROADLINE",
     "redshift_sdss": 0.03311,
@@ -76,6 +76,6 @@
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
-    "ruta_grafico": "data/quimica_halfa_AT_2018ifz.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_AT_2018ifz.webp"
   }
 }

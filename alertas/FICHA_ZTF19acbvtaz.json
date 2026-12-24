@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 144.772736,
+    "ra_deg": 144.772734,
     "dec_deg": 26.578079
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 13:49:20 UTC",
+    "emision_ficha_utc": "2026-12-24 11:55:28 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.52968750009,
-    "mjd_catalogo": 61384.52968750009
+    "mjd_ultima_fotometria": 61398.4064468001,
+    "mjd_catalogo": 61398.4064468001
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 584,
+    "n_detecciones_reales": 600,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2627.02,
+    "edad_historica_dias": 2640.9,
     "salto_magnitud": 1.894,
     "tasa_historica_mag_dia": 0.0008,
-    "tasa_reciente_mag_dia": 0.0337,
+    "tasa_reciente_mag_dia": 0.0169,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.39
   },
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "WISEA J093905.43+263440.7",
+    "separacion_galaxia_arcsec": 0.47,
+    "redshift": 1.035,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 4250.48 y 4603.64 Mpc",
+    "distancia_hubble_mly": "13863.20 a 15015.04 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
