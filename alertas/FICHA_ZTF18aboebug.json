@@ -10,11 +10,11 @@
     "dec_deg": -19.663574
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-20 05:46:47 UTC",
+    "emision_ficha_utc": "2026-12-24 03:57:31 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61394.21170140011,
-    "mjd_catalogo": 61394.21170140011
+    "mjd_ultima_fotometria": 61398.09526620014,
+    "mjd_catalogo": 61398.09526620014
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 644,
+    "n_detecciones_reales": 647,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3042.79,
+    "edad_historica_dias": 3046.67,
     "salto_magnitud": 2.87,
     "tasa_historica_mag_dia": 0.0015,
     "tasa_reciente_mag_dia": 0.0082,
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "sin_espectro",
+    "estado_consulta": "error_red",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Sin datos espectroscópicos públicos en SDSS",
+    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%2824.190885%2C-19.663574%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x78d15ca120d0>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
     "ruta_grafico": null
   }
 }

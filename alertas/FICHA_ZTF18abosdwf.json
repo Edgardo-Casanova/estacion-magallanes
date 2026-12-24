@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "ZTF18abosdwf",
   "red_origen": "ZTF",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "nova",
+  "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 12.729467,
     "dec_deg": -7.766591
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-20 05:35:14 UTC",
+    "emision_ficha_utc": "2026-12-24 03:49:31 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61394.21358799981,
-    "mjd_catalogo": 61394.21358799981
+    "mjd_ultima_fotometria": 61398.096215299796,
+    "mjd_catalogo": 61398.096215299796
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
-    "probabilidad": 0.892,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "probabilidad": 0.9106,
+    "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 628,
+    "n_detecciones_reales": 630,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3041.82,
+    "edad_historica_dias": 3045.7,
     "salto_magnitud": 1.805,
     "tasa_historica_mag_dia": 0.0022,
     "tasa_reciente_mag_dia": 0.0008,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J005055.64-074551.8",
-    "separacion_galaxia_arcsec": 11.6,
+    "galaxia_anfitriona": "No aplica (rama estelar)",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
@@ -55,10 +55,10 @@
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
     "contraparte_catalogo": null,
-    "tiene_exoplanetas": null,
+    "tiene_exoplanetas": false,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "No aplica (rama extragaláctica)"
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
     "disponible": false,
