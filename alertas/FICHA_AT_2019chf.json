@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 180.623525,
-    "dec_deg": -6.723883
+    "ra_deg": 180.623526,
+    "dec_deg": -6.723881
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-12 13:50:14 UTC",
+    "emision_ficha_utc": "2026-12-24 16:09:51 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61386.54077549977,
-    "mjd_catalogo": 61386.54077549977
+    "mjd_ultima_fotometria": 61398.547048599925,
+    "mjd_catalogo": 61398.547048599925
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 443,
+    "n_detecciones_reales": 448,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2884.02,
+    "edad_historica_dias": 2896.03,
     "salto_magnitud": 1.671,
     "tasa_historica_mag_dia": 0.0007,
     "tasa_reciente_mag_dia": 0.0,
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2019chf"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "LCRS B115955.9-062644",
-    "separacion_galaxia_arcsec": 0.11,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
