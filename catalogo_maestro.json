@@ -197713,14 +197713,14 @@
     },
     {
         "oid": "ZTF18abssryu",
-        "ra": 252.53066873936743,
-        "dec": 15.010900547729497,
+        "ra": 252.53066872386668,
+        "dec": 15.010900558420316,
         "tipo": "blazar",
         "survey": "ZTF",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61393.576805599965,
+        "mjd_deteccion": 61398.5806828998,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18abssryu.webp"
     },
     {
@@ -197773,8 +197773,8 @@
     },
     {
         "oid": "SN 2026ejy",
-        "ra": 242.50114258220182,
-        "dec": 0.7057508191538469,
+        "ra": 242.50114253502912,
+        "dec": 0.7057508063072984,
         "tipo": "agn",
         "survey": "TNS_GLOBAL",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta) [Registrado en TNS]",
@@ -204454,5 +204454,17 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61398.56821760023,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18abbpwxb.webp"
+    },
+    {
+        "oid": "AT 2019cga",
+        "ra": 256.881456223036,
+        "dec": 16.812421037783793,
+        "tipo": "blazar",
+        "survey": "ZTF",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración) [Registrado en TNS]",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61398.5806828998,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_AT_2019cga.webp"
     }
 ]
