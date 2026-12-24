@@ -2,7 +2,6 @@
   "version_ficha": "2.0",
   "oid": "ZTF18aavooiu",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "nova",
   "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
   "vip_exoplanetas": false,
@@ -11,26 +10,34 @@
     "dec_deg": 3.875732
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 02:59:00 UTC",
+    "emision_ficha_utc": "2026-12-24 16:32:54 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61288.1301,
-    "mjd_catalogo": 61288.130115699954
+    "mjd_ultima_fotometria": 61398.5772338002,
+    "mjd_catalogo": 61398.5772338002
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
-    "probabilidad": 0.992,
-    "regla_aplicada": "Variable Cataclísmica / Nova (Erupción activa)"
+    "probabilidad": 0.9918,
+    "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 3030.8,
+    "n_detecciones_reales": 1121,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 3141.26,
     "salto_magnitud": 3.62,
-    "tasa_historica_mag_dia": 0.011,
+    "tasa_historica_mag_dia": 0.0111,
     "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 15.76
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
+    "galaxia_anfitriona": "No aplica (rama estelar)",
     "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
@@ -46,12 +53,12 @@
     "distancia_hubble_mly": null
   },
   "entorno_estelar": {
-    "distancia_estelar": "~1115.5 Años Luz",
+    "distancia_estelar": "Desconocida",
     "contraparte_catalogo": null,
     "tiene_exoplanetas": false,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Datos insuficientes para evaluación térmica SED."
+    "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
     "disponible": true,
@@ -69,6 +76,6 @@
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
-    "ruta_grafico": "data/quimica_halfa_ZTF18aavooiu.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18aavooiu.webp"
   }
 }
