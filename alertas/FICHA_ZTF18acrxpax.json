@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "ZTF18acrxpax",
   "red_origen": "ZTF",
-  "categoria_final": "nova",
-  "clasificacion_detalle": "Variable Cataclísmica / Nova (Erupción activa)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 136.091593,
     "dec_deg": -11.223745
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-20 09:37:35 UTC",
+    "emision_ficha_utc": "2026-12-24 10:43:32 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61394.33274309989,
-    "mjd_catalogo": 61394.33274309989
+    "mjd_ultima_fotometria": 61398.37796299998,
+    "mjd_catalogo": 61398.37796299998
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
-    "probabilidad": 0.9374,
-    "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
+    "probabilidad": 0.863,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 593,
+    "n_detecciones_reales": 594,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2943.87,
+    "edad_historica_dias": 2947.91,
     "salto_magnitud": 1.8,
     "tasa_historica_mag_dia": 0.0008,
     "tasa_reciente_mag_dia": 0.0053,
@@ -45,7 +45,7 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "No aplica (rama estelar)",
+    "galaxia_anfitriona": "Desconocida",
     "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
@@ -55,10 +55,10 @@
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
     "contraparte_catalogo": null,
-    "tiene_exoplanetas": false,
+    "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Datos insuficientes para evaluación térmica SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": false,
