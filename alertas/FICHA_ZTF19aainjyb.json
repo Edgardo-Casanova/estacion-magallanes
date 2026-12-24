@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "ZTF19aainjyb",
   "red_origen": "ZTF",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 40.234008,
-    "dec_deg": -5.07837
+    "ra_deg": 40.234009,
+    "dec_deg": -5.078366
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 06:10:47 UTC",
+    "emision_ficha_utc": "2026-12-24 02:56:20 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.18930559978,
-    "mjd_catalogo": 61379.18930559978
+    "mjd_ultima_fotometria": 61398.08859949978,
+    "mjd_catalogo": 61398.08859949978
   },
   "clasificacion_ia": {
     "clase_alerce": "Blazar",
     "probabilidad": 0.9949,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 545,
+    "n_detecciones_reales": 569,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2686.7,
+    "edad_historica_dias": 2705.6,
     "salto_magnitud": 2.465,
     "tasa_historica_mag_dia": 0.0009,
-    "tasa_reciente_mag_dia": 0.0329,
+    "tasa_reciente_mag_dia": 0.0752,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.12
   },
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "sin_espectro",
+    "estado_consulta": "error_red",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Sin datos espectroscópicos públicos en SDSS",
+    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%2840.234009%2C-5.078366%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x7e2fad1c9950>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
     "ruta_grafico": null
   }
 }
