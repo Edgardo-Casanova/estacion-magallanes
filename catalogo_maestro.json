@@ -206098,5 +206098,53 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61400.27056321617,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_171391934076551366.webp"
+    },
+    {
+        "oid": "171391956329431399",
+        "ra": 144.89917698882488,
+        "dec": -16.419010987012832,
+        "tipo": "supernova",
+        "survey": "LSST",
+        "analisis": "Candidata temprana LSST (Primera detección - Esperando seguimiento)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61400.3543619898,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_171391956329431399.webp"
+    },
+    {
+        "oid": "171369954463973469",
+        "ra": 134.1521039881235,
+        "dec": -13.832928271322046,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61400.35395600793,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_171369954463973469.webp"
+    },
+    {
+        "oid": "171387544045356037",
+        "ra": 134.34101207283618,
+        "dec": -13.085338415259182,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61400.353837798946,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_171387544045356037.webp"
+    },
+    {
+        "oid": "SN 2026akxf",
+        "ra": 229.54852255001,
+        "dec": 14.59851515,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN II",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61400.33186342593,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026akxf.webp"
     }
 ]
