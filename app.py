@@ -2,7 +2,7 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : app.py (Centro de Operaciones, Ciencia Abierta y Telemetría)
-VERSIÓN    : 28.0 (PLANIFICADOR NOCTURNO POR EQUIPO/MAGNITUD, GUÍA ASTROFOTOGRÁFICA, VENTANA SOLAR REAL Y R2 WEBP)
+VERSIÓN    : 28.1 (PLANIFICADOR NOCTURNO POR EQUIPO/MAGNITUD, CABECERA LIMPIA EN CURVAS NOCTURNAS Y R2 WEBP)
 =============================================================================
 """
 
@@ -3915,6 +3915,7 @@ elif vista == "Planificador Nocturno":
     elif candidatos_plan:
         # ----- GRÁFICO DE TRAYECTORIAS NOCTURNAS DE LOS BLANCOS PRIORITARIOS -----
         top_trazas = candidatos_plan[:8]
+        st.subheader(f"📈 Curvas de Altura durante la Ventana Oscura (Top {len(top_trazas)} blancos)")
         fig_noc = go.Figure()
         paleta_trazas = ["#00e5ff", "#22c55e", "#ff2a9d", "#eab308", "#a855f7", "#38bdf8", "#fb923c", "#f43f5e"]
 
@@ -3945,15 +3946,14 @@ elif vista == "Planificador Nocturno":
             annotation_font_size=12,
         )
         fig_noc.update_layout(
-            title=f"📈 Curvas de Altura durante la Ventana Oscura (Top {len(top_trazas)} blancos de la agenda)",
             plot_bgcolor="#0e1420",
             paper_bgcolor="#0e1420",
             font=dict(color="#dbe4ee", size=12.5),
-            height=360,
-            margin=dict(l=40, r=30, t=48, b=36),
+            height=380,
+            margin=dict(l=48, r=28, t=72, b=42),
             xaxis=dict(title=f"Hora Local del Observador ({utc_etiq_pl})", gridcolor="rgba(255,255,255,0.08)"),
             yaxis=dict(title="Altura sobre el horizonte (°)", range=[0, 92], gridcolor="rgba(255,255,255,0.08)"),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
+            legend=dict(orientation="h", yanchor="bottom", y=1.03, xanchor="left", x=0),
             hovermode="x unified",
         )
         st.plotly_chart(fig_noc, use_container_width=True)
