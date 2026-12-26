@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "171141216563363934",
   "red_origen": "LSST",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 51.39612,
-    "dec_deg": -28.439488
+    "ra_deg": 51.396114,
+    "dec_deg": -28.439487
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-17 05:46:06 UTC",
+    "emision_ficha_utc": "2026-12-26 04:29:05 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61391.20746222448,
-    "mjd_catalogo": 61391.20746222448
+    "mjd_ultima_fotometria": 61400.12261294281,
+    "mjd_catalogo": 61400.12261294281
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.6849,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 26,
-    "banda_evaluada": "r",
-    "edad_historica_dias": 48.07,
-    "salto_magnitud": 0.8,
-    "tasa_historica_mag_dia": 0.0205,
-    "tasa_reciente_mag_dia": 0.0501,
+    "n_detecciones_reales": 30,
+    "banda_evaluada": "z",
+    "edad_historica_dias": 56.99,
+    "salto_magnitud": 0.935,
+    "tasa_historica_mag_dia": 0.0175,
+    "tasa_reciente_mag_dia": 0.0269,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 22.36
+    "mag_pico": 22.22
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J032535.05-282622.2",
+    "separacion_galaxia_arcsec": 0.16,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

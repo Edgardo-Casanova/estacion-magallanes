@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 53.044403,
-    "dec_deg": -27.930091
+    "ra_deg": 53.044407,
+    "dec_deg": -27.930092
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 06:30:45 UTC",
+    "emision_ficha_utc": "2026-12-26 03:49:27 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.22785655825,
-    "mjd_catalogo": 61380.22785655825
+    "mjd_ultima_fotometria": 61400.12267087738,
+    "mjd_catalogo": 61400.12267087738
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 3,
+    "n_detecciones_reales": 5,
     "banda_evaluada": "z",
-    "edad_historica_dias": 24.99,
+    "edad_historica_dias": 44.89,
     "salto_magnitud": 0.715,
     "tasa_historica_mag_dia": 0.0286,
-    "tasa_reciente_mag_dia": 0.0286,
+    "tasa_reciente_mag_dia": 0.018,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 23.15
   },
@@ -46,7 +46,7 @@
   },
   "entorno_cosmologico": {
     "galaxia_anfitriona": "S-CANDELS J033210.27-275550.4",
-    "separacion_galaxia_arcsec": 5.89,
+    "separacion_galaxia_arcsec": 5.9,
     "redshift": 0.888,
     "fuente_redshift": "NASA NED",
     "distancia_hubble_mpc": "Entre 3646.79 y 3949.79 Mpc",
