@@ -2,13 +2,15 @@
 =============================================================================
 PROYECTO   : Observatorio Automatizado Estación Magallanes
 MÓDULO     : app.py (Centro de Operaciones, Ciencia Abierta y Telemetría)
-VERSIÓN    : 27.0 (GUÍA DE APUNTADO ASTROFOTOGRÁFICO, VENTANA NOCTURNA REAL, UBICACIÓN ABIERTA Y R2 WEBP)
+VERSIÓN    : 28.0 (PLANIFICADOR NOCTURNO POR EQUIPO/MAGNITUD, GUÍA ASTROFOTOGRÁFICA, VENTANA SOLAR REAL Y R2 WEBP)
 =============================================================================
 """
 
 import streamlit as st
 import streamlit.components.v1 as components
 import os
+import csv
+import io
 import json
 import math
 import re
@@ -216,36 +218,6 @@ st.markdown(
         border-bottom: 1px solid #1e2d44;
         padding-bottom: 6px;
     }}
-    .em-utc-box {{
-        background: rgba(15, 23, 42, 0.85);
-        border: 1px solid #263650;
-        border-left: 3px solid #38bdf8;
-        border-radius: 8px;
-        padding: 12px 15px;
-        margin-top: 10px;
-        font-size: 0.92rem;
-        line-height: 1.52;
-        color: #cbd5e1;
-    }}
-    .em-capture-box {{
-        background: linear-gradient(90deg, rgba(34, 197, 94, 0.08) 0%, rgba(15, 22, 35, 0.96) 100%);
-        border: 1px solid #223047;
-        border-left: 4px solid #22c55e;
-        border-radius: 10px;
-        padding: 14px 18px;
-        margin: 10px 0 12px 0;
-        font-size: 0.95rem;
-        line-height: 1.55;
-        color: #e2e8f0;
-    }}
-    .em-capture-box.warn {{
-        background: linear-gradient(90deg, rgba(250, 204, 21, 0.08) 0%, rgba(15, 22, 35, 0.96) 100%);
-        border-left-color: #eab308;
-    }}
-    .em-capture-box.deep {{
-        background: linear-gradient(90deg, rgba(255, 42, 157, 0.09) 0%, rgba(15, 22, 35, 0.96) 100%);
-        border-left-color: #ff2a9d;
-    }}
     .em-kv-grid {{
         display: grid;
         grid-template-columns: minmax(135px, 42%) 1fr;
@@ -345,6 +317,36 @@ st.markdown(
         padding-bottom: 8px;
         margin-bottom: 10px;
     }}
+    .em-utc-box {{
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid #263650;
+        border-left: 3px solid #38bdf8;
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin-top: 10px;
+        font-size: 0.92rem;
+        line-height: 1.52;
+        color: #cbd5e1;
+    }}
+    .em-capture-box {{
+        background: linear-gradient(90deg, rgba(34, 197, 94, 0.08) 0%, rgba(15, 22, 35, 0.96) 100%);
+        border: 1px solid #223047;
+        border-left: 4px solid #22c55e;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 10px 0 12px 0;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: #e2e8f0;
+    }}
+    .em-capture-box.warn {{
+        background: linear-gradient(90deg, rgba(250, 204, 21, 0.08) 0%, rgba(15, 22, 35, 0.96) 100%);
+        border-left-color: #eab308;
+    }}
+    .em-capture-box.deep {{
+        background: linear-gradient(90deg, rgba(255, 42, 157, 0.09) 0%, rgba(15, 22, 35, 0.96) 100%);
+        border-left-color: #ff2a9d;
+    }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -369,7 +371,7 @@ HIPS_PANSTARRS = "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-z-zg-g"
 VISTAS = [
     "Centro de Operaciones",
     "Alertas y Expedientes",
-    "Cielo sobre Punta Arenas",
+    "Planificador Nocturno",
     "Bitácoras del Sistema",
     "Arquitectura y Ciencia Abierta",
 ]
@@ -732,11 +734,11 @@ def calcular_observabilidad_magallanes(ra_deg, dec_deg, ahora_utc=None):
     }
 
 
-def calcular_observabilidad_completa(ra_deg, dec_deg, lat_deg, lon_deg, utc_offset_h, ahora_utc=None):
+def calcular_ventana_nocturna_observador(lat_deg, lon_deg, utc_offset_h, ahora_utc=None):
     """
-    Calcula efemérides completas para cualquier ubicación terrestre (Lat, Lon, UTC),
-    incluyendo ventana real de oscuridad nocturna (posición del Sol), altura máxima
-    durante la noche y verificación de culminaciones diurnas.
+    Precalcula una sola vez por ubicación el perfil solar de las próximas 24 horas
+    (pasos de 5 minutos) y los tiempos sidéreos locales (LST) de la ventana oscura.
+    Permite evaluar cientos de objetos en el Planificador Nocturno en pocos milisegundos.
     """
     if ahora_utc is None:
         ahora_utc = datetime.now(timezone.utc)
@@ -744,9 +746,208 @@ def calcular_observabilidad_completa(ra_deg, dec_deg, lat_deg, lon_deg, utc_offs
     tz_delta = timedelta(hours=float(utc_offset_h))
     ahora_local = (ahora_utc + tz_delta).replace(tzinfo=None)
     mjd_ahora = (ahora_utc - EPOCA_MJD).total_seconds() / 86400.0
+    paso_dias = 5.0 / 1440.0
+
+    alturas_sol_24h = [_altura_sol(lat_deg, lon_deg, mjd_ahora + i * paso_dias) for i in range(289)]
+    alt_sol_ahora = alturas_sol_24h[0]
+    min_sol_24h = min(alturas_sol_24h)
+
+    if min_sol_24h <= -18.0:
+        umbral_sol = -18.0
+        regimen_noche = "Noche astronómica (Sol ≤ -18°)"
+        aviso_crepusculo = None
+    elif min_sol_24h <= -12.0:
+        umbral_sol = -12.0
+        regimen_noche = "Oscuridad náutica (Sol ≤ -12°)"
+        aviso_crepusculo = (
+            f"En esta fecha y latitud el Sol desciende hasta {min_sol_24h:.1f}° (sin alcanzar -18° de noche astronómica estricta); "
+            "puede apreciarse un leve resplandor crepuscular hacia el horizonte polar."
+        )
+    elif min_sol_24h <= -6.0:
+        umbral_sol = -6.0
+        regimen_noche = "Crepúsculo náutico claro (Sol ≤ -6°)"
+        aviso_crepusculo = (
+            f"Sin oscuridad profunda en esta fecha (mínimo solar {min_sol_24h:.1f}°); el fondo de cielo permanecerá parcialmente iluminado."
+        )
+    else:
+        umbral_sol = None
+        regimen_noche = "Día continuo / Sol de medianoche"
+        aviso_crepusculo = "No existe ventana nocturna en las próximas 24 horas para esta latitud."
+
+    ventana_noche_str = "Sin noche"
+    ventana_noche_detalle = regimen_noche
+    en_oscuridad_ahora = False
+    pasos_oscuros = []
+
+    if umbral_sol is not None:
+        if alt_sol_ahora <= umbral_sol:
+            en_oscuridad_ahora = True
+            idx_ini = 0
+            while idx_ini > -288 and _altura_sol(lat_deg, lon_deg, mjd_ahora + (idx_ini - 1) * paso_dias) <= umbral_sol:
+                idx_ini -= 1
+            idx_fin = 0
+            while idx_fin < 288 and _altura_sol(lat_deg, lon_deg, mjd_ahora + (idx_fin + 1) * paso_dias) <= umbral_sol:
+                idx_fin += 1
+        else:
+            idx_ini = next((i for i, h_s in enumerate(alturas_sol_24h) if h_s <= umbral_sol), None)
+            idx_fin = idx_ini
+            if idx_ini is not None:
+                while (idx_fin - idx_ini) < 288 and _altura_sol(lat_deg, lon_deg, mjd_ahora + (idx_fin + 1) * paso_dias) <= umbral_sol:
+                    idx_fin += 1
+
+        if idx_ini is not None and idx_fin is not None:
+            noche_continua = (idx_fin - idx_ini) >= 287
+            dt_ini_loc = (ahora_utc + timedelta(minutes=5 * idx_ini) + tz_delta).replace(tzinfo=None)
+            dt_fin_loc = (ahora_utc + timedelta(minutes=5 * idx_fin) + tz_delta).replace(tzinfo=None)
+            dur_min = max(5, (idx_fin - idx_ini) * 5)
+            dur_h, dur_m = divmod(dur_min, 60)
+
+            if noche_continua:
+                ventana_noche_str = "24 h (Continua)"
+                ventana_noche_detalle = regimen_noche
+            else:
+                pref_noche = "En curso · " if en_oscuridad_ahora else ""
+                ventana_noche_str = f"{dt_ini_loc.strftime('%H:%M')} – {dt_fin_loc.strftime('%H:%M')}"
+                ventana_noche_detalle = f"{pref_noche}{dur_h}h {dur_m:02d}m · {regimen_noche.split('(')[0].strip()}"
+
+            idx_eval_desde = max(0, idx_ini) if en_oscuridad_ahora else idx_ini
+            for k in range(idx_eval_desde, idx_fin + 1):
+                mjd_k = mjd_ahora + k * paso_dias
+                dias_j2000_k = mjd_k - 51544.5
+                gmst_k = (280.46061837 + 360.98564736629 * dias_j2000_k) % 360.0
+                lst_k = (gmst_k + lon_deg) % 360.0
+                dt_loc_k = (ahora_utc + timedelta(minutes=5 * k) + tz_delta).replace(tzinfo=None)
+                pasos_oscuros.append((k, mjd_k, lst_k, dt_loc_k))
+
+    phi_rad = math.radians(lat_deg)
+    return {
+        "ahora_utc": ahora_utc,
+        "ahora_local": ahora_local,
+        "hora_local_obs": ahora_local.strftime("%H:%M"),
+        "mjd_ahora": mjd_ahora,
+        "tz_delta": tz_delta,
+        "lat_deg": float(lat_deg),
+        "lon_deg": float(lon_deg),
+        "sin_phi": math.sin(phi_rad),
+        "cos_phi": math.cos(phi_rad),
+        "umbral_sol": umbral_sol,
+        "regimen_noche": regimen_noche,
+        "aviso_crepusculo": aviso_crepusculo,
+        "ventana_noche_str": ventana_noche_str,
+        "ventana_noche_detalle": ventana_noche_detalle,
+        "en_oscuridad_ahora": en_oscuridad_ahora,
+        "pasos_oscuros": pasos_oscuros,
+    }
+
+
+def evaluar_objeto_en_ventana_oscura(ra_deg, dec_deg, ventana_obs, incluir_traza=False):
+    """
+    Evalúa rápidamente la trayectoria nocturna de un objeto usando los pasos
+    sidéreos precalculados en `ventana_obs`.
+    """
+    lat_deg = ventana_obs["lat_deg"]
+    sin_phi = ventana_obs["sin_phi"]
+    cos_phi = ventana_obs["cos_phi"]
+    dec_rad = math.radians(dec_deg)
+    sin_dec = math.sin(dec_rad)
+    cos_dec = math.cos(dec_rad)
+
+    alt_max_teorica = 90.0 - abs(lat_deg - dec_deg)
+    es_observable = alt_max_teorica > 0.0
+    pasos = ventana_obs["pasos_oscuros"]
+
+    if not pasos or not es_observable:
+        return {
+            "alt_oscura_max": None,
+            "az_mejor": None,
+            "card_mejor": None,
+            "dt_mejor_loc": None,
+            "k_mejor": None,
+            "masa_aire_oscura": None,
+            "minutos_utiles_20": 0,
+            "mejor_oscura_str": "Inobservable" if not es_observable else "No disponible",
+            "mejor_oscura_detalle": "Nunca supera el horizonte local" if not es_observable else "Sin oscuridad útil",
+            "traza_tiempos": [],
+            "traza_alturas": [],
+        }
+
+    mejor_h = -999.0
+    mejor_lst = 0.0
+    mejor_dt = None
+    mejor_k = 0
+    minutos_utiles_20 = 0
+    traza_t = []
+    traza_h = []
+
+    for k, _, lst_k, dt_loc_k in pasos:
+        ha_deg = ((lst_k - ra_deg + 180.0) % 360.0) - 180.0
+        ha_rad = math.radians(ha_deg)
+        sin_h = max(-1.0, min(1.0, sin_phi * sin_dec + cos_phi * cos_dec * math.cos(ha_rad)))
+        h_deg = math.degrees(math.asin(sin_h))
+        if h_deg >= 20.0:
+            minutos_utiles_20 += 5
+        if h_deg > mejor_h:
+            mejor_h = h_deg
+            mejor_lst = lst_k
+            mejor_dt = dt_loc_k
+            mejor_k = k
+        if incluir_traza:
+            traza_t.append(dt_loc_k.strftime("%Y-%m-%d %H:%M"))
+            traza_h.append(round(h_deg, 2))
+
+    # Azimut solo en el instante de máxima altura nocturna
+    ha_best_rad = math.radians(((mejor_lst - ra_deg + 180.0) % 360.0) - 180.0)
+    sin_h_best = math.sin(math.radians(mejor_h))
+    cos_h_best = math.cos(math.radians(mejor_h))
+    if cos_h_best > 1e-6 and abs(cos_phi) > 1e-6:
+        cos_az = max(-1.0, min(1.0, (sin_dec - sin_h_best * sin_phi) / (cos_h_best * cos_phi)))
+        az_mejor = math.degrees(math.acos(cos_az))
+        if math.sin(ha_best_rad) > 0:
+            az_mejor = 360.0 - az_mejor
+    else:
+        az_mejor = 0.0
+
+    card_mejor = azimut_a_cardinal(az_mejor)
+    masa_aire_oscura = _masa_aire_kasten_young(mejor_h)
+
+    if mejor_h <= 0.0:
+        mejor_oscura_str = "Bajo horizonte"
+        mejor_oscura_detalle = f"Máx. nocturna {mejor_h:+.1f}° (inaccesible esta noche)"
+    else:
+        mejor_oscura_str = f"{mejor_h:.1f}° ({mejor_dt.strftime('%H:%M')})"
+        txt_x = f"X = {masa_aire_oscura:.2f}" if masa_aire_oscura is not None else "Horizonte muy bajo"
+        mejor_oscura_detalle = f"Az {az_mejor:.0f}° ({card_mejor}) · {txt_x}"
+
+    return {
+        "alt_oscura_max": mejor_h,
+        "az_mejor": az_mejor,
+        "card_mejor": card_mejor,
+        "dt_mejor_loc": mejor_dt,
+        "k_mejor": mejor_k,
+        "masa_aire_oscura": masa_aire_oscura,
+        "minutos_utiles_20": minutos_utiles_20,
+        "mejor_oscura_str": mejor_oscura_str,
+        "mejor_oscura_detalle": mejor_oscura_detalle,
+        "traza_tiempos": traza_t,
+        "traza_alturas": traza_h,
+    }
+
+
+def calcular_observabilidad_completa(ra_deg, dec_deg, lat_deg, lon_deg, utc_offset_h, ahora_utc=None, ventana_obs=None):
+    """
+    Calcula efemérides completas para cualquier ubicación terrestre (Lat, Lon, UTC),
+    incluyendo ventana real de oscuridad nocturna (posición del Sol), altura máxima
+    durante la noche y verificación de culminaciones diurnas.
+    """
+    if ventana_obs is None:
+        ventana_obs = calcular_ventana_nocturna_observador(lat_deg, lon_deg, utc_offset_h, ahora_utc=ahora_utc)
+
+    ahora_utc = ventana_obs["ahora_utc"]
+    ahora_local = ventana_obs["ahora_local"]
+    tz_delta = ventana_obs["tz_delta"]
+    mjd_ahora = ventana_obs["mjd_ahora"]
 
     alt_deg, az_deg, ha_deg = _alt_az_ecuatorial(ra_deg, dec_deg, lat_deg, lon_deg, mjd_ahora)
-    alt_sol_ahora = _altura_sol(lat_deg, lon_deg, mjd_ahora)
     cardinal = azimut_a_cardinal(az_deg)
     sobre_horizonte = alt_deg > 0.0
     estado_alt = "Sobre horizonte" if sobre_horizonte else "Bajo horizonte"
@@ -801,100 +1002,7 @@ def calcular_observabilidad_completa(ra_deg, dec_deg, lat_deg, lon_deg, utc_offs
         transito_detalle = f"{estado_luz_culm} · Máx. {alt_max:.1f}° ({dir_culm})"
         alt_max_str = f"{alt_max:.1f}°"
 
-    # Evaluación de ventana nocturna real en pasos de 5 minutos (próximas 24 h)
-    paso_dias = 5.0 / 1440.0
-    alturas_sol_24h = [_altura_sol(lat_deg, lon_deg, mjd_ahora + i * paso_dias) for i in range(289)]
-    min_sol_24h = min(alturas_sol_24h)
-
-    if min_sol_24h <= -18.0:
-        umbral_sol = -18.0
-        regimen_noche = "Noche astronómica (Sol ≤ -18°)"
-        aviso_crepusculo = None
-    elif min_sol_24h <= -12.0:
-        umbral_sol = -12.0
-        regimen_noche = "Oscuridad náutica (Sol ≤ -12°)"
-        aviso_crepusculo = (
-            f"En esta fecha y latitud el Sol desciende hasta {min_sol_24h:.1f}° (sin alcanzar -18° de noche astronómica estricta); "
-            "puede apreciarse un leve resplandor crepuscular hacia el horizonte polar."
-        )
-    elif min_sol_24h <= -6.0:
-        umbral_sol = -6.0
-        regimen_noche = "Crepúsculo náutico claro (Sol ≤ -6°)"
-        aviso_crepusculo = (
-            f"Sin oscuridad profunda en esta fecha (mínimo solar {min_sol_24h:.1f}°); el fondo de cielo permanecerá parcialmente iluminado."
-        )
-    else:
-        umbral_sol = None
-        regimen_noche = "Día continuo / Sol de medianoche"
-        aviso_crepusculo = "No existe ventana nocturna en las próximas 24 horas para esta latitud."
-
-    ventana_noche_str = "Sin noche"
-    ventana_noche_detalle = regimen_noche
-    mejor_oscura_str = "No disponible"
-    mejor_oscura_detalle = "Sin oscuridad útil"
-    alt_oscura_max = None
-    masa_aire_oscura = None
-    minutos_utiles_20 = 0
-    en_oscuridad_ahora = False
-
-    if umbral_sol is not None:
-        if alt_sol_ahora <= umbral_sol:
-            en_oscuridad_ahora = True
-            idx_ini = 0
-            while idx_ini > -288 and _altura_sol(lat_deg, lon_deg, mjd_ahora + (idx_ini - 1) * paso_dias) <= umbral_sol:
-                idx_ini -= 1
-            idx_fin = 0
-            while idx_fin < 288 and _altura_sol(lat_deg, lon_deg, mjd_ahora + (idx_fin + 1) * paso_dias) <= umbral_sol:
-                idx_fin += 1
-        else:
-            idx_ini = next((i for i, h_s in enumerate(alturas_sol_24h) if h_s <= umbral_sol), None)
-            idx_fin = idx_ini
-            if idx_ini is not None:
-                while (idx_fin - idx_ini) < 288 and _altura_sol(lat_deg, lon_deg, mjd_ahora + (idx_fin + 1) * paso_dias) <= umbral_sol:
-                    idx_fin += 1
-
-        if idx_ini is not None and idx_fin is not None:
-            noche_continua = (idx_fin - idx_ini) >= 287
-            dt_ini_loc = (ahora_utc + timedelta(minutes=5 * idx_ini) + tz_delta).replace(tzinfo=None)
-            dt_fin_loc = (ahora_utc + timedelta(minutes=5 * idx_fin) + tz_delta).replace(tzinfo=None)
-            dur_min = max(5, (idx_fin - idx_ini) * 5)
-            dur_h, dur_m = divmod(dur_min, 60)
-
-            if noche_continua:
-                ventana_noche_str = "24 h (Continua)"
-                ventana_noche_detalle = regimen_noche
-            else:
-                pref_noche = "En curso · " if en_oscuridad_ahora else ""
-                ventana_noche_str = f"{dt_ini_loc.strftime('%H:%M')} – {dt_fin_loc.strftime('%H:%M')}"
-                ventana_noche_detalle = f"{pref_noche}{dur_h}h {dur_m:02d}m · {regimen_noche.split('(')[0].strip()}"
-
-            # Evaluar trayectoria del objeto dentro de la ventana oscura (desde ahora si ya empezó la noche)
-            idx_eval_desde = max(0, idx_ini) if en_oscuridad_ahora else idx_ini
-            mejor_par = None
-            for k in range(idx_eval_desde, idx_fin + 1):
-                mjd_k = mjd_ahora + k * paso_dias
-                h_obj, az_obj, _ = _alt_az_ecuatorial(ra_deg, dec_deg, lat_deg, lon_deg, mjd_k)
-                if h_obj >= 20.0:
-                    minutos_utiles_20 += 5
-                if mejor_par is None or h_obj > mejor_par[0]:
-                    mejor_par = (h_obj, az_obj, k)
-
-            if mejor_par is not None and es_observable:
-                alt_oscura_max, az_mejor, k_mejor = mejor_par
-                dt_mejor_loc = (ahora_utc + timedelta(minutes=5 * k_mejor) + tz_delta).replace(tzinfo=None)
-                card_mejor = azimut_a_cardinal(az_mejor)
-                masa_aire_oscura = _masa_aire_kasten_young(alt_oscura_max)
-
-                if alt_oscura_max <= 0.0:
-                    mejor_oscura_str = "Bajo horizonte"
-                    mejor_oscura_detalle = f"Máx. nocturna {alt_oscura_max:+.1f}° (inaccesible esta noche)"
-                else:
-                    mejor_oscura_str = f"{alt_oscura_max:.1f}° ({dt_mejor_loc.strftime('%H:%M')})"
-                    txt_x = f"X = {masa_aire_oscura:.2f}" if masa_aire_oscura is not None else "Horizonte muy bajo"
-                    mejor_oscura_detalle = f"Az {az_mejor:.0f}° ({card_mejor}) · {txt_x}"
-            elif not es_observable:
-                mejor_oscura_str = "Inobservable"
-                mejor_oscura_detalle = "Nunca supera el horizonte local"
+    eval_noche = evaluar_objeto_en_ventana_oscura(ra_deg, dec_deg, ventana_obs, incluir_traza=False)
 
     return {
         "condicion": condicion,
@@ -909,19 +1017,19 @@ def calcular_observabilidad_completa(ra_deg, dec_deg, lat_deg, lon_deg, utc_offs
         "culmina_de_dia": culmina_de_dia,
         "alt_max_str": alt_max_str,
         "alt_max_num": alt_max,
-        "ventana_noche_str": ventana_noche_str,
-        "ventana_noche_detalle": ventana_noche_detalle,
-        "regimen_noche": regimen_noche,
-        "aviso_crepusculo": aviso_crepusculo,
-        "mejor_oscura_str": mejor_oscura_str,
-        "mejor_oscura_detalle": mejor_oscura_detalle,
-        "alt_oscura_max": alt_oscura_max,
-        "masa_aire_oscura": masa_aire_oscura,
-        "minutos_utiles_20": minutos_utiles_20,
+        "ventana_noche_str": ventana_obs["ventana_noche_str"],
+        "ventana_noche_detalle": ventana_obs["ventana_noche_detalle"],
+        "regimen_noche": ventana_obs["regimen_noche"],
+        "aviso_crepusculo": ventana_obs["aviso_crepusculo"],
+        "mejor_oscura_str": eval_noche["mejor_oscura_str"],
+        "mejor_oscura_detalle": eval_noche["mejor_oscura_detalle"],
+        "alt_oscura_max": eval_noche["alt_oscura_max"],
+        "masa_aire_oscura": eval_noche["masa_aire_oscura"],
+        "minutos_utiles_20": eval_noche["minutos_utiles_20"],
         "es_observable": es_observable,
         "es_circumpolar": es_circumpolar,
         "sobre_horizonte": sobre_horizonte,
-        "hora_local_obs": ahora_local.strftime("%H:%M"),
+        "hora_local_obs": ventana_obs["hora_local_obs"],
     }
 
 
@@ -941,7 +1049,7 @@ def buscar_localidades_mundo(consulta):
     )
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "EstacionMagallanes/27.0 (https://www.estacionmagallanes.org)"},
+        headers={"User-Agent": "EstacionMagallanes/28.0 (https://www.estacionmagallanes.org)"},
     )
     try:
         with urllib.request.urlopen(req, timeout=4.0) as resp:
@@ -981,6 +1089,68 @@ def buscar_localidades_mundo(consulta):
     return resultados
 
 
+def clasificar_nivel_instrumental(mag_val):
+    """
+    Fuente única para clasificar el requerimiento instrumental según magnitud pico/actual.
+    """
+    if not isinstance(mag_val, (int, float)):
+        return {
+            "nivel_num": 0,
+            "etiqueta_tabla": "🔎 Verificar en TNS",
+            "nivel_titulo": "Referencia fotométrica pendiente de verificación externa",
+            "clase_box": "em-capture-box warn",
+            "equipo": (
+                "Este expediente proviene de un reporte sin curva fotométrica asociada en ALeRCE. "
+                "Se recomienda consultar la magnitud de descubrimiento en el enlace oficial de TNS antes de planificar el tiempo de exposición."
+            ),
+        }
+
+    m = float(mag_val)
+    if m <= 14.5:
+        return {
+            "nivel_num": 1,
+            "etiqueta_tabla": "🔭 Nivel 1 (50–80 mm)",
+            "nivel_titulo": "Nivel 1 · Alcance amplio (equipos compactos y teleobjetivos)",
+            "clase_box": "em-capture-box",
+            "equipo": (
+                "Suele ser abordable con refractores pequeños (60–80 mm), teleobjetivos luminosos o telescopios "
+                "inteligentes compactos (50 mm) apilando entre 5 y 15 minutos totales."
+            ),
+        }
+    if m <= 17.5:
+        return {
+            "nivel_num": 2,
+            "etiqueta_tabla": "📷 Nivel 2 (80–150 mm)",
+            "nivel_titulo": "Nivel 2 · Seguimiento aficionado intermedio (80–150 mm)",
+            "clase_box": "em-capture-box",
+            "equipo": (
+                "Suele capturarse con telescopios de 80–150 mm y cámara CMOS astronómica dedicada "
+                "(o equipos inteligentes compactos con integraciones de 25–45 minutos bajo cielo oscuro)."
+            ),
+        }
+    if m <= 19.5:
+        return {
+            "nivel_num": 3,
+            "etiqueta_tabla": "🌌 Nivel 3 (150–280 mm)",
+            "nivel_titulo": "Nivel 3 · Astrofotografía profunda (150–280 mm con guiado)",
+            "clase_box": "em-capture-box warn",
+            "equipo": (
+                "Suele requerir aperturas de 150–280 mm sobre montura ecuatorial con autoguiado, cámara CMOS/CCD "
+                "refrigerada y apilado prolongado (45–90+ minutos) bajo cielo con baja contaminación lumínica."
+            ),
+        }
+    return {
+        "nivel_num": 4,
+        "etiqueta_tabla": "🏛️ Nivel 4 (≥ 300 mm)",
+        "nivel_titulo": "Nivel 4 · Límite profundo / Nivel observatorio (≥ 300 mm)",
+        "clase_box": "em-capture-box deep",
+        "equipo": (
+            "Fuente muy débil para equipos aficionados convencionales; habitualmente exige aberturas de 300–400 mm "
+            "o superiores bajo cielo oscuro profesional (rango típico de alertas profundas de Vera C. Rubin / LSST)."
+        ),
+    }
+
+
 def evaluar_alcance_instrumental(ev, ficha, obs_comp):
     """
     Traduce los parámetros fotométricos y geométricos del expediente en una
@@ -1012,40 +1182,16 @@ def evaluar_alcance_instrumental(ev, ficha, obs_comp):
             except Exception:
                 pass
 
-    clase_box = "em-capture-box"
+    info_niv = clasificar_nivel_instrumental(mag_pico)
+    clase_box = info_niv["clase_box"]
+    nivel = info_niv["nivel_titulo"]
+    equipo = info_niv["equipo"]
     notas = []
 
     if isinstance(mag_pico, (int, float)):
         m_val = float(mag_pico)
         banda_txt = f" (banda {banda})" if banda else " (AB)"
         ref_mag = f"Magnitud pico registrada: <strong>{m_val:.2f} mag{banda_txt}</strong>"
-
-        if m_val <= 14.5:
-            nivel = "Nivel 1 · Alcance amplio (equipos compactos y teleobjetivos)"
-            equipo = (
-                "Suele ser abordable con refractores pequeños (60–80 mm), teleobjetivos luminosos o telescopios "
-                "inteligentes compactos (50 mm) apilando entre 5 y 15 minutos totales."
-            )
-        elif m_val <= 17.5:
-            nivel = "Nivel 2 · Seguimiento aficionado intermedio (80–150 mm)"
-            equipo = (
-                "Suele capturarse con telescopios de 80–150 mm y cámara CMOS astronómica dedicada "
-                "(o equipos inteligentes compactos con integraciones de 25–45 minutos bajo cielo oscuro)."
-            )
-        elif m_val <= 19.5:
-            clase_box = "em-capture-box warn"
-            nivel = "Nivel 3 · Astrofotografía profunda (150–280 mm con guiado)"
-            equipo = (
-                "Suele requerir aperturas de 150–280 mm sobre montura ecuatorial con autoguiado, cámara CMOS/CCD "
-                "refrigerada y apilado prolongado (45–90+ minutos) bajo cielo con baja contaminación lumínica."
-            )
-        else:
-            clase_box = "em-capture-box deep"
-            nivel = "Nivel 4 · Límite profundo / Nivel observatorio (≥ 300 mm)"
-            equipo = (
-                "Fuente muy débil para equipos aficionados convencionales; habitualmente exige aberturas de 300–400 mm "
-                "o superiores bajo cielo oscuro profesional (rango típico de alertas profundas de Vera C. Rubin / LSST)."
-            )
 
         if n_det == 1:
             notas.append(
@@ -1062,13 +1208,7 @@ def evaluar_alcance_instrumental(ev, ficha, obs_comp):
                 f"Evolución temporal{suf_t}: la cifra indicada corresponde al pico histórico de brillo, por lo que actualmente es probable que el objeto se encuentre más débil."
             )
     else:
-        clase_box = "em-capture-box warn"
         ref_mag = "Magnitud fotométrica directa: <strong>No registrada en ficha local</strong>"
-        nivel = "Referencia fotométrica pendiente de verificación externa"
-        equipo = (
-            "Este expediente proviene de un reporte sin curva fotométrica asociada en ALeRCE. "
-            "Se recomienda consultar la magnitud de descubrimiento en el enlace oficial de TNS antes de planificar el tiempo de exposición."
-        )
 
     if obs_comp is not None:
         h_noche = obs_comp.get("alt_oscura_max")
@@ -2076,6 +2216,36 @@ def extraer_resumen_ficha(ev):
     return escudo, z_str, dist_val, dist_mly
 
 
+@st.cache_data(ttl=300, show_spinner=False)
+def obtener_fotometria_planificador(oid_limpio):
+    """
+    Extrae de forma liviana y cacheada la magnitud pico, banda y número de detecciones
+    desde alertas/FICHA_{oid}.json para alimentar el Planificador Nocturno sin recargar disco.
+    """
+    ficha_j = leer_archivo_json(f"alertas/FICHA_{oid_limpio}.json")
+    if isinstance(ficha_j, dict):
+        cin = ficha_j.get("cinetica") or {}
+        fechas = ficha_j.get("fechas") or {}
+        esc = ficha_j.get("escudo_tns") or {}
+        mag = cin.get("mag_pico")
+        return {
+            "mag_pico": float(mag) if isinstance(mag, (int, float)) else None,
+            "banda": cin.get("banda_evaluada"),
+            "n_det": cin.get("n_detecciones_reales"),
+            "mjd_fot": fechas.get("mjd_ultima_fotometria"),
+            "dec_rapido": bool(cin.get("decaimiento_rapido_detectado")),
+            "escudo": esc.get("nombre_oficial") or "",
+        }
+    return {
+        "mag_pico": None,
+        "banda": None,
+        "n_det": None,
+        "mjd_fot": None,
+        "dec_rapido": False,
+        "escudo": "",
+    }
+
+
 @st.cache_data(ttl=300)
 def leer_catalogo_maestro():
     if os.path.exists("catalogo_maestro.json"):
@@ -2255,7 +2425,7 @@ def _html_kv(filas):
 hora_magallanes = (datetime.now(timezone.utc) - timedelta(hours=3)).replace(tzinfo=None)
 hoy_local = hora_magallanes.date()
 
-if "cfg_vista" not in st.session_state:
+if "cfg_vista" not in st.session_state or st.session_state["cfg_vista"] not in VISTAS:
     st.session_state["cfg_vista"] = VISTAS[0]
 if "cfg_modo" not in st.session_state:
     st.session_state["cfg_modo"] = "Día específico"
@@ -2273,20 +2443,6 @@ if "cfg_red" not in st.session_state:
     st.session_state["cfg_red"] = OPCIONES_RED[0]
 if "ultimo_oid_url" not in st.session_state:
     st.session_state["ultimo_oid_url"] = ""
-
-# Estado persistente de la ubicación del observador para seguimiento astrofotográfico
-if "obs_nombre" not in st.session_state:
-    st.session_state["obs_nombre"] = NOMBRE_OBS_DEFAULT
-if "obs_lat" not in st.session_state:
-    st.session_state["obs_lat"] = LAT_PUNTA_ARENAS
-if "obs_lon" not in st.session_state:
-    st.session_state["obs_lon"] = LON_PUNTA_ARENAS
-if "obs_utc" not in st.session_state:
-    st.session_state["obs_utc"] = UTC_PUNTA_ARENAS
-if "obs_resultados_geo" not in st.session_state:
-    st.session_state["obs_resultados_geo"] = []
-if "obs_aviso_geo" not in st.session_state:
-    st.session_state["obs_aviso_geo"] = ""
 
 try:
     _oid_raw = st.query_params.get("oid", "")
@@ -2376,6 +2532,21 @@ def cb_preset_limpiar():
     cb_preset_hoy()
 
 
+# Estado persistente de la ubicación del observador (compartido por Expedientes y Planificador Nocturno)
+if "obs_nombre" not in st.session_state:
+    st.session_state["obs_nombre"] = NOMBRE_OBS_DEFAULT
+if "obs_lat" not in st.session_state:
+    st.session_state["obs_lat"] = LAT_PUNTA_ARENAS
+if "obs_lon" not in st.session_state:
+    st.session_state["obs_lon"] = LON_PUNTA_ARENAS
+if "obs_utc" not in st.session_state:
+    st.session_state["obs_utc"] = UTC_PUNTA_ARENAS
+if "obs_resultados_geo" not in st.session_state:
+    st.session_state["obs_resultados_geo"] = []
+if "obs_aviso_geo" not in st.session_state:
+    st.session_state["obs_aviso_geo"] = ""
+
+
 def cb_ir_a_expediente(oid_objetivo):
     st.session_state["cfg_vista"] = "Alertas y Expedientes"
     _aplicar_valores_filtro(
@@ -2439,6 +2610,106 @@ def cb_obs_elegir_resultado():
     if isinstance(idx, int) and 0 <= idx < len(hallados):
         elegido = hallados[idx]
         _fijar_observador(elegido["nombre"], elegido["lat"], elegido["lon"], elegido["utc"])
+
+
+def renderizar_panel_ubicacion_observador(expandido=False):
+    """
+    Panel reutilizable para configurar la ubicación del observador (buscador mundial
+    de ciudades + coordenadas manuales + explicación educativa de la hora UTC).
+    Retorna (obs_nom_act, obs_lat_act, obs_lon_act, obs_utc_act, utc_etiq).
+    """
+    if "w_obs_lat" not in st.session_state:
+        st.session_state["w_obs_lat"] = float(st.session_state["obs_lat"])
+    if "w_obs_lon" not in st.session_state:
+        st.session_state["w_obs_lon"] = float(st.session_state["obs_lon"])
+    if "w_obs_utc" not in st.session_state:
+        st.session_state["w_obs_utc"] = float(st.session_state["obs_utc"])
+
+    obs_lat_act = float(st.session_state["obs_lat"])
+    obs_lon_act = float(st.session_state["obs_lon"])
+    obs_utc_act = float(st.session_state["obs_utc"])
+    obs_nom_act = str(st.session_state["obs_nombre"])
+    utc_etiq = formatear_utc_offset(obs_utc_act)
+
+    with st.expander(
+        f"🌍 Ubicación del observador y referencia UTC — Activa: {obs_nom_act} "
+        f"(Lat {obs_lat_act:+.4f}°, Lon {obs_lon_act:+.4f}° · {utc_etiq})",
+        expanded=expandido,
+    ):
+        b_col1, b_col2, b_col3 = st.columns([2.3, 1.0, 1.1])
+        b_col1.text_input(
+            "Buscar ciudad o localidad en cualquier país:",
+            key="w_obs_ciudad",
+            placeholder="Ej: Valdivia, San Pedro de Atacama, Ushuaia, Madrid, Ciudad de México...",
+        )
+        b_col2.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
+        b_col2.button("🔎 Buscar localidad", on_click=cb_obs_buscar_ciudad, use_container_width=True)
+        b_col3.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
+        b_col3.button("↺ Punta Arenas", on_click=cb_obs_reset_pa, use_container_width=True)
+
+        if st.session_state.get("obs_aviso_geo"):
+            st.warning(st.session_state["obs_aviso_geo"])
+
+        resultados_geo = st.session_state.get("obs_resultados_geo") or []
+        if len(resultados_geo) > 1:
+            etiquetas_geo = [
+                f"{r['nombre']} (Lat {r['lat']:+.3f}°, Lon {r['lon']:+.3f}° · {formatear_utc_offset(r['utc'])})"
+                for r in resultados_geo
+            ]
+            st.selectbox(
+                "Coincidencias encontradas (selecciona otra si corresponde):",
+                options=list(range(len(resultados_geo))),
+                format_func=lambda i: etiquetas_geo[i],
+                key="w_obs_sel_geo",
+                on_change=cb_obs_elegir_resultado,
+            )
+
+        m_col1, m_col2, m_col3 = st.columns(3)
+        m_col1.number_input(
+            "Latitud (° · Sur es negativo):",
+            min_value=-90.0,
+            max_value=90.0,
+            step=0.05,
+            format="%.4f",
+            key="w_obs_lat",
+            on_change=cb_obs_manual,
+        )
+        m_col2.number_input(
+            "Longitud (° · Oeste es negativo):",
+            min_value=-180.0,
+            max_value=180.0,
+            step=0.05,
+            format="%.4f",
+            key="w_obs_lon",
+            on_change=cb_obs_manual,
+        )
+        m_col3.number_input(
+            "Huso horario local (UTC):",
+            min_value=-12.0,
+            max_value=14.0,
+            step=0.5,
+            format="%+.1f",
+            key="w_obs_utc",
+            on_change=cb_obs_manual,
+        )
+
+        st.markdown(
+            """
+            <div class="em-utc-box">
+              <strong>🕒 ¿Qué es la hora UTC y cómo usarla?</strong><br>
+              <strong>UTC</strong> (<em>Tiempo Universal Coordinado</em>) es el reloj único de referencia planetaria —sin cambios de horario
+              de verano ni de invierno— que utiliza la astronomía mundial para registrar cualquier fenómeno en el mismo instante sin importar el país.
+              <strong>Estación Magallanes (Punta Arenas)</strong> opera todo el año en <strong>UTC-3</strong> (tres horas menos que el reloj UTC;
+              por ejemplo, las <code>03:00 UTC</code> corresponden a las <code>00:00</code> en Magallanes). Si observas desde otra región, el buscador
+              superior detecta tu huso UTC vigente de forma automática, o bien puedes ajustarlo manualmente (por ejemplo: Chile continental en invierno
+              <code>-4.0</code> y en verano <code>-3.0</code>; Argentina <code>-3.0</code>; México central <code>-6.0</code>; España peninsular
+              <code>+1.0</code> en invierno y <code>+2.0</code> en verano).
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    return obs_nom_act, obs_lat_act, obs_lon_act, obs_utc_act, utc_etiq
 
 
 # =====================================================================
@@ -3005,7 +3276,7 @@ if vista == "Centro de Operaciones":
 
 
 # =====================================================================
-# VISTA 2: ALERTAS Y EXPEDIENTES (GUÍA ASTROFOTOGRÁFICA + FICHA JSON)
+# VISTA 2: ALERTAS Y EXPEDIENTES (ANCHO COMPLETO + FICHA TÉCNICA JSON)
 # =====================================================================
 elif vista == "Alertas y Expedientes":
     st.title("📋 Alertas y Expedientes de Detecciones")
@@ -3149,96 +3420,7 @@ elif vista == "Alertas y Expedientes":
                 st.code(coords_j2000["decimal"], language="text")
                 st.caption("Usa el ícono de copiado a la derecha de cada recuadro para llevar la posición exacta a tu software.")
 
-            # Sincronización segura de controles de ubicación del observador
-            if "w_obs_lat" not in st.session_state:
-                st.session_state["w_obs_lat"] = float(st.session_state["obs_lat"])
-            if "w_obs_lon" not in st.session_state:
-                st.session_state["w_obs_lon"] = float(st.session_state["obs_lon"])
-            if "w_obs_utc" not in st.session_state:
-                st.session_state["w_obs_utc"] = float(st.session_state["obs_utc"])
-
-            obs_lat_act = float(st.session_state["obs_lat"])
-            obs_lon_act = float(st.session_state["obs_lon"])
-            obs_utc_act = float(st.session_state["obs_utc"])
-            obs_nom_act = str(st.session_state["obs_nombre"])
-            utc_etiq = formatear_utc_offset(obs_utc_act)
-
-            with st.expander(
-                f"🌍 Ubicación del observador y referencia UTC — Activa: {obs_nom_act} "
-                f"(Lat {obs_lat_act:+.4f}°, Lon {obs_lon_act:+.4f}° · {utc_etiq})"
-            ):
-                b_col1, b_col2, b_col3 = st.columns([2.3, 1.0, 1.1])
-                b_col1.text_input(
-                    "Buscar ciudad o localidad en cualquier país:",
-                    key="w_obs_ciudad",
-                    placeholder="Ej: Valdivia, San Pedro de Atacama, Ushuaia, Madrid, Ciudad de México...",
-                )
-                b_col2.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
-                b_col2.button("🔎 Buscar localidad", on_click=cb_obs_buscar_ciudad, use_container_width=True)
-                b_col3.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
-                b_col3.button("↺ Punta Arenas", on_click=cb_obs_reset_pa, use_container_width=True)
-
-                if st.session_state.get("obs_aviso_geo"):
-                    st.warning(st.session_state["obs_aviso_geo"])
-
-                resultados_geo = st.session_state.get("obs_resultados_geo") or []
-                if len(resultados_geo) > 1:
-                    etiquetas_geo = [
-                        f"{r['nombre']} (Lat {r['lat']:+.3f}°, Lon {r['lon']:+.3f}° · {formatear_utc_offset(r['utc'])})"
-                        for r in resultados_geo
-                    ]
-                    st.selectbox(
-                        "Coincidencias encontradas (selecciona otra si corresponde):",
-                        options=list(range(len(resultados_geo))),
-                        format_func=lambda i: etiquetas_geo[i],
-                        key="w_obs_sel_geo",
-                        on_change=cb_obs_elegir_resultado,
-                    )
-
-                m_col1, m_col2, m_col3 = st.columns(3)
-                m_col1.number_input(
-                    "Latitud (° · Sur es negativo):",
-                    min_value=-90.0,
-                    max_value=90.0,
-                    step=0.05,
-                    format="%.4f",
-                    key="w_obs_lat",
-                    on_change=cb_obs_manual,
-                )
-                m_col2.number_input(
-                    "Longitud (° · Oeste es negativo):",
-                    min_value=-180.0,
-                    max_value=180.0,
-                    step=0.05,
-                    format="%.4f",
-                    key="w_obs_lon",
-                    on_change=cb_obs_manual,
-                )
-                m_col3.number_input(
-                    "Huso horario local (UTC):",
-                    min_value=-12.0,
-                    max_value=14.0,
-                    step=0.5,
-                    format="%+.1f",
-                    key="w_obs_utc",
-                    on_change=cb_obs_manual,
-                )
-
-                st.markdown(
-                    """
-                    <div class="em-utc-box">
-                      <strong>🕒 ¿Qué es la hora UTC y cómo usarla?</strong><br>
-                      <strong>UTC</strong> (<em>Tiempo Universal Coordinado</em>) es el reloj único de referencia planetaria —sin cambios de horario
-                      de verano ni de invierno— que utiliza la astronomía mundial para registrar cualquier fenómeno en el mismo instante sin importar el país.
-                      <strong>Estación Magallanes (Punta Arenas)</strong> opera todo el año en <strong>UTC-3</strong> (tres horas menos que el reloj UTC;
-                      por ejemplo, las <code>03:00 UTC</code> corresponden a las <code>00:00</code> en Magallanes). Si observas desde otra región, el buscador
-                      superior detecta tu huso UTC vigente de forma automática, o bien puedes ajustarlo manualmente (por ejemplo: Chile continental en invierno
-                      <code>-4.0</code> y en verano <code>-3.0</code>; Argentina <code>-3.0</code>; México central <code>-6.0</code>; España peninsular
-                      <code>+1.0</code> en invierno y <code>+2.0</code> en verano).
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+            obs_nom_act, obs_lat_act, obs_lon_act, obs_utc_act, utc_etiq = renderizar_panel_ubicacion_observador()
 
             obs_usr = calcular_observabilidad_completa(
                 float(ra_obj),
@@ -3536,117 +3718,333 @@ elif vista == "Alertas y Expedientes":
 
 
 # =====================================================================
-# VISTA 3: CIELO SOBRE PUNTA ARENAS (OBSERVABILIDAD AUSTRAL EN VIVO)
+# VISTA 3: PLANIFICADOR NOCTURNO DE CAPTURA (FILTRADO POR EQUIPO Y OSCURIDAD)
 # =====================================================================
-elif vista == "Cielo sobre Punta Arenas":
-    st.title("🧭 Cielo sobre Punta Arenas (53° 09' S)")
+elif vista == "Planificador Nocturno":
+    st.title("🔭 Planificador Nocturno de Captura")
     st.markdown(
-        "Agenda dinámica de eventos transitorios físicamente observables desde la Región de Magallanes "
-        "(declinación inferior a **+36.85°**). Útil tanto para divulgación del cielo austral como para "
-        "planificación de seguimiento fotométrico y espectroscópico en el hemisferio sur."
+        "Agenda práctica para responder **¿a qué fenómenos transitorios puedo apuntar mi telescopio esta noche?**. "
+        "A diferencia del archivo general de *Alertas y Expedientes*, esta vista evalúa la **ventana real de oscuridad solar** "
+        "de tu ubicación y filtra los blancos según la **capacidad fotométrica de tu equipo**, descartando objetos diurnos o "
+        "fuentes demasiado débiles para tu apertura."
     )
 
-    f1, f2, f3 = st.columns([1.1, 1.3, 1.2])
-    ventana_pa = f1.selectbox(
-        "Ventana de detecciones:",
-        ["Últimas 24 horas", "Últimos 7 días", "Últimos 30 días", "Todo el historial"],
+    obs_nom_pl, obs_lat_pl, obs_lon_pl, obs_utc_pl, utc_etiq_pl = renderizar_panel_ubicacion_observador()
+
+    PERFILES_EQUIPO = {
+        "🔭 Nivel 1 (≤ 14.5 mag) · Compactos / Teleobjetivos (50–80 mm)": 14.5,
+        "📷 Nivel 2 (≤ 17.5 mag) · Aficionado medio (80–150 mm)": 17.5,
+        "🌌 Nivel 3 (≤ 19.5 mag) · Astrofotografía profunda (150–280 mm)": 19.5,
+        "🏛️ Nivel 4 (Sin límite) · Incluye cielo profundo (> 19.5 mag / LSST)": 99.0,
+    }
+    VENTANAS_PLAN = {
+        "Últimas 48 horas": 2,
+        "Últimos 7 días": 7,
+        "Últimos 15 días (recomendado)": 15,
+        "Últimos 30 días": 30,
+        "Últimos 60 días": 60,
+    }
+    ALTURAS_MIN_PLAN = {
+        "≥ 30° (Óptima · Masa de aire X ≤ 2.0)": 30.0,
+        "≥ 20° (Recomendada · Masa de aire X ≤ 2.9)": 20.0,
+        "≥ 10° (Horizonte bajo despejado)": 10.0,
+        "> 0° (Cualquier altura en oscuridad)": 0.1,
+    }
+
+    p_c1, p_c2, p_c3, p_c4 = st.columns([1.45, 1.05, 1.2, 1.1])
+    perfil_sel = p_c1.selectbox(
+        "Capacidad de equipo / Límite de brillo:",
+        list(PERFILES_EQUIPO.keys()),
+        index=2,
+    )
+    ventana_sel = p_c2.selectbox(
+        "Actividad reciente del evento:",
+        list(VENTANAS_PLAN.keys()),
+        index=2,
+    )
+    alt_min_sel = p_c3.selectbox(
+        "Altura mínima durante la noche:",
+        list(ALTURAS_MIN_PLAN.keys()),
         index=1,
     )
-    condicion_pa = f2.selectbox(
-        "Condición sobre el horizonte:",
-        ["Todos los observables desde Magallanes", "Sobre el horizonte ahora mismo", "Solo Circumpolares (todo el año)"],
-        index=0,
+    clase_pl = p_c4.selectbox("Tipo de fenómeno:", OPCIONES_TIPO, index=0)
+
+    o_c1, o_c2 = st.columns([1.4, 2.0])
+    orden_pl = o_c1.radio(
+        "Ordenar agenda por:",
+        ["Más brillantes primero", "Mayor altura nocturna", "Cronológico en la noche"],
+        horizontal=True,
     )
-    clase_pa = f3.selectbox("Tipo de fenómeno:", OPCIONES_TIPO, index=0)
+    incluir_sin_mag = o_c2.checkbox(
+        "Incluir confirmaciones TNS sin magnitud local registrada (verificar brillo en enlace TNS)",
+        value=True,
+    )
 
-    ahora_utc_pa = datetime.now(timezone.utc)
-    limite_dias = {"Últimas 24 horas": 1, "Últimos 7 días": 7, "Últimos 30 días": 30}.get(ventana_pa)
-    fecha_corte_pa = (hora_magallanes - timedelta(days=limite_dias)) if limite_dias else None
+    mag_limite = PERFILES_EQUIPO[perfil_sel]
+    dias_ventana = VENTANAS_PLAN[ventana_sel]
+    alt_min_req = ALTURAS_MIN_PLAN[alt_min_sel]
 
-    visibles_pa = []
-    for ev in catalogo_datos:
-        ra_e, dec_e = ev.get("ra"), ev.get("dec")
-        if ra_e is None or dec_e is None:
-            continue
-        if fecha_corte_pa is not None:
-            dt_ev = ev.get("_dt_local")
-            if not dt_ev or dt_ev < fecha_corte_pa:
+    ventana_obs_pl = calcular_ventana_nocturna_observador(obs_lat_pl, obs_lon_pl, obs_utc_pl)
+    fecha_corte_pl = hora_magallanes - timedelta(days=dias_ventana)
+
+    st.caption(
+        f"📍 Sesión calculada para **{obs_nom_pl}** (`{utc_etiq_pl}` · hora local del observador: **{ventana_obs_pl['hora_local_obs']}**)."
+    )
+    if ventana_obs_pl.get("aviso_crepusculo"):
+        st.caption(f"🌆 **Condición solar estacional:** {ventana_obs_pl['aviso_crepusculo']}")
+
+    candidatos_plan = []
+    descartados_por_brillo = 0
+    evaluados_ficha = 0
+    MAX_EVAL_FICHAS = 1000
+
+    if ventana_obs_pl["pasos_oscuros"]:
+        for ev in catalogo_datos:
+            ra_e, dec_e = ev.get("ra"), ev.get("dec")
+            if ra_e is None or dec_e is None:
                 continue
-        if clase_pa != "👁️ Todos los tipos" and ev.get("_cat_ui") != clase_pa:
-            continue
+            dt_ev = ev.get("_dt_local")
+            if not dt_ev or dt_ev < fecha_corte_pl:
+                continue
+            if clase_pl != "👁️ Todos los tipos" and ev.get("_cat_ui") != clase_pl:
+                continue
 
-        obs = calcular_observabilidad_magallanes(float(ra_e), float(dec_e), ahora_utc_pa)
-        if not obs["es_observable"]:
-            continue
-        if condicion_pa == "Sobre el horizonte ahora mismo" and not obs["sobre_horizonte"]:
-            continue
-        if condicion_pa == "Solo Circumpolares (todo el año)" and not obs["es_circumpolar"]:
-            continue
+            ra_f = float(ra_e)
+            dec_f = float(dec_e)
+            # Descarte geométrico instantáneo antes de evaluar pasos horarios o leer JSON
+            alt_max_teo = 90.0 - abs(obs_lat_pl - dec_f)
+            if alt_max_teo < alt_min_req:
+                continue
 
-        visibles_pa.append((ev, obs))
+            eval_noc = evaluar_objeto_en_ventana_oscura(ra_f, dec_f, ventana_obs_pl, incluir_traza=False)
+            h_noc = eval_noc["alt_oscura_max"]
+            if h_noc is None or h_noc < alt_min_req:
+                continue
 
-    visibles_pa.sort(
-        key=lambda par: (
-            1 if par[1]["sobre_horizonte"] else 0,
-            par[1]["alt_actual_num"] if par[1]["sobre_horizonte"] else par[1]["alt_max_num"],
-        ),
-        reverse=True,
-    )
+            if evaluados_ficha >= MAX_EVAL_FICHAS:
+                break
+            evaluados_ficha += 1
 
-    n_visibles = len(visibles_pa)
-    n_ahora = sum(1 for _, o in visibles_pa if o["sobre_horizonte"])
-    n_circ = sum(1 for _, o in visibles_pa if o["es_circumpolar"])
-    masas_validas = [o["masa_aire_num"] for _, o in visibles_pa if o["masa_aire_num"] is not None]
-    mejor_x = f"X = {min(masas_validas):.2f}" if masas_validas else "—"
+            oid_str = str(ev.get("oid", ""))
+            oid_l = sanitizar_oid(oid_str)
+            fot = obtener_fotometria_planificador(oid_l)
+            mag_p = fot["mag_pico"]
+            es_tns = str(ev.get("survey", "")) == "TNS_GLOBAL"
 
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Objetos Observables", str(n_visibles), ventana_pa, delta_color="off")
-    k2.metric("Sobre el Horizonte Ahora", str(n_ahora), f"Hora local {hora_magallanes.strftime('%H:%M')}", delta_color="off")
-    k3.metric("Circumpolares Australes", str(n_circ), "Visibles todo el año", delta_color="off")
-    k4.metric("Mejor Masa de Aire", mejor_x, "Menor extinción atmosférica", delta_color="off")
+            if isinstance(mag_p, (int, float)):
+                if mag_p > mag_limite:
+                    descartados_por_brillo += 1
+                    continue
+            else:
+                if mag_limite < 90.0 and not (incluir_sin_mag and es_tns):
+                    descartados_por_brillo += 1
+                    continue
 
-    st.divider()
-
-    if visibles_pa:
-        limite_tabla = 250
-        if len(visibles_pa) > limite_tabla:
-            st.caption(f"Mostrando los {limite_tabla} blancos prioritarios de {len(visibles_pa)} observables.")
-
-        filas_pa = []
-        for ev, obs in visibles_pa[:limite_tabla]:
-            filas_pa.append(
+            niv_info = clasificar_nivel_instrumental(mag_p)
+            coords_j = formatear_coordenadas_j2000(ra_f, dec_f)
+            candidatos_plan.append(
                 {
-                    "Objeto": ev.get("oid"),
-                    "Fenómeno": ev.get("_cat_mapa"),
-                    "Red": ev.get("survey"),
-                    "Visibilidad": obs["condicion"],
-                    "Altura Actual": f"{obs['alt_actual_str']} ({obs['cardinal']})",
-                    "Culminación": f"{obs['transito_str']} · {obs['transito_detalle'].split('·')[-1].strip()}",
-                    "Altura Máx.": obs["alt_max_str"],
-                    "Masa de Aire": obs["masa_aire"].replace("Masa de aire ", ""),
-                    "Dec (°)": round(float(ev["dec"]), 2),
+                    "ev": ev,
+                    "oid": oid_str,
+                    "ra": ra_f,
+                    "dec": dec_f,
+                    "coords": coords_j,
+                    "mag_pico": mag_p,
+                    "banda": fot["banda"],
+                    "n_det": fot["n_det"],
+                    "eval_noc": eval_noc,
+                    "niv_info": niv_info,
                 }
             )
 
-        st.dataframe(filas_pa, use_container_width=True, hide_index=True)
+    if orden_pl == "Más brillantes primero":
+        candidatos_plan.sort(
+            key=lambda item: (
+                0 if isinstance(item["mag_pico"], (int, float)) else 1,
+                item["mag_pico"] if isinstance(item["mag_pico"], (int, float)) else 99.9,
+                -(item["eval_noc"]["alt_oscura_max"] or 0.0),
+            )
+        )
+    elif orden_pl == "Mayor altura nocturna":
+        candidatos_plan.sort(
+            key=lambda item: (
+                -(item["eval_noc"]["alt_oscura_max"] or 0.0),
+                item["mag_pico"] if isinstance(item["mag_pico"], (int, float)) else 99.9,
+            )
+        )
+    else:
+        candidatos_plan.sort(
+            key=lambda item: (
+                item["eval_noc"]["k_mejor"] if item["eval_noc"]["k_mejor"] is not None else 9999,
+                item["mag_pico"] if isinstance(item["mag_pico"], (int, float)) else 99.9,
+            )
+        )
 
-        st.subheader("🔎 Inspección Directa de un Blanco Austral")
-        opciones_salto = {
-            f"{ev.get('oid')} — {ev.get('_cat_mapa')} | Alt. actual {obs['alt_actual_str']} | Máx. {obs['alt_max_str']}": ev.get("oid")
-            for ev, obs in visibles_pa[:150]
-        }
-        col_sel, col_btn = st.columns([3, 1])
-        etiqueta_sel = col_sel.selectbox("Selecciona un blanco de la agenda:", list(opciones_salto.keys()))
-        oid_sel = opciones_salto[etiqueta_sel]
-        col_btn.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
-        col_btn.button(
-            "Abrir expediente →",
+    n_capturables = len(candidatos_plan)
+    con_mag = [c for c in candidatos_plan if isinstance(c["mag_pico"], (int, float))]
+    if con_mag:
+        mas_brillante = min(con_mag, key=lambda c: c["mag_pico"])
+        kpi_brillo_val = f"{mas_brillante['mag_pico']:.2f} mag"
+        kpi_brillo_sub = mas_brillante["oid"]
+    else:
+        kpi_brillo_val = "—"
+        kpi_brillo_sub = "Sin magnitud local"
+
+    if candidatos_plan:
+        mejor_alt_item = max(candidatos_plan, key=lambda c: c["eval_noc"]["alt_oscura_max"] or 0.0)
+        h_top = mejor_alt_item["eval_noc"]["alt_oscura_max"]
+        x_top = mejor_alt_item["eval_noc"]["masa_aire_oscura"]
+        kpi_alt_val = f"{h_top:.1f}°"
+        kpi_alt_sub = f"{mejor_alt_item['oid']} · X = {x_top:.2f}" if x_top else mejor_alt_item["oid"]
+    else:
+        kpi_alt_val = "—"
+        kpi_alt_sub = "Sin blancos en rango"
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("🌙 Ventana Oscura Hoy", ventana_obs_pl["ventana_noche_str"], ventana_obs_pl["ventana_noche_detalle"], delta_color="off")
+    k2.metric("🎯 Blancos en Rango", str(n_capturables), f"{descartados_por_brillo} filtrados por brillo débil", delta_color="off")
+    k3.metric("⭐ Blanco Más Brillante", kpi_brillo_val, kpi_brillo_sub, delta_color="off")
+    k4.metric("🏔️ Mejor Altura Nocturna", kpi_alt_val, kpi_alt_sub, delta_color="off")
+
+    st.divider()
+
+    if not ventana_obs_pl["pasos_oscuros"]:
+        st.warning(
+            "En las próximas 24 horas no se registra una ventana de oscuridad solar suficiente para la latitud seleccionada (régimen de sol de medianoche)."
+        )
+    elif candidatos_plan:
+        # ----- GRÁFICO DE TRAYECTORIAS NOCTURNAS DE LOS BLANCOS PRIORITARIOS -----
+        top_trazas = candidatos_plan[:8]
+        fig_noc = go.Figure()
+        paleta_trazas = ["#00e5ff", "#22c55e", "#ff2a9d", "#eab308", "#a855f7", "#38bdf8", "#fb923c", "#f43f5e"]
+
+        for idx_t, item in enumerate(top_trazas):
+            tr = evaluar_objeto_en_ventana_oscura(item["ra"], item["dec"], ventana_obs_pl, incluir_traza=True)
+            mag_lbl = f"{item['mag_pico']:.1f}m" if isinstance(item["mag_pico"], (int, float)) else "TNS"
+            fig_noc.add_trace(
+                go.Scatter(
+                    x=tr["traza_tiempos"],
+                    y=tr["traza_alturas"],
+                    mode="lines",
+                    name=f"{item['oid']} ({mag_lbl})",
+                    line=dict(color=paleta_trazas[idx_t % len(paleta_trazas)], width=2.3),
+                    hovertemplate=(
+                        f"<b>{item['oid']}</b> ({item['ev'].get('_cat_mapa')})<br>"
+                        "Hora local: %{x}<br>Altura: %{y:.1f}°<extra></extra>"
+                    ),
+                )
+            )
+
+        fig_noc.add_hline(
+            y=alt_min_req,
+            line_dash="dot",
+            line_color="rgba(250, 204, 21, 0.7)",
+            annotation_text=f"Altura mínima seleccionada ({alt_min_req:.0f}°)",
+            annotation_position="top left",
+            annotation_font_color="#fde047",
+            annotation_font_size=12,
+        )
+        fig_noc.update_layout(
+            title=f"📈 Curvas de Altura durante la Ventana Oscura (Top {len(top_trazas)} blancos de la agenda)",
+            plot_bgcolor="#0e1420",
+            paper_bgcolor="#0e1420",
+            font=dict(color="#dbe4ee", size=12.5),
+            height=360,
+            margin=dict(l=40, r=30, t=48, b=36),
+            xaxis=dict(title=f"Hora Local del Observador ({utc_etiq_pl})", gridcolor="rgba(255,255,255,0.08)"),
+            yaxis=dict(title="Altura sobre el horizonte (°)", range=[0, 92], gridcolor="rgba(255,255,255,0.08)"),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
+            hovermode="x unified",
+        )
+        st.plotly_chart(fig_noc, use_container_width=True)
+
+        # ----- TABLA DE APUNTADO J2000 + EXPORTACIÓN CSV -----
+        limite_agenda = 200
+        if len(candidatos_plan) > limite_agenda:
+            st.caption(f"Mostrando los primeros {limite_agenda} blancos de {len(candidatos_plan)} en rango.")
+
+        filas_agenda = []
+        for item in candidatos_plan[:limite_agenda]:
+            ev_i = item["ev"]
+            en_i = item["eval_noc"]
+            mag_p = item["mag_pico"]
+            banda_i = f" ({item['banda']})" if item["banda"] else ""
+            mag_str = f"{mag_p:.2f}{banda_i}" if isinstance(mag_p, (int, float)) else "Ver TNS"
+            min_20 = en_i["minutos_utiles_20"]
+            h_u, m_u = divmod(min_20, 60)
+            tiempo_20_str = f"{h_u}h {m_u:02d}m" if min_20 > 0 else "—"
+            dt_opt = en_i["dt_mejor_loc"].strftime("%H:%M") if en_i["dt_mejor_loc"] else "—"
+            x_str = f"{en_i['masa_aire_oscura']:.2f}" if en_i["masa_aire_oscura"] is not None else "—"
+
+            filas_agenda.append(
+                {
+                    "Objeto": item["oid"],
+                    "Fenómeno": ev_i.get("_cat_mapa"),
+                    "Red": ev_i.get("survey"),
+                    "Mag. Pico": mag_str,
+                    "Equipo Sugerido": item["niv_info"]["etiqueta_tabla"],
+                    "Hora Óptima": dt_opt,
+                    "Alt. Nocturna Máx.": f"{en_i['alt_oscura_max']:.1f}° ({en_i['card_mejor']})",
+                    "Masa Aire (X)": x_str,
+                    "Tiempo ≥ 20°": tiempo_20_str,
+                    "RA J2000 (HMS)": item["coords"]["ra_hms"],
+                    "Dec J2000 (DMS)": item["coords"]["dec_dms"],
+                }
+            )
+
+        col_ag_tit, col_ag_csv = st.columns([2.8, 1.2])
+        with col_ag_tit:
+            st.subheader(f"📋 Agenda de Apuntado J2000 ({len(filas_agenda)} blancos)")
+        with col_ag_csv:
+            buf_csv = io.StringIO()
+            if filas_agenda:
+                writer = csv.DictWriter(buf_csv, fieldnames=list(filas_agenda[0].keys()))
+                writer.writeheader()
+                writer.writerows(filas_agenda)
+            st.download_button(
+                "⬇️ Descargar Plan Nocturno (.csv)",
+                data=buf_csv.getvalue().encode("utf-8-sig"),
+                file_name=f"plan_nocturno_magallanes_{hoy_local.strftime('%Y%m%d')}.csv",
+                mime="text/csv",
+                use_container_width=True,
+            )
+
+        st.dataframe(filas_agenda, use_container_width=True, hide_index=True)
+
+        st.subheader("🔎 Abrir Carta Pre-Evento y Expediente Completo")
+        opciones_salto_pl = {}
+        for item in candidatos_plan[:150]:
+            mag_et = f"{item['mag_pico']:.2f} mag" if isinstance(item["mag_pico"], (int, float)) else "Mag. en TNS"
+            en_i = item["eval_noc"]
+            hr_et = en_i["dt_mejor_loc"].strftime("%H:%M") if en_i["dt_mejor_loc"] else "—"
+            et = (
+                f"{item['oid']} — {item['ev'].get('_cat_mapa')} · {mag_et} | "
+                f"Mejor hora: {hr_et} (Alt. {en_i['alt_oscura_max']:.1f}°) | {item['coords']['sexagesimal']}"
+            )
+            opciones_salto_pl[et] = item["oid"]
+
+        col_s1, col_s2 = st.columns([3.1, 1.0])
+        et_elegida = col_s1.selectbox("Selecciona un objetivo de tu plan nocturno:", list(opciones_salto_pl.keys()))
+        oid_elegido = opciones_salto_pl[et_elegida]
+        col_s2.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
+        col_s2.button(
+            "Abrir expediente y Aladin →",
             on_click=cb_ir_a_expediente,
-            args=(oid_sel,),
+            args=(oid_elegido,),
             use_container_width=True,
         )
     else:
-        st.info("No se encontraron objetos observables desde Punta Arenas con la combinación de filtros actual.")
+        msg_base = (
+            f"No se encontraron blancos dentro del límite fotométrico seleccionado (**{perfil_sel}**) "
+            f"que superen **{alt_min_req:.0f}°** de altura en oscuridad durante **{ventana_sel.lower()}**."
+        )
+        if descartados_por_brillo > 0:
+            msg_base += (
+                f" Se filtraron **{descartados_por_brillo} fuente(s) más débiles** (por ejemplo, detecciones profundas > 19.5 mag "
+                "del Observatorio Vera C. Rubin / LSST). Puedes ampliar la ventana temporal a **30 o 60 días** para buscar "
+                "supernovas recientes aún brillantes, o cambiar el selector a **Nivel 4 (Sin límite)** si deseas explorar cielo profundo."
+            )
+        st.info(msg_base)
 
 
 # =====================================================================
@@ -3935,7 +4333,7 @@ elif vista == "Arquitectura y Ciencia Abierta":
           <div class="em-stage">
             <div class="em-stage-num">ETAPA 5</div>
             <div class="em-stage-title">Fichas Abiertas y Difusión</div>
-            <div class="em-stage-desc">Publicación continua de <strong>Fichas Técnicas en JSON</strong>, gráficos WebP servidos desde <strong>Cloudflare R2</strong>, guía astrofotográfica para cualquier latitud y exploración en <strong>Aladin Lite v3</strong>.</div>
+            <div class="em-stage-desc">Publicación continua de <strong>Fichas Técnicas en JSON</strong>, gráficos WebP servidos desde <strong>Cloudflare R2</strong>, <strong>Planificador Nocturno</strong> por apertura instrumental y exploración en <strong>Aladin Lite v3</strong>.</div>
           </div>
         </div>
         """,
