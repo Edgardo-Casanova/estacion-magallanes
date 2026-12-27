@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 186.023209,
-    "dec_deg": 18.684131
+    "dec_deg": 18.684132
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-07 15:35:46 UTC",
+    "emision_ficha_utc": "2026-12-27 14:57:33 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61381.509953700006,
-    "mjd_catalogo": 61381.509953700006
+    "mjd_ultima_fotometria": 61401.4438426001,
+    "mjd_catalogo": 61401.4438426001
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
@@ -30,11 +30,11 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 871,
+    "n_detecciones_reales": 892,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3127.32,
-    "salto_magnitud": 2.764,
-    "tasa_historica_mag_dia": 0.0019,
+    "edad_historica_dias": 3147.25,
+    "salto_magnitud": 3.222,
+    "tasa_historica_mag_dia": 0.0022,
     "tasa_reciente_mag_dia": 0.0116,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 15.76
@@ -61,87 +61,21 @@
     "sed_estado": "Datos insuficientes para evaluación térmica SED"
   },
   "espectroscopia": {
-    "disponible": true,
-    "estado_consulta": "ok",
-    "fuente": "SDSS",
-    "separacion_arcsec": 0.22,
-    "clase_sdss": "STAR",
-    "subclase_sdss": "CV",
-    "redshift_sdss": -9e-05,
-    "z_err_sdss": 2e-05,
-    "zwarning": 0,
-    "z_confiable": true,
-    "ew_halfa_rest": -8.65,
-    "emision_halfa_activa": true,
-    "lineas_detectadas": [
-      {
-        "nombre": "Ca II H",
-        "rest_wl": 3969.59,
-        "lam_obs": 3969.22,
-        "estado": "emision",
-        "snr": 12.12,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hδ",
-        "rest_wl": 4102.89,
-        "lam_obs": 4102.51,
-        "estado": "emision",
-        "snr": 13.44,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hγ",
-        "rest_wl": 4341.68,
-        "lam_obs": 4341.27,
-        "estado": "emision",
-        "snr": 17.92,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hβ",
-        "rest_wl": 4862.68,
-        "lam_obs": 4862.23,
-        "estado": "emision",
-        "snr": 29.5,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Hα",
-        "rest_wl": 6564.61,
-        "lam_obs": 6564.0,
-        "estado": "emision",
-        "snr": 55.82,
-        "ew_rest": -8.65
-      }
-    ],
-    "lineas_esperadas_sin_senal": [
-      {
-        "nombre": "Ca II K",
-        "rest_wl": 3934.78,
-        "lam_obs": 3934.41,
-        "estado": "esperada",
-        "snr": 3.12,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Mg b",
-        "rest_wl": 5176.7,
-        "lam_obs": 5176.22,
-        "estado": "esperada",
-        "snr": 0.78,
-        "ew_rest": null
-      },
-      {
-        "nombre": "Na D",
-        "rest_wl": 5894.57,
-        "lam_obs": 5894.02,
-        "estado": "esperada",
-        "snr": -0.89,
-        "ew_rest": null
-      }
-    ],
-    "nota": "Espectro de archivo SDSS (STAR): 5 línea(s) detectada(s), 3 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF17aaajmwn.png"
+    "disponible": false,
+    "estado_consulta": "error_red",
+    "fuente": "Ninguna",
+    "separacion_arcsec": null,
+    "clase_sdss": null,
+    "subclase_sdss": null,
+    "redshift_sdss": null,
+    "z_err_sdss": null,
+    "zwarning": null,
+    "z_confiable": false,
+    "ew_halfa_rest": null,
+    "emision_halfa_activa": false,
+    "lineas_detectadas": [],
+    "lineas_esperadas_sin_senal": [],
+    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "ruta_grafico": null
   }
 }

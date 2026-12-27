@@ -10,15 +10,15 @@
     "dec_deg": 31.78185
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-20 17:31:59 UTC",
+    "emision_ficha_utc": "2026-12-27 14:42:43 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61394.50972220022,
-    "mjd_catalogo": 61394.50972220022
+    "mjd_ultima_fotometria": 61401.455821800046,
+    "mjd_catalogo": 61401.455821800046
   },
   "clasificacion_ia": {
     "clase_alerce": "CV/Nova",
-    "probabilidad": 0.9691,
+    "probabilidad": 0.971,
     "regla_aplicada": "Rama estelar local (salto intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 417,
+    "n_detecciones_reales": 418,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2971.0,
+    "edad_historica_dias": 2977.95,
     "salto_magnitud": 1.476,
     "tasa_historica_mag_dia": 0.123,
     "tasa_reciente_mag_dia": 0.123,

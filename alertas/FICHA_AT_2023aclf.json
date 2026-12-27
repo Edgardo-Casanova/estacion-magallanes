@@ -10,15 +10,15 @@
     "dec_deg": 28.264986
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-20 17:33:33 UTC",
+    "emision_ficha_utc": "2026-12-27 14:31:21 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61394.50924770022,
-    "mjd_catalogo": 61394.50924770022
+    "mjd_ultima_fotometria": 61401.45678240014,
+    "mjd_catalogo": 61401.45678240014
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.9702,
+    "probabilidad": 0.9209,
     "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 807,
-    "banda_evaluada": "r",
-    "edad_historica_dias": 1004.16,
-    "salto_magnitud": 1.144,
-    "tasa_historica_mag_dia": 0.0033,
-    "tasa_reciente_mag_dia": 0.0263,
+    "n_detecciones_reales": 878,
+    "banda_evaluada": "g",
+    "edad_historica_dias": 1140.98,
+    "salto_magnitud": 2.263,
+    "tasa_historica_mag_dia": 0.0049,
+    "tasa_reciente_mag_dia": 0.0106,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 18.42
   },
