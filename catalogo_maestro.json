@@ -57229,14 +57229,14 @@
     },
     {
         "oid": "ZTF19aacyndj",
-        "ra": 176.52603324470016,
-        "dec": 3.9988021912077967,
+        "ra": 176.52603313346518,
+        "dec": 3.998802209755704,
         "tipo": "blazar",
         "survey": "ZTF",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "tiene_espectro": false,
-        "mjd_deteccion": 61398.54942130018,
+        "tiene_espectro": true,
+        "mjd_deteccion": 61401.52560190018,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19aacyndj.webp"
     },
     {
@@ -57265,15 +57265,15 @@
     },
     {
         "oid": "AT 2021afax",
-        "ra": 189.28213270763737,
-        "dec": 10.96299965045282,
-        "tipo": "agn",
+        "ra": 189.282132018228,
+        "dec": 10.96299973285736,
+        "tipo": "blazar",
         "survey": "ZTF",
-        "analisis": "AGN / Cuásar (Acreción térmica - Lenta) [Interceptado por TNS]",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración) [Registrado en TNS]",
         "vip": false,
-        "mjd_deteccion": 61370.54956019996,
-        "img_url": "data/curva_luz_AT_2021afax.png",
-        "tiene_espectro": false
+        "tiene_espectro": false,
+        "mjd_deteccion": 61401.527962999884,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_AT_2021afax.webp"
     },
     {
         "oid": "ZTF18aaqdgnl",
@@ -57421,14 +57421,14 @@
     },
     {
         "oid": "ZTF18adpqdob",
-        "ra": 180.58023451697522,
-        "dec": 11.572501129480811,
+        "ra": 180.58023591533666,
+        "dec": 11.572499858280066,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61398.549895800184,
+        "mjd_deteccion": 61401.52702549985,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18adpqdob.webp"
     },
     {
@@ -59989,14 +59989,14 @@
     },
     {
         "oid": "AT 2018isj",
-        "ra": 181.9827087176588,
-        "dec": 6.067484103962071,
+        "ra": 181.98270902176537,
+        "dec": 6.067485271186714,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta) [Registrado en TNS]",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61398.54942130018,
+        "mjd_deteccion": 61401.52560190018,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_AT_2018isj.webp"
     },
     {
@@ -62341,14 +62341,14 @@
     },
     {
         "oid": "ZTF18aczumwp",
-        "ra": 184.64556365205016,
-        "dec": -1.3317558010021822,
+        "ra": 184.64556142810807,
+        "dec": -1.3317571376422654,
         "tipo": "flare",
         "survey": "ZTF",
         "analisis": "Estrella Variable / Flare Galáctico (Reclasificado por espectroscopía SDSS)",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61398.48326390004,
+        "mjd_deteccion": 61401.52607640019,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18aczumwp.webp"
     },
     {
@@ -79057,14 +79057,14 @@
     },
     {
         "oid": "ZTF18aaznxwy",
-        "ra": 189.85250123839094,
-        "dec": 7.504790359765541,
+        "ra": 189.85250088162235,
+        "dec": 7.504791125698597,
         "tipo": "blazar",
         "survey": "ZTF",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61390.5119097,
+        "mjd_deteccion": 61401.52843749989,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18aaznxwy.webp"
     },
     {
@@ -80785,14 +80785,14 @@
     },
     {
         "oid": "ZTF19aalorul",
-        "ra": 193.5301721401468,
-        "dec": 8.201312861969056,
+        "ra": 193.5301721739099,
+        "dec": 8.201313192125339,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61390.51379630016,
+        "mjd_deteccion": 61401.52843749989,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19aalorul.webp"
     },
     {
@@ -80965,14 +80965,14 @@
     },
     {
         "oid": "AT 2018ktg",
-        "ra": 189.91438621109629,
-        "dec": -5.344142470695655,
+        "ra": 189.9143861520274,
+        "dec": -5.344142349987626,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta) [Registrado en TNS]",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61398.52430560021,
+        "mjd_deteccion": 61401.52891199989,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_AT_2018ktg.webp"
     },
     {
@@ -81313,14 +81313,14 @@
     },
     {
         "oid": "AT 2021jyp",
-        "ra": 186.28386000962476,
-        "dec": -3.7892104751054534,
+        "ra": 186.28385990907188,
+        "dec": -3.78921046609493,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta) [Registrado en TNS]",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61398.48326390004,
+        "mjd_deteccion": 61401.52607640019,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_AT_2021jyp.webp"
     },
     {
@@ -91801,14 +91801,14 @@
     },
     {
         "oid": "ZTF19aaaqbap",
-        "ra": 195.32696901274437,
-        "dec": 0.4973709312535805,
+        "ra": 195.32696863885832,
+        "dec": 0.49737147942634413,
         "tipo": "blazar",
         "survey": "ZTF",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61398.52430560021,
+        "mjd_deteccion": 61401.52891199989,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19aaaqbap.webp"
     },
     {
@@ -117673,15 +117673,15 @@
     },
     {
         "oid": "ZTF19aaaqcne",
-        "ra": 190.85803425153497,
-        "dec": 2.9297039486516128,
+        "ra": 190.85802962433783,
+        "dec": 2.929706967614699,
         "tipo": "nova",
         "survey": "ZTF",
         "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
         "vip": false,
-        "mjd_deteccion": 61371.55335649988,
-        "img_url": "data/curva_luz_ZTF19aaaqcne.png",
-        "tiene_espectro": true
+        "tiene_espectro": true,
+        "mjd_deteccion": 61401.52843749989,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19aaaqcne.webp"
     },
     {
         "oid": "ZTF17aacmygk",
@@ -117793,14 +117793,14 @@
     },
     {
         "oid": "ZTF19aalzczm",
-        "ra": 194.8033599214705,
-        "dec": -0.8870906414944594,
+        "ra": 194.80335940460694,
+        "dec": -0.8870904272845885,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61398.52430560021,
+        "mjd_deteccion": 61401.52891199989,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19aalzczm.webp"
     },
     {
@@ -137161,14 +137161,14 @@
     },
     {
         "oid": "AT 2019ejq",
-        "ra": 189.84511418932001,
-        "dec": -4.8676614494594705,
+        "ra": 189.8451138716174,
+        "dec": -4.867660995406102,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta) [Registrado en TNS]",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61398.52430560021,
+        "mjd_deteccion": 61401.52891199989,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_AT_2019ejq.webp"
     },
     {
@@ -141061,15 +141061,15 @@
     },
     {
         "oid": "ZTF19aalohuh",
-        "ra": 186.53341876158785,
-        "dec": -0.10067138832337888,
+        "ra": 186.53342096218364,
+        "dec": -0.1006694217365581,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
-        "mjd_deteccion": 61371.55189809995,
-        "img_url": "data/curva_luz_ZTF19aalohuh.png",
-        "tiene_espectro": true
+        "tiene_espectro": true,
+        "mjd_deteccion": 61401.52607640019,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19aalohuh.webp"
     },
     {
         "oid": "ZTF25aafknki",
@@ -141109,14 +141109,14 @@
     },
     {
         "oid": "ZTF18acvwlqq",
-        "ra": 186.38015939637512,
-        "dec": 7.264800389915317,
+        "ra": 186.38015959618974,
+        "dec": 7.264800924511165,
         "tipo": "blazar",
         "survey": "ZTF",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61398.48372690007,
+        "mjd_deteccion": 61401.52655090019,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18acvwlqq.webp"
     },
     {
@@ -149005,14 +149005,14 @@
     },
     {
         "oid": "ZTF18acvwdzg",
-        "ra": 189.88647992055442,
-        "dec": 4.718129914380696,
-        "tipo": "agn",
+        "ra": 189.88648807422575,
+        "dec": 4.718131363613128,
+        "tipo": "blazar",
         "survey": "ZTF",
-        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61390.5119097,
+        "mjd_deteccion": 61401.52843749989,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18acvwdzg.webp"
     },
     {
@@ -203665,14 +203665,14 @@
     },
     {
         "oid": "ZTF18acxckes",
-        "ra": 187.56460442175037,
-        "dec": 3.0484819954389297,
+        "ra": 187.56460613212104,
+        "dec": 3.0484828119089036,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61398.48372690007,
+        "mjd_deteccion": 61401.52655090019,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18acxckes.webp"
     },
     {
@@ -203701,14 +203701,14 @@
     },
     {
         "oid": "ZTF17aabxpvy",
-        "ra": 182.06551729011514,
-        "dec": 6.038576733696093,
+        "ra": 182.06551501572577,
+        "dec": 6.038575325613482,
         "tipo": "blazar",
         "survey": "ZTF",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61398.48372690007,
+        "mjd_deteccion": 61401.52560190018,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF17aabxpvy.webp"
     },
     {
@@ -204013,14 +204013,14 @@
     },
     {
         "oid": "ZTF19aafmwnm",
-        "ra": 194.70025031318278,
-        "dec": -4.795883754059231,
+        "ra": 194.70025040217976,
+        "dec": -4.795884102835738,
         "tipo": "agn",
         "survey": "ZTF",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61398.52430560021,
+        "mjd_deteccion": 61401.52891199989,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19aafmwnm.webp"
     },
     {
@@ -209182,5 +209182,41 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61401.5037153,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19aaerepo.webp"
+    },
+    {
+        "oid": "ZTF18adacgid",
+        "ra": 197.70964417622892,
+        "dec": -1.4056420174229096,
+        "tipo": "nova",
+        "survey": "ZTF",
+        "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61401.529386600014,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18adacgid.webp"
+    },
+    {
+        "oid": "ZTF18acrngwa",
+        "ra": 196.29154973019018,
+        "dec": -3.5359258793923405,
+        "tipo": "agn",
+        "survey": "ZTF",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "tiene_espectro": true,
+        "mjd_deteccion": 61401.529386600014,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF18acrngwa.webp"
+    },
+    {
+        "oid": "ZTF19abgkgkq",
+        "ra": 192.080684950051,
+        "dec": 7.347070020354032,
+        "tipo": "nova",
+        "survey": "ZTF",
+        "analisis": "Variable Cataclísmica / Nova (Erupción activa)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61401.52843749989,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_ZTF19abgkgkq.webp"
     }
 ]
