@@ -2,35 +2,42 @@
   "version_ficha": "2.0",
   "oid": "ZTF18aahubbw",
   "red_origen": "ZTF",
-  "red_descubrimiento": null,
   "categoria_final": "agn",
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 176.084533,
-    "dec_deg": 11.583572
+    "dec_deg": 11.58357
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-02 04:20:53 UTC",
+    "emision_ficha_utc": "2026-12-27 18:14:42 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61366.547,
-    "mjd_catalogo": 61366.54695599992
+    "mjd_ultima_fotometria": 61401.54785879981,
+    "mjd_catalogo": 61401.54785879981
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.96,
-    "regla_aplicada": "AGN / Cuásar (Acreción térmica - Lenta)"
+    "probabilidad": 0.9602,
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+  },
+  "reclasificacion_sdss": {
+    "aplicada": false,
+    "categoria_previa": null,
+    "categoria_nueva": null,
+    "analisis_previo": null,
+    "regla_previa": null,
+    "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": null,
-    "banda_evaluada": null,
-    "edad_historica_dias": 2880.0,
-    "salto_magnitud": 1.79,
-    "tasa_historica_mag_dia": 0.002,
+    "n_detecciones_reales": 399,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 2915.01,
+    "salto_magnitud": 1.793,
+    "tasa_historica_mag_dia": 0.0018,
     "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": null
+    "mag_pico": 17.12
   },
   "escudo_tns": {
     "interceptado": false,
@@ -38,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida (Intergaláctica / Muy lejana)",
-    "separacion_galaxia_arcsec": null,
-    "redshift": 0.27065,
-    "fuente_redshift": "Archivo histórico",
-    "distancia_hubble_mpc": "Entre 1111.49 y 1203.84 Mpc",
-    "distancia_hubble_mly": "3625.19 a 3926.40 M Años luz"
+    "galaxia_anfitriona": "WISEA J114420.30+113500.8",
+    "separacion_galaxia_arcsec": 0.31,
+    "redshift": 0.2702,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 1109.65 y 1201.85 Mpc",
+    "distancia_hubble_mly": "3619.19 a 3919.90 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -51,13 +58,13 @@
     "tiene_exoplanetas": null,
     "exoplanetas": [],
     "sed_enana_roja": null,
-    "sed_estado": "Sin evaluación SED"
+    "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.35,
+    "separacion_arcsec": 0.34,
     "clase_sdss": "QSO",
     "subclase_sdss": "BROADLINE",
     "redshift_sdss": 0.2702,
@@ -69,6 +76,6 @@
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
-    "ruta_grafico": "data/quimica_halfa_ZTF18aahubbw.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18aahubbw.webp"
   }
 }

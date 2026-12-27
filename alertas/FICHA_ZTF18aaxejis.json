@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "ZTF18aaxejis",
   "red_origen": "ZTF",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 185.850559,
+    "ra_deg": 185.85056,
     "dec_deg": 2.679011
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-24 13:41:44 UTC",
+    "emision_ficha_utc": "2026-12-27 18:03:54 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61398.48372690007,
-    "mjd_catalogo": 61398.48372690007
+    "mjd_ultima_fotometria": 61401.54833329981,
+    "mjd_catalogo": 61401.54833329981
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9999,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 903,
+    "n_detecciones_reales": 907,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3131.19,
-    "salto_magnitud": 2.747,
-    "tasa_historica_mag_dia": 0.0018,
-    "tasa_reciente_mag_dia": 0.1739,
+    "edad_historica_dias": 3134.25,
+    "salto_magnitud": 2.762,
+    "tasa_historica_mag_dia": 0.0009,
+    "tasa_reciente_mag_dia": 0.0345,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 15.6
   },
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "MRK 0050",
-    "separacion_galaxia_arcsec": 0.08,
-    "redshift": 0.02386,
-    "fuente_redshift": "NASA NED",
-    "distancia_hubble_mpc": "Entre 98.00 y 106.14 Mpc",
-    "distancia_hubble_mly": "319.63 a 346.19 M Años luz"
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -61,21 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.04,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "BROADLINE",
+    "redshift_sdss": 0.02386,
+    "z_err_sdss": 4e-05,
+    "zwarning": 16,
     "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18aaxejis.webp"
   }
 }

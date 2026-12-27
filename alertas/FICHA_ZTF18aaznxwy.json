@@ -10,15 +10,15 @@
     "dec_deg": 7.504791
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-27 16:43:34 UTC",
+    "emision_ficha_utc": "2026-12-27 17:49:13 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61401.52843749989,
-    "mjd_catalogo": 61401.52843749989
+    "mjd_ultima_fotometria": 61401.54928239994,
+    "mjd_catalogo": 61401.54928239994
   },
   "clasificacion_ia": {
     "clase_alerce": "Blazar",
-    "probabilidad": 0.9506,
+    "probabilidad": 0.9522,
     "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 756,
+    "n_detecciones_reales": 757,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3121.32,
+    "edad_historica_dias": 3121.34,
     "salto_magnitud": 4.266,
     "tasa_historica_mag_dia": 0.0019,
     "tasa_reciente_mag_dia": 0.0714,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "[HB89] 1236+077",
+    "separacion_galaxia_arcsec": 0.2,
     "redshift": 1.3777,
     "fuente_redshift": "SDSS (espectroscópico, ZWARNING=0)",
     "distancia_hubble_mpc": "Entre 5657.86 y 6127.95 Mpc",

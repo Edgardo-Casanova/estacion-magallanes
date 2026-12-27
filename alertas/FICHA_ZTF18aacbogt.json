@@ -10,11 +10,11 @@
     "dec_deg": 8.696473
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-10 13:04:02 UTC",
+    "emision_ficha_utc": "2026-12-27 18:02:07 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61384.48388889991,
-    "mjd_catalogo": 61384.48388889991
+    "mjd_ultima_fotometria": 61401.54880789993,
+    "mjd_catalogo": 61401.54880789993
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": "SDSS STAR (F0II (25291)), z=+0.00033, sep=0.11\", 7 líneas"
   },
   "cinetica": {
-    "n_detecciones_reales": 473,
+    "n_detecciones_reales": 482,
     "banda_evaluada": "g",
-    "edad_historica_dias": 3142.23,
+    "edad_historica_dias": 3159.3,
     "salto_magnitud": 2.579,
     "tasa_historica_mag_dia": 0.0018,
-    "tasa_reciente_mag_dia": 2.1213,
+    "tasa_reciente_mag_dia": 0.1595,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.86
   },
@@ -142,6 +142,6 @@
       }
     ],
     "nota": "Espectro de archivo SDSS (STAR): 7 línea(s) detectada(s), 1 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF18aacbogt.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18aacbogt.webp"
   }
 }
