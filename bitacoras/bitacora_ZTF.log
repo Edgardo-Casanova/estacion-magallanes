@@ -37000,3 +37000,27 @@ DETAIL:  connection to server at "192.168.50.107", port 5432 failed: Connection 
 [2026-12-27 08:30:19] ==================================================
 [2026-12-27 08:30:19] APUNTANDO TELESCOPIO A RED: ZTF
 [2026-12-27 08:30:32] [+] Patrullaje completado en ZTF (0 objetos nuevos tras tamiz RAM).
+[2026-12-27 09:30:19] ==================================================
+[2026-12-27 09:30:19] APUNTANDO TELESCOPIO A RED: ZTF
+[2026-12-27 09:30:28] -> Procesando evento de interés: ZTF18abtywsw (nova)
+[2026-12-27 09:30:45]       [🛡️] ALERTA TNS: ZTF19abkhmcv interceptado. Ya es AT 2019scc.
+[2026-12-27 09:30:45]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: agn.
+[2026-12-27 09:30:45] -> Procesando evento de interés: AT 2019scc (agn)
+[2026-12-27 09:31:13] -> Procesando evento de interés: ZTF18abuphvy (agn)
+[2026-12-27 09:31:32] -> Procesando evento de interés: ZTF18abtswmi (agn)
+[2026-12-27 09:31:42] -> Procesando evento de interés: ZTF18abuamcn (nova)
+[2026-12-27 09:31:55] -> Procesando evento de interés: ZTF18abuwchc (nova)
+[2026-12-27 09:32:15] -> Procesando evento de interés: ZTF18abtswfs (nova)
+[2026-12-27 09:32:26]       [🛡️] ALERTA TNS: ZTF26acjlzou interceptado. Ya es AT 2026alxm.
+[2026-12-27 09:32:26]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: nova.
+[2026-12-27 09:32:26] -> Procesando evento de interés: AT 2026alxm (nova)
+[2026-12-27 09:33:12] -> Procesando evento de interés: ZTF20achufdz (agn)
+[2026-12-27 09:34:04] -> Procesando evento de interés: ZTF20abxtitr (blazar)
+[2026-12-27 09:34:19]       [🛡️] ALERTA TNS: ZTF26aceejly interceptado. Ya es SN 2026aiiq.
+[2026-12-27 09:34:19]       -> [!] TNS Confirma: Magallanes acata la clasificación IAU.
+[2026-12-27 09:34:19] -> Procesando evento de interés: SN 2026aiiq (supernova)
+[2026-12-27 09:34:48] -> Procesando evento de interés: ZTF19abxoxbo (agn)
+[2026-12-27 09:35:13] -> Procesando evento de interés: ZTF17aabuqap (nova)
+[2026-12-27 09:35:37] -> Procesando evento de interés: ZTF18abwkhti (nova)
+[2026-12-27 09:36:26] -> Procesando evento de interés: ZTF17aabrzfl (nova)
+[2026-12-27 09:37:25] [+] Patrullaje completado exitosamente en ZTF.
