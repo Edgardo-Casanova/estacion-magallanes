@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 60.112985,
+    "ra_deg": 60.112986,
     "dec_deg": -47.772733
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 04:26:24 UTC",
+    "emision_ficha_utc": "2026-12-27 03:40:43 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61380.16646916766,
-    "mjd_catalogo": 61380.16646916766
+    "mjd_ultima_fotometria": 61401.10562067687,
+    "mjd_catalogo": 61401.10562067687
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
@@ -30,11 +30,11 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 32,
+    "n_detecciones_reales": 41,
     "banda_evaluada": "i",
-    "edad_historica_dias": 36.87,
-    "salto_magnitud": 1.811,
-    "tasa_historica_mag_dia": 0.0491,
+    "edad_historica_dias": 57.81,
+    "salto_magnitud": 2.131,
+    "tasa_historica_mag_dia": 0.0369,
     "tasa_reciente_mag_dia": 0.0,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 20.55
@@ -45,8 +45,8 @@
     "url_tns": "https://www.wis-tns.org/object/2026abfc"
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J040027.13-474621.5",
-    "separacion_galaxia_arcsec": 0.37,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
