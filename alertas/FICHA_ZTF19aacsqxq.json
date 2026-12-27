@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "ZTF19aacsqxq",
   "red_origen": "ZTF",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 118.074366,
-    "dec_deg": 19.595125
+    "ra_deg": 118.074372,
+    "dec_deg": 19.595128
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-09 15:10:14 UTC",
+    "emision_ficha_utc": "2026-12-27 12:53:12 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61383.48598380014,
-    "mjd_catalogo": 61383.48598380014
+    "mjd_ultima_fotometria": 61401.39400460012,
+    "mjd_catalogo": 61401.39400460012
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9577,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 824,
+    "n_detecciones_reales": 852,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2890.24,
+    "edad_historica_dias": 2908.15,
     "salto_magnitud": 2.412,
     "tasa_historica_mag_dia": 0.0027,
-    "tasa_reciente_mag_dia": 0.0061,
+    "tasa_reciente_mag_dia": 0.0578,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.13
   },
@@ -61,21 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.18,
+    "clase_sdss": "QSO",
+    "subclase_sdss": "STARBURST BROADLINE",
+    "redshift_sdss": 0.11701,
+    "z_err_sdss": 2e-05,
+    "zwarning": 16,
     "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "nota": "Espectro de archivo SDSS con ZWARNING=16: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF19aacsqxq.webp"
   }
 }
