@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 197.391427,
-    "dec_deg": 11.906828
+    "dec_deg": 11.906827
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-05 16:54:49 UTC",
+    "emision_ficha_utc": "2026-12-28 16:39:07 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61379.55562500004,
-    "mjd_catalogo": 61379.55562500004
+    "mjd_ultima_fotometria": 61402.54468750022,
+    "mjd_catalogo": 61402.54468750022
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1040,
+    "n_detecciones_reales": 1086,
     "banda_evaluada": "r",
-    "edad_historica_dias": 2551.01,
+    "edad_historica_dias": 2574.0,
     "salto_magnitud": 2.511,
     "tasa_historica_mag_dia": 0.0011,
-    "tasa_reciente_mag_dia": 0.0391,
+    "tasa_reciente_mag_dia": 0.0247,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.74
   },
@@ -61,21 +61,21 @@
     "sed_estado": "No aplica (rama extragaláctica)"
   },
   "espectroscopia": {
-    "disponible": false,
-    "estado_consulta": "error_red",
-    "fuente": "Ninguna",
-    "separacion_arcsec": null,
-    "clase_sdss": null,
-    "subclase_sdss": null,
-    "redshift_sdss": null,
-    "z_err_sdss": null,
-    "zwarning": null,
+    "disponible": true,
+    "estado_consulta": "ok",
+    "fuente": "SDSS",
+    "separacion_arcsec": 0.13,
+    "clase_sdss": "STAR",
+    "subclase_sdss": "K3Ib... (17506)",
+    "redshift_sdss": 0.00219,
+    "z_err_sdss": 0.35101,
+    "zwarning": 4,
     "z_confiable": false,
     "ew_halfa_rest": null,
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
-    "ruta_grafico": null
+    "nota": "Espectro de archivo SDSS con ZWARNING=4: redshift no confiable para identificación de líneas.",
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF19acvekjy.webp"
   }
 }
