@@ -154189,14 +154189,14 @@
     },
     {
         "oid": "SN 2026akmh",
-        "ra": 120.75169606093313,
-        "dec": 25.48067618734396,
+        "ra": 120.75169876643,
+        "dec": 25.480631603485,
         "tipo": "supernova",
         "survey": "TNS_GLOBAL",
-        "analisis": "Candidata (Esperando confirmación TNS) [Registrado en TNS]",
+        "analisis": "SN Ia",
         "vip": false,
         "tiene_espectro": true,
-        "mjd_deteccion": 61393.52886570012,
+        "mjd_deteccion": 61402.72712962963,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026akmh.webp"
     },
     {
@@ -168369,18 +168369,6 @@
         "vip": false,
         "mjd_deteccion": 61382.40457180003,
         "img_url": "data/curva_luz_ZTF22abswvrm.png",
-        "tiene_espectro": false
-    },
-    {
-        "oid": "ZTF26acibmps",
-        "ra": 120.75170945547109,
-        "dec": 25.480646701268235,
-        "tipo": "supernova",
-        "survey": "ZTF",
-        "analisis": "Candidata (Esperando confirmación TNS)",
-        "vip": false,
-        "mjd_deteccion": 61382.40457180003,
-        "img_url": "data/curva_luz_ZTF26acibmps.png",
         "tiene_espectro": false
     },
     {
@@ -212182,5 +212170,29 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61402.310074191904,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_171361157565644916.webp"
+    },
+    {
+        "oid": "171361157562499543",
+        "ra": 112.86025677125366,
+        "dec": -47.217108885213904,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61402.309431815986,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_171361157562499543.webp"
+    },
+    {
+        "oid": "SN 2026aopv",
+        "ra": 193.359522,
+        "dec": 48.6398665,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ia",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61402.728784722225,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026aopv.webp"
     }
 ]
