@@ -6,19 +6,19 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 182.291694,
-    "dec_deg": -4.755251
+    "ra_deg": 182.291691,
+    "dec_deg": -4.75525
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-09 19:43:56 UTC",
+    "emision_ficha_utc": "2026-12-28 13:58:29 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61383.54079859983,
-    "mjd_catalogo": 61383.54079859983
+    "mjd_ultima_fotometria": 61402.43454860011,
+    "mjd_catalogo": 61402.43454860011
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
-    "probabilidad": 0.9242,
+    "probabilidad": 0.922,
     "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 113,
+    "n_detecciones_reales": 119,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2478.25,
-    "salto_magnitud": 1.246,
-    "tasa_historica_mag_dia": 0.0007,
-    "tasa_reciente_mag_dia": 0.0103,
+    "edad_historica_dias": 2497.14,
+    "salto_magnitud": 1.298,
+    "tasa_historica_mag_dia": 0.0005,
+    "tasa_reciente_mag_dia": 0.0221,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 17.44
+    "mag_pico": 17.38
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J120909.96-044519.2",
-    "separacion_galaxia_arcsec": 0.73,
-    "redshift": 0.0637,
-    "fuente_redshift": "NASA NED",
-    "distancia_hubble_mpc": "Entre 261.60 y 283.34 Mpc",
-    "distancia_hubble_mly": "853.22 a 924.11 M Años luz"
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",

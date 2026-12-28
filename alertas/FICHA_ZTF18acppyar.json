@@ -6,19 +6,19 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 183.233824,
+    "ra_deg": 183.233827,
     "dec_deg": 19.42978
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-09 15:33:23 UTC",
+    "emision_ficha_utc": "2026-12-28 14:21:44 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61383.5259606,
-    "mjd_catalogo": 61383.5259606
+    "mjd_ultima_fotometria": 61402.43266199995,
+    "mjd_catalogo": 61402.43266199995
   },
   "clasificacion_ia": {
     "clase_alerce": "QSO",
-    "probabilidad": 0.9826,
+    "probabilidad": 0.9796,
     "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 406,
+    "n_detecciones_reales": 433,
     "banda_evaluada": "g",
-    "edad_historica_dias": 2944.97,
+    "edad_historica_dias": 2963.88,
     "salto_magnitud": 3.122,
     "tasa_historica_mag_dia": 0.0089,
-    "tasa_reciente_mag_dia": 0.031,
+    "tasa_reciente_mag_dia": 0.0104,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 17.43
   },
@@ -109,6 +109,6 @@
     ],
     "lineas_esperadas_sin_senal": [],
     "nota": "Espectro de archivo SDSS (QSO): 4 línea(s) detectada(s), 0 referencia(s) esperada(s) sin señal clara.",
-    "ruta_grafico": "data/quimica_halfa_ZTF18acppyar.png"
+    "ruta_grafico": "https://media.estacionmagallanes.org/quimica_halfa_ZTF18acppyar.webp"
   }
 }
