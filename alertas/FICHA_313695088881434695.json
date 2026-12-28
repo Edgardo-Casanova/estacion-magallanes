@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 53.797478,
-    "dec_deg": -29.098461
+    "dec_deg": -29.09846
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-08 05:41:11 UTC",
+    "emision_ficha_utc": "2026-12-28 05:27:50 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61382.21049395521,
-    "mjd_catalogo": 61382.21049395521
+    "mjd_ultima_fotometria": 61402.17323626805,
+    "mjd_catalogo": 61402.17323626805
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 59,
+    "n_detecciones_reales": 67,
     "banda_evaluada": "i",
-    "edad_historica_dias": 394.07,
+    "edad_historica_dias": 414.03,
     "salto_magnitud": 1.669,
     "tasa_historica_mag_dia": 0.0064,
-    "tasa_reciente_mag_dia": 0.0465,
+    "tasa_reciente_mag_dia": 0.0337,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 22.34
   },
@@ -46,7 +46,7 @@
   },
   "entorno_cosmologico": {
     "galaxia_anfitriona": "OzDES 000837",
-    "separacion_galaxia_arcsec": 17.61,
+    "separacion_galaxia_arcsec": 17.62,
     "redshift": 0.60658,
     "fuente_redshift": "NASA NED",
     "distancia_hubble_mpc": "Entre 2491.07 y 2698.04 Mpc",

@@ -37578,3 +37578,36 @@ DETAIL:  connection to server at "192.168.50.107", port 5432 failed: Connection 
 [2026-12-28 03:00:53] -> Procesando evento de interés: ZTF18abvryux (agn)
 [2026-12-28 03:01:25] -> Procesando evento de interés: ZTF18abvcxgf (nova)
 [2026-12-28 03:01:40] [+] Patrullaje completado exitosamente en ZTF.
+[2026-12-28 04:30:23] ==================================================
+[2026-12-28 04:30:23] APUNTANDO TELESCOPIO A RED: ZTF
+[2026-12-28 04:31:33] -> Procesando evento de interés: ZTF18adccnyn (nova)
+[2026-12-28 04:31:58] -> Procesando evento de interés: ZTF18acmymlr (agn)
+[2026-12-28 04:35:45] -> Procesando evento de interés: ZTF19aakltrt (agn)
+[2026-12-28 04:36:01] -> Procesando evento de interés: ZTF17aacdmdg (blazar)
+[2026-12-28 04:36:21] -> Procesando evento de interés: ZTF17aadigug (nova)
+[2026-12-28 04:36:45] -> Procesando evento de interés: ZTF22abqlnan (agn)
+[2026-12-28 04:37:54]       [🛡️] ALERTA TNS: ZTF24abudxsn interceptado. Ya es SN 2024aijx.
+[2026-12-28 04:37:54]       -> [!] VETO ACTIVO: TNS dice SN, pero la física impone BLAZAR.
+[2026-12-28 04:37:54] -> Procesando evento de interés: SN 2024aijx (blazar)
+[2026-12-28 04:38:17] -> Procesando evento de interés: ZTF19abkidql (agn)
+[2026-12-28 04:39:08] -> Procesando evento de interés: ZTF18abtmzoi (nova)
+[2026-12-28 04:40:06] -> Procesando evento de interés: ZTF19abmropw (nova)
+[2026-12-28 04:40:36] -> Procesando evento de interés: ZTF17aacoobq (nova)
+[2026-12-28 04:41:26] -> Procesando evento de interés: ZTF19abmropi (nova)
+[2026-12-28 04:41:48] -> Procesando evento de interés: ZTF19acahxef (agn)
+[2026-12-28 04:42:07] -> Procesando evento de interés: ZTF22abxykna (nova)
+[2026-12-28 04:43:27] -> Procesando evento de interés: ZTF21accxirs (agn)
+[2026-12-28 04:43:58] -> Procesando evento de interés: ZTF19abywqxg (agn)
+[2026-12-28 04:44:07]       [★] CURACIÓN ESPECTROSCÓPICA SDSS: ZTF19abywqxg | AGN -> FLARE (SDSS STAR (K5), z=+0.00003, sep=0.38", 5 líneas)
+[2026-12-28 04:44:26] -> Procesando evento de interés: ZTF17aadptwh (agn)
+[2026-12-28 04:45:26] -> Procesando evento de interés: ZTF19abtkxat (agn)
+[2026-12-28 04:48:38] -> Procesando evento de interés: ZTF19acaqdzf (agn)
+[2026-12-28 04:50:15] -> Procesando evento de interés: ZTF17aacdovt (nova)
+[2026-12-28 04:52:12] -> Procesando evento de interés: ZTF18acvbqtc (agn)
+[2026-12-28 04:57:00] -> Procesando evento de interés: ZTF17aadlszu (nova)
+[2026-12-28 04:57:50] -> Procesando evento de interés: ZTF19acknjet (nova)
+[2026-12-28 04:59:00] -> Procesando evento de interés: ZTF20acrekoj (agn)
+[2026-12-28 04:59:47] -> Procesando evento de interés: ZTF18actzdgj (agn)
+[2026-12-28 05:00:26] -> Procesando evento de interés: ZTF17aacvfmz (nova)
+[2026-12-28 05:01:24] -> Procesando evento de interés: ZTF19abpjoic (nova)
+[2026-12-28 05:02:36] [+] Patrullaje completado exitosamente en ZTF.
