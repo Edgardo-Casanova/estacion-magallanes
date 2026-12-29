@@ -6,15 +6,15 @@
   "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 51.449996,
-    "dec_deg": -28.308071
+    "ra_deg": 51.449992,
+    "dec_deg": -28.30807
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-26 03:48:50 UTC",
+    "emision_ficha_utc": "2026-12-29 03:20:27 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61400.12288137409,
-    "mjd_catalogo": 61400.12288137409
+    "mjd_ultima_fotometria": 61403.117147980534,
+    "mjd_catalogo": 61403.117147980534
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 8,
-    "banda_evaluada": "i",
-    "edad_historica_dias": 10.98,
-    "salto_magnitud": 0.605,
-    "tasa_historica_mag_dia": 0.2936,
-    "tasa_reciente_mag_dia": 0.2936,
-    "decaimiento_rapido_detectado": true,
-    "mag_pico": 23.29
+    "n_detecciones_reales": 11,
+    "banda_evaluada": "z",
+    "edad_historica_dias": 13.97,
+    "salto_magnitud": 0.732,
+    "tasa_historica_mag_dia": 0.0632,
+    "tasa_reciente_mag_dia": 0.0632,
+    "decaimiento_rapido_detectado": false,
+    "mag_pico": 23.16
   },
   "escudo_tns": {
     "interceptado": false,
