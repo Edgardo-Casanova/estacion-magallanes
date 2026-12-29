@@ -212866,5 +212866,29 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61403.31030671347,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_171369926809354541.webp"
+    },
+    {
+        "oid": "171391953117643203",
+        "ra": 158.42262646190724,
+        "dec": -47.53596169475955,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61403.35338125097,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_171391953117643203.webp"
+    },
+    {
+        "oid": "SN 2026ajfe",
+        "ra": 120.5238264,
+        "dec": 75.0600148,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN IIn",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61403.3159375,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026ajfe.webp"
     }
 ]
