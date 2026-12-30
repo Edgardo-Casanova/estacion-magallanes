@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "171141216552353882",
   "red_origen": "LSST",
-  "categoria_final": "agn",
-  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
+  "categoria_final": "blazar",
+  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 53.124894,
     "dec_deg": -28.511611
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-29 03:59:41 UTC",
+    "emision_ficha_utc": "2026-12-30 04:20:38 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61403.116713207186,
-    "mjd_catalogo": 61403.116713207186
+    "mjd_ultima_fotometria": 61404.136215969076,
+    "mjd_catalogo": 61404.136215969076
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9415,
-    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
+    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 41,
+    "n_detecciones_reales": 45,
     "banda_evaluada": "i",
-    "edad_historica_dias": 59.98,
-    "salto_magnitud": 1.533,
-    "tasa_historica_mag_dia": 0.0256,
-    "tasa_reciente_mag_dia": 0.01,
+    "edad_historica_dias": 61.0,
+    "salto_magnitud": 1.708,
+    "tasa_historica_mag_dia": 0.028,
+    "tasa_reciente_mag_dia": 0.1347,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 21.94
   },

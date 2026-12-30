@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "313958955447484961",
   "red_origen": "LSST",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 51.797024,
-    "dec_deg": -27.030704
+    "dec_deg": -27.030706
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-29 03:45:18 UTC",
+    "emision_ficha_utc": "2026-12-30 04:47:27 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61403.11647993681,
-    "mjd_catalogo": 61403.11647993681
+    "mjd_ultima_fotometria": 61404.13616536297,
+    "mjd_catalogo": 61404.13616536297
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9669,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 26,
-    "banda_evaluada": "i",
-    "edad_historica_dias": 355.02,
-    "salto_magnitud": 1.28,
-    "tasa_historica_mag_dia": 0.032,
-    "tasa_reciente_mag_dia": 0.1116,
+    "n_detecciones_reales": 29,
+    "banda_evaluada": "z",
+    "edad_historica_dias": 356.03,
+    "salto_magnitud": 1.318,
+    "tasa_historica_mag_dia": 0.0217,
+    "tasa_reciente_mag_dia": 0.0321,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 23.22
+    "mag_pico": 23.18
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J032710.55-270129.4",
-    "separacion_galaxia_arcsec": 23.59,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 52.208155,
-    "dec_deg": -27.028934
+    "dec_deg": -27.028932
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-18 08:14:31 UTC",
+    "emision_ficha_utc": "2026-12-30 04:30:35 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61392.21875940882,
-    "mjd_catalogo": 61392.21875940882
+    "mjd_ultima_fotometria": 61404.13622925911,
+    "mjd_catalogo": 61404.13622925911
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 28,
+    "n_detecciones_reales": 34,
     "banda_evaluada": "r",
-    "edad_historica_dias": 389.99,
+    "edad_historica_dias": 401.91,
     "salto_magnitud": 1.084,
     "tasa_historica_mag_dia": 0.0036,
-    "tasa_reciente_mag_dia": 0.061,
+    "tasa_reciente_mag_dia": 0.0843,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 22.05
   },

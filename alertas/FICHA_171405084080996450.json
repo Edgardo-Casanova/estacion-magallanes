@@ -3,23 +3,23 @@
   "oid": "171405084080996450",
   "red_origen": "LSST",
   "categoria_final": "supernova",
-  "clasificacion_detalle": "Candidata temprana LSST (Primera detección - Esperando seguimiento)",
+  "clasificacion_detalle": "Candidata temprana LSST (Ascenso extragaláctico profundo)",
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 54.136662,
-    "dec_deg": -27.762029
+    "dec_deg": -27.76204
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-29 03:31:24 UTC",
+    "emision_ficha_utc": "2026-12-30 03:58:14 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61403.116525077465,
-    "mjd_catalogo": 61403.116525077465
+    "mjd_ultima_fotometria": 61404.136159291986,
+    "mjd_catalogo": 61404.136159291986
   },
   "clasificacion_ia": {
     "clase_alerce": "SN",
     "probabilidad": 0.8464,
-    "regla_aplicada": "Compuerta 4: Detección temprana única LSST preservada en rama SN"
+    "regla_aplicada": "Compuerta 4: Régimen profundo LSST (m > 21) sin contraparte estelar"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 1,
-    "banda_evaluada": null,
-    "edad_historica_dias": 0.0,
-    "salto_magnitud": null,
-    "tasa_historica_mag_dia": null,
-    "tasa_reciente_mag_dia": null,
+    "n_detecciones_reales": 5,
+    "banda_evaluada": "r",
+    "edad_historica_dias": 1.02,
+    "salto_magnitud": 0.783,
+    "tasa_historica_mag_dia": 0.7676,
+    "tasa_reciente_mag_dia": 0.7676,
     "decaimiento_rapido_detectado": false,
-    "mag_pico": 23.35
+    "mag_pico": 22.57
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J033632.37-274528.7",
-    "separacion_galaxia_arcsec": 15.62,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
