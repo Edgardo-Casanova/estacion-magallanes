@@ -213778,5 +213778,65 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61404.61119212963,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_AT_2026aqwb.webp"
+    },
+    {
+        "oid": "171409527293345835",
+        "ra": 135.3237154479664,
+        "dec": -15.89825007734898,
+        "tipo": "supernova",
+        "survey": "LSST",
+        "analisis": "Candidata temprana LSST (Primera detección - Esperando seguimiento)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61404.35594674229,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_171409527293345835.webp"
+    },
+    {
+        "oid": "171391956175814702",
+        "ra": 136.24053123342458,
+        "dec": -14.276271210322792,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61404.35596558821,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_171391956175814702.webp"
+    },
+    {
+        "oid": "SN 2025sbs",
+        "ra": 67.7115669419,
+        "dec": -5.79733028259,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN II",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61404.76414351852,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2025sbs.webp"
+    },
+    {
+        "oid": "SN 2026ngb",
+        "ra": 195.556115703,
+        "dec": -14.9683154193,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN II",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61404.76648148148,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026ngb.webp"
+    },
+    {
+        "oid": "SN 2026aodx",
+        "ra": 102.9943955,
+        "dec": 27.5779466,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN Ibn",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61404.772835648146,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026aodx.webp"
     }
 ]
