@@ -69433,14 +69433,14 @@
     },
     {
         "oid": "313774266976305153",
-        "ra": 53.8480432160636,
-        "dec": -28.12324732660351,
+        "ra": 53.84804376928269,
+        "dec": -28.123246250075635,
         "tipo": "agn",
         "survey": "LSST",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61399.15740741239,
+        "mjd_deteccion": 61404.136293837306,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_313774266976305153.webp"
     },
     {
@@ -213418,5 +213418,17 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61404.13617208385,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_171409476613046302.webp"
+    },
+    {
+        "oid": "SN 2026amsk",
+        "ra": 151.6819538,
+        "dec": 51.2723591,
+        "tipo": "supernova",
+        "survey": "TNS_GLOBAL",
+        "analisis": "SN IIb",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61404.240115740744,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026amsk.webp"
     }
 ]
