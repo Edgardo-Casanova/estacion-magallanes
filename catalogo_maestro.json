@@ -108013,15 +108013,15 @@
     },
     {
         "oid": "313871014328533022",
-        "ra": 150.4515470841662,
-        "dec": 0.7717681926040997,
-        "tipo": "agn",
+        "ra": 150.4515452567909,
+        "dec": 0.7717689076685326,
+        "tipo": "blazar",
         "survey": "LSST",
-        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "mjd_deteccion": 61383.3328132429,
-        "img_url": "data/curva_luz_313871014328533022.png",
-        "tiene_espectro": false
+        "tiene_espectro": false,
+        "mjd_deteccion": 61405.33652290985,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_313871014328533022.webp"
     },
     {
         "oid": "313871013152030807",
@@ -168229,14 +168229,14 @@
     },
     {
         "oid": "171312769632567319",
-        "ra": 151.1200127729974,
-        "dec": 3.5319402043103545,
+        "ra": 151.12001758130918,
+        "dec": 3.5319365903745923,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61393.23597335108,
+        "mjd_deteccion": 61405.336751771065,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_171312769632567319.webp"
     },
     {
@@ -217918,5 +217918,17 @@
         "tiene_espectro": true,
         "mjd_deteccion": 61405.336496568714,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_313871014186975384.webp"
+    },
+    {
+        "oid": "313853517722812514",
+        "ra": 151.3766002749026,
+        "dec": 2.4326649764621364,
+        "tipo": "supernova",
+        "survey": "LSST",
+        "analisis": "Candidata (Esperando confirmación TNS)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61151.033043829004,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_313853517722812514.webp"
     }
 ]
