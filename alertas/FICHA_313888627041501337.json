@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "313888627041501337",
   "red_origen": "LSST",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 151.248139,
-    "dec_deg": 2.865066
+    "ra_deg": 151.24814,
+    "dec_deg": 2.865068
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-22 09:06:38 UTC",
+    "emision_ficha_utc": "2026-12-31 09:34:01 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61396.30466687362,
-    "mjd_catalogo": 61396.30466687362
+    "mjd_ultima_fotometria": 61405.33669101815,
+    "mjd_catalogo": 61405.33669101815
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.9281,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 391,
+    "n_detecciones_reales": 463,
     "banda_evaluada": "i",
-    "edad_historica_dias": 363.98,
-    "salto_magnitud": 1.22,
-    "tasa_historica_mag_dia": 0.0815,
-    "tasa_reciente_mag_dia": 0.0815,
+    "edad_historica_dias": 373.01,
+    "salto_magnitud": 1.23,
+    "tasa_historica_mag_dia": 0.0493,
+    "tasa_reciente_mag_dia": 0.0493,
     "decaimiento_rapido_detectado": true,
-    "mag_pico": 22.42
+    "mag_pico": 22.41
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "SDSS J100459.56+025154.1",
-    "separacion_galaxia_arcsec": 0.18,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
