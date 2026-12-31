@@ -168061,15 +168061,15 @@
     },
     {
         "oid": "313871013084397632",
-        "ra": 148.71616690818092,
-        "dec": 1.2815704193460942,
+        "ra": 148.71616768872514,
+        "dec": 1.2815688005620889,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
+        "tiene_espectro": false,
         "mjd_deteccion": 61179.99357469435,
-        "img_url": "data/curva_luz_313871013084397632.png",
-        "tiene_espectro": false
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_313871013084397632.webp"
     },
     {
         "oid": "313998569462825088",
@@ -170017,14 +170017,14 @@
     },
     {
         "oid": "314007379154305201",
-        "ra": 150.11367654558,
-        "dec": 3.214738851269729,
+        "ra": 150.11367856117116,
+        "dec": 3.2147414817108144,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61395.29992968579,
+        "mjd_deteccion": 61405.336412469784,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_314007379154305201.webp"
     },
     {
@@ -182593,8 +182593,8 @@
     },
     {
         "oid": "171312762061324360",
-        "ra": 148.58894068252417,
-        "dec": 2.6887685348967123,
+        "ra": 148.58894075913608,
+        "dec": 2.6887685197118696,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
@@ -218050,5 +218050,17 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61405.68739583333,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026atew.webp"
+    },
+    {
+        "oid": "170050498844950737",
+        "ra": 149.85029498623413,
+        "dec": 2.398456770042802,
+        "tipo": "agn",
+        "survey": "LSST",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61405.3363816095,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_170050498844950737.webp"
     }
 ]
