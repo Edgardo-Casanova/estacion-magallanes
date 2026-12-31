@@ -104689,14 +104689,14 @@
     },
     {
         "oid": "313875416811044963",
-        "ra": 149.38132573528725,
-        "dec": 1.4941945690069656,
+        "ra": 149.38132646323626,
+        "dec": 1.4941952033180093,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
         "tiene_espectro": false,
-        "mjd_deteccion": 61405.258125863154,
+        "mjd_deteccion": 61405.33698155172,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_313875416811044963.webp"
     },
     {
@@ -124177,13 +124177,13 @@
     },
     {
         "oid": "170046091661148334",
-        "ra": 148.8593983417608,
-        "dec": 1.7809077094134762,
+        "ra": 148.85940060645385,
+        "dec": 1.7809077585311053,
         "tipo": "blazar",
         "survey": "LSST",
         "analisis": "Blazar (Chorro relativista - Alta aceleración)",
         "vip": false,
-        "tiene_espectro": true,
+        "tiene_espectro": false,
         "mjd_deteccion": 61179.99864323012,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_170046091661148334.webp"
     },
@@ -218194,5 +218194,29 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61405.852743055555,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_SN_2026akiw.webp"
+    },
+    {
+        "oid": "170028510735237283",
+        "ra": 148.64613425639308,
+        "dec": 3.019360261631248,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61395.25947900681,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_170028510735237283.webp"
+    },
+    {
+        "oid": "313972183227433086",
+        "ra": 149.5749074215948,
+        "dec": 1.3939877630897228,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61405.33720337964,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_313972183227433086.webp"
     }
 ]
