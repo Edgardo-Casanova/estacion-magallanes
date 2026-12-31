@@ -10,11 +10,11 @@
     "dec_deg": 0.824441
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-21 06:38:18 UTC",
+    "emision_ficha_utc": "2026-12-31 07:42:04 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61395.26445429577,
-    "mjd_catalogo": 61395.26445429577
+    "mjd_ultima_fotometria": 61405.29593001463,
+    "mjd_catalogo": 61405.29593001463
   },
   "clasificacion_ia": {
     "clase_alerce": "VS",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 133,
+    "n_detecciones_reales": 139,
     "banda_evaluada": "z",
-    "edad_historica_dias": 365.94,
+    "edad_historica_dias": 375.97,
     "salto_magnitud": 3.586,
     "tasa_historica_mag_dia": 0.0119,
     "tasa_reciente_mag_dia": 0.9377,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J100427.21+004928.1",
-    "separacion_galaxia_arcsec": 0.11,
-    "redshift": 1.04995,
-    "fuente_redshift": "NASA NED",
-    "distancia_hubble_mpc": "Entre 4311.88 y 4670.13 Mpc",
-    "distancia_hubble_mly": "14063.45 a 15231.93 M Años luz"
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
+    "redshift": null,
+    "fuente_redshift": null,
+    "distancia_hubble_mpc": null,
+    "distancia_hubble_mly": null
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "error_red",
+    "estado_consulta": "sin_espectro",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28151.113405%2C0.824441%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x71a03cc45a90>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
     "ruta_grafico": null
   }
 }
