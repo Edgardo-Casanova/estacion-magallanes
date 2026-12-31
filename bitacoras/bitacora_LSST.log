@@ -32683,3 +32683,44 @@ DETAIL:  connection to server at "192.168.50.107", port 5432 failed: Connection 
 [2026-12-31 11:34:30] -> Procesando evento de interés: AT 2026anjc (blazar)
 [2026-12-31 11:34:48] -> Procesando evento de interés: 170028512775241784 (blazar)
 [2026-12-31 11:34:52] [+] Patrullaje completado exitosamente en LSST.
+[2026-12-31 12:30:25] ==================================================
+[2026-12-31 12:30:25] APUNTANDO TELESCOPIO A RED: LSST
+[2026-12-31 12:30:35] -> Procesando evento de interés: 313853517460144141 (agn)
+[2026-12-31 12:30:44] -> Procesando evento de interés: 170050497089110224 (agn)
+[2026-12-31 12:31:00] -> Procesando evento de interés: 313871013436719156 (blazar)
+[2026-12-31 12:31:17] -> Procesando evento de interés: 313888627157368892 (supernova)
+[2026-12-31 12:31:26]       [★] CURACIÓN ESPECTROSCÓPICA SDSS: 313888627157368892 | SUPERNOVA -> AGN (SDSS QSO, z=1.6713, sep=0.11", 2 líneas)
+[2026-12-31 12:31:33] -> Procesando evento de interés: 170028511484444691 (blazar)
+[2026-12-31 12:31:47]       [🛡️] ALERTA TNS: 171343547242905688 interceptado. Ya es AT 2026anml.
+[2026-12-31 12:31:47]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: supernova.
+[2026-12-31 12:31:47] -> Procesando evento de interés: AT 2026anml (supernova)
+[2026-12-31 12:31:58] -> Procesando evento de interés: 170032908793807101 (agn)
+[2026-12-31 12:32:11] -> Procesando evento de interés: 313871013094359241 (blazar)
+[2026-12-31 12:32:28] -> Procesando evento de interés: 171413899458379885 (blazar)
+[2026-12-31 12:32:38] -> Procesando evento de interés: 171312766542413916 (agn)
+[2026-12-31 12:32:51] -> Procesando evento de interés: 170032913300586586 (agn)
+[2026-12-31 12:33:03] -> Procesando evento de interés: 313967766083731604 (blazar)
+[2026-12-31 12:33:24] -> Procesando evento de interés: 313998569523642640 (blazar)
+[2026-12-31 12:33:58]       [🛡️] ALERTA TNS: 171194030183415819 interceptado. Ya es SN 2026ajoi.
+[2026-12-31 12:33:58]       -> [!] TNS Confirma: Magallanes acata la clasificación IAU.
+[2026-12-31 12:33:58] -> Procesando evento de interés: SN 2026ajoi (supernova)
+[2026-12-31 12:34:14] -> Procesando evento de interés: 170050497287291035 (agn)
+[2026-12-31 12:34:24] -> Procesando evento de interés: 171312759587733590 (blazar)
+[2026-12-31 12:34:33] -> Procesando evento de interés: 313853517493698564 (blazar)
+[2026-12-31 12:34:43] -> Procesando evento de interés: 313853517865943144 (agn)
+[2026-12-31 12:35:07] -> Procesando evento de interés: 313972182662775185 (agn)
+[2026-12-31 12:35:16] -> Procesando evento de interés: 313853533641768997 (agn)
+[2026-12-31 12:36:02] -> Procesando evento de interés: 313871013377998972 (blazar)
+[2026-12-31 12:36:14] -> Procesando evento de interés: 313875416837259419 (agn)
+[2026-12-31 12:36:25] -> Procesando evento de interés: 313980948719861808 (blazar)
+[2026-12-31 12:36:34] -> Procesando evento de interés: 313853517542982580 (blazar)
+[2026-12-31 12:36:48] -> Procesando evento de interés: 170393533736812613 (agn)
+[2026-12-31 12:36:59] -> Procesando evento de interés: 313985345678475341 (blazar)
+[2026-12-31 12:37:10] -> Procesando evento de interés: 313967766787326310 (blazar)
+[2026-12-31 12:37:20] -> Procesando evento de interés: 170028500558282784 (blazar)
+[2026-12-31 12:37:39] -> Procesando evento de interés: 313888627017384097 (blazar)
+[2026-12-31 12:37:48] -> Procesando evento de interés: 171202834968608849 (agn)
+[2026-12-31 12:37:56] -> Procesando evento de interés: 170050488035181659 (agn)
+[2026-12-31 12:38:11] -> Procesando evento de interés: 171312766949261317 (blazar)
+[2026-12-31 12:38:19] -> Procesando evento de interés: 313871013152030807 (blazar)
+[2026-12-31 12:38:25] [+] Patrullaje completado exitosamente en LSST.
