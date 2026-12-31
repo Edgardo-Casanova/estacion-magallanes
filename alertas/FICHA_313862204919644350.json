@@ -6,11 +6,11 @@
   "clasificacion_detalle": "Candidata (Esperando confirmación TNS)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 62.201515,
+    "ra_deg": 62.201516,
     "dec_deg": -49.176779
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-06 04:03:29 UTC",
+    "emision_ficha_utc": "2026-12-31 03:12:01 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
     "mjd_ultima_fotometria": 61098.060527369205,
@@ -31,7 +31,7 @@
   },
   "cinetica": {
     "n_detecciones_reales": 40,
-    "banda_evaluada": "i",
+    "banda_evaluada": "g",
     "edad_historica_dias": 71.84,
     "salto_magnitud": 1.592,
     "tasa_historica_mag_dia": 30.4768,
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "WISEA J040848.29-491035.4",
-    "separacion_galaxia_arcsec": 1.15,
+    "galaxia_anfitriona": "Desconocida",
+    "separacion_galaxia_arcsec": null,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,

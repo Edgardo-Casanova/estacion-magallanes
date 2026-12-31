@@ -6,15 +6,15 @@
   "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 61.813188,
-    "dec_deg": -47.583701
+    "ra_deg": 61.813189,
+    "dec_deg": -47.5837
   },
   "fechas": {
-    "emision_ficha_utc": "2026-12-19 06:38:54 UTC",
+    "emision_ficha_utc": "2026-12-31 02:54:48 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61393.23392978472,
-    "mjd_catalogo": 61393.23392978472
+    "mjd_ultima_fotometria": 61405.091782232616,
+    "mjd_catalogo": 61405.091782232616
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 354,
+    "n_detecciones_reales": 358,
     "banda_evaluada": "r",
-    "edad_historica_dias": 359.07,
+    "edad_historica_dias": 370.93,
     "salto_magnitud": 1.882,
     "tasa_historica_mag_dia": 0.007,
-    "tasa_reciente_mag_dia": 0.0421,
+    "tasa_reciente_mag_dia": 0.02,
     "decaimiento_rapido_detectado": false,
     "mag_pico": 22.31
   },
@@ -45,8 +45,8 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
+    "galaxia_anfitriona": "WISEA J040715.17-473501.8",
+    "separacion_galaxia_arcsec": 0.52,
     "redshift": null,
     "fuente_redshift": null,
     "distancia_hubble_mpc": null,
