@@ -174961,8 +174961,8 @@
     },
     {
         "oid": "313972182551625776",
-        "ra": 148.91457184874412,
-        "dec": 1.221177406656839,
+        "ra": 148.91457281007342,
+        "dec": 1.2211770894784975,
         "tipo": "agn",
         "survey": "LSST",
         "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
@@ -217834,5 +217834,41 @@
         "tiene_espectro": false,
         "mjd_deteccion": 61405.33637287289,
         "img_url": "https://media.estacionmagallanes.org/curva_luz_170032906998120611.webp"
+    },
+    {
+        "oid": "170028510473093221",
+        "ra": 149.25106293074592,
+        "dec": 3.388955979492512,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61405.336850788735,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_170028510473093221.webp"
+    },
+    {
+        "oid": "171312769382482056",
+        "ra": 150.66597347799754,
+        "dec": 2.9991218878541606,
+        "tipo": "blazar",
+        "survey": "LSST",
+        "analisis": "Blazar (Chorro relativista - Alta aceleración)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61405.33693037048,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_171312769382482056.webp"
+    },
+    {
+        "oid": "170028511478677626",
+        "ra": 150.46150773718287,
+        "dec": 1.9019959981304988,
+        "tipo": "agn",
+        "survey": "LSST",
+        "analisis": "AGN / Cuásar (Acreción térmica - Lenta)",
+        "vip": false,
+        "tiene_espectro": false,
+        "mjd_deteccion": 61405.3364368098,
+        "img_url": "https://media.estacionmagallanes.org/curva_luz_170028511478677626.webp"
     }
 ]
