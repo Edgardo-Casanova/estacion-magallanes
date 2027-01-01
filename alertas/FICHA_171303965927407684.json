@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 151.43019,
-    "dec_deg": 1.402656
+    "dec_deg": 1.402655
   },
   "fechas": {
-    "emision_ficha_utc": "2027-01-01 05:38:08 UTC",
+    "emision_ficha_utc": "2027-01-01 07:36:29 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61406.21763461175,
-    "mjd_catalogo": 61406.21763461175
+    "mjd_ultima_fotometria": 61406.304441034226,
+    "mjd_catalogo": 61406.304441034226
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 308,
+    "n_detecciones_reales": 314,
     "banda_evaluada": "z",
-    "edad_historica_dias": 25.95,
+    "edad_historica_dias": 26.03,
     "salto_magnitud": 1.242,
     "tasa_historica_mag_dia": 0.138,
     "tasa_reciente_mag_dia": 0.138,
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "error_red",
+    "estado_consulta": "sin_espectro",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28151.430190%2C1.402656%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x75d98e2a4550>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
     "ruta_grafico": null
   }
 }

@@ -2,24 +2,24 @@
   "version_ficha": "2.0",
   "oid": "170032901942935702",
   "red_origen": "LSST",
-  "categoria_final": "blazar",
-  "clasificacion_detalle": "Blazar (Chorro relativista - Alta aceleración)",
+  "categoria_final": "agn",
+  "clasificacion_detalle": "AGN / Cuásar (Acreción térmica - Lenta)",
   "vip_exoplanetas": false,
   "coordenadas": {
-    "ra_deg": 148.66108,
+    "ra_deg": 148.661079,
     "dec_deg": 2.08911
   },
   "fechas": {
-    "emision_ficha_utc": "2027-01-01 06:18:08 UTC",
+    "emision_ficha_utc": "2027-01-01 08:22:14 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61406.257429317535,
-    "mjd_catalogo": 61406.257429317535
+    "mjd_ultima_fotometria": 61406.327948671424,
+    "mjd_catalogo": 61406.327948671424
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
     "probabilidad": 0.7252,
-    "regla_aplicada": "Rama AGN/Blazar (tasa intrabanda reciente > 0.05 mag/día)"
+    "regla_aplicada": "Rama AGN/Blazar (variabilidad intrabanda > 0.5 mag)"
   },
   "reclasificacion_sdss": {
     "aplicada": false,
@@ -30,14 +30,14 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 877,
+    "n_detecciones_reales": 905,
     "banda_evaluada": "z",
-    "edad_historica_dias": 315.09,
-    "salto_magnitud": 0.957,
-    "tasa_historica_mag_dia": 0.0282,
-    "tasa_reciente_mag_dia": 0.0627,
+    "edad_historica_dias": 315.16,
+    "salto_magnitud": 0.966,
+    "tasa_historica_mag_dia": 0.0189,
+    "tasa_reciente_mag_dia": 0.022,
     "decaimiento_rapido_detectado": true,
-    "mag_pico": 22.07
+    "mag_pico": 22.06
   },
   "escudo_tns": {
     "interceptado": false,
@@ -45,12 +45,12 @@
     "url_tns": null
   },
   "entorno_cosmologico": {
-    "galaxia_anfitriona": "Desconocida",
-    "separacion_galaxia_arcsec": null,
-    "redshift": null,
-    "fuente_redshift": null,
-    "distancia_hubble_mpc": null,
-    "distancia_hubble_mly": null
+    "galaxia_anfitriona": "WISEA J095438.63+020521.3",
+    "separacion_galaxia_arcsec": 0.04,
+    "redshift": 2.11801,
+    "fuente_redshift": "NASA NED",
+    "distancia_hubble_mpc": "Entre 8698.13 y 9420.82 Mpc",
+    "distancia_hubble_mly": "28369.47 a 30726.58 M Años luz"
   },
   "entorno_estelar": {
     "distancia_estelar": "Desconocida",
@@ -62,7 +62,7 @@
   },
   "espectroscopia": {
     "disponible": false,
-    "estado_consulta": "error_red",
+    "estado_consulta": "sin_espectro",
     "fuente": "Ninguna",
     "separacion_arcsec": null,
     "clase_sdss": null,
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28148.661080%2C2.089110%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x75d98d89ead0>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
+    "nota": "Sin datos espectroscópicos públicos en SDSS",
     "ruta_grafico": null
   }
 }
