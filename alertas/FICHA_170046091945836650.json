@@ -7,14 +7,14 @@
   "vip_exoplanetas": false,
   "coordenadas": {
     "ra_deg": 150.065649,
-    "dec_deg": 2.929318
+    "dec_deg": 2.929319
   },
   "fechas": {
-    "emision_ficha_utc": "2027-01-02 06:41:58 UTC",
+    "emision_ficha_utc": "2027-01-02 11:33:05 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61407.231428075305,
-    "mjd_catalogo": 61407.231428075305
+    "mjd_ultima_fotometria": 61407.33542716394,
+    "mjd_catalogo": 61407.33542716394
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,9 +30,9 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 415,
+    "n_detecciones_reales": 418,
     "banda_evaluada": "i",
-    "edad_historica_dias": 313.1,
+    "edad_historica_dias": 313.21,
     "salto_magnitud": 2.063,
     "tasa_historica_mag_dia": 0.0068,
     "tasa_reciente_mag_dia": 0.04,
@@ -64,7 +64,7 @@
     "disponible": true,
     "estado_consulta": "ok",
     "fuente": "SDSS",
-    "separacion_arcsec": 0.1,
+    "separacion_arcsec": 0.09,
     "clase_sdss": "GALAXY",
     "subclase_sdss": "AGN BROADLINE",
     "redshift_sdss": 0.10296,

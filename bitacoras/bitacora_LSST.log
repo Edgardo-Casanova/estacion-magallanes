@@ -34933,3 +34933,55 @@ DETAIL:  connection to server at "192.168.50.107", port 5432 failed: Connection 
 [2027-01-02 11:04:10] -> Procesando evento de interés: 313853517692403791 (supernova)
 [2027-01-02 11:04:24] -> Procesando evento de interés: 171413905635016720 (blazar)
 [2027-01-02 11:04:33] [+] Patrullaje completado exitosamente en LSST.
+[2027-01-02 11:30:23] ==================================================
+[2027-01-02 11:30:23] APUNTANDO TELESCOPIO A RED: LSST
+[2027-01-02 11:31:35] -> Procesando evento de interés: 171418333106143401 (blazar)
+[2027-01-02 11:32:20] -> Procesando evento de interés: 170028510795006039 (blazar)
+[2027-01-02 11:32:47] -> Procesando evento de interés: 170046091792744717 (agn)
+[2027-01-02 11:33:02] -> Procesando evento de interés: 170046091945836650 (agn)
+[2027-01-02 11:33:25] -> Procesando evento de interés: 313875416704090123 (blazar)
+[2027-01-02 11:33:32]       [★] CURACIÓN ESPECTROSCÓPICA SDSS: 313875416704090123 | BLAZAR -> FLARE (SDSS STAR (G2), z=+0.00032, sep=0.19", 7 líneas)
+[2027-01-02 11:33:53] -> Procesando evento de interés: 171202835073990664 (blazar)
+[2027-01-02 11:34:16] -> Procesando evento de interés: 314011776490405889 (blazar)
+[2027-01-02 11:34:32] -> Procesando evento de interés: 314003015591788545 (blazar)
+[2027-01-02 11:34:49] -> Procesando evento de interés: 313871013408933207 (blazar)
+[2027-01-02 11:34:54]       [★] CURACIÓN ESPECTROSCÓPICA SDSS: 313871013408933207 | BLAZAR -> FLARE (SDSS STAR (B6), z=+0.00005, sep=0.73", 5 líneas)
+[2027-01-02 11:35:14] -> Procesando evento de interés: 313862203195261039 (agn)
+[2027-01-02 11:35:27] -> Procesando evento de interés: 313853533062955087 (blazar)
+[2027-01-02 11:35:40] -> Procesando evento de interés: 170028512775241784 (blazar)
+[2027-01-02 11:36:07] -> Procesando evento de interés: 313853532973301807 (blazar)
+[2027-01-02 11:36:55] -> Procesando evento de interés: 171312763737473110 (blazar)
+[2027-01-02 11:37:13] -> Procesando evento de interés: 170028512165494880 (agn)
+[2027-01-02 11:37:27] -> Procesando evento de interés: 313871013229101140 (blazar)
+[2027-01-02 11:37:48] -> Procesando evento de interés: 313875416803704974 (blazar)
+[2027-01-02 11:38:00] -> Procesando evento de interés: 313888627031539840 (blazar)
+[2027-01-02 11:38:36] -> Procesando evento de interés: 171312766314872922 (blazar)
+[2027-01-02 11:38:48] -> Procesando evento de interés: 313871013101699209 (agn)
+[2027-01-02 11:39:02] -> Procesando evento de interés: 170032903350124696 (blazar)
+[2027-01-02 11:39:17] -> Procesando evento de interés: 313853517550846030 (supernova)
+[2027-01-02 11:39:35] -> Procesando evento de interés: 170028510899339366 (blazar)
+[2027-01-02 11:39:47] -> Procesando evento de interés: 314011775842386101 (blazar)
+[2027-01-02 11:40:17] -> Procesando evento de interés: 170032908729843928 (agn)
+[2027-01-02 11:40:28] -> Procesando evento de interés: 171312771333357710 (blazar)
+[2027-01-02 11:40:37]       [🛡️] ALERTA TNS: 171303965861347398 interceptado. Ya es AT 2026ambd.
+[2027-01-02 11:40:37]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: supernova.
+[2027-01-02 11:40:37] -> Procesando evento de interés: AT 2026ambd (supernova)
+[2027-01-02 11:40:57] -> Procesando evento de interés: 313998569523642640 (blazar)
+[2027-01-02 11:41:11]       [🛡️] ALERTA TNS: 170028511193464994 interceptado. Ya es AT 2026apms.
+[2027-01-02 11:41:11]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: blazar.
+[2027-01-02 11:41:11] -> Procesando evento de interés: AT 2026apms (blazar)
+[2027-01-02 11:41:26] -> Procesando evento de interés: 313998570483613804 (blazar)
+[2027-01-02 11:41:48] -> Procesando evento de interés: 313853533451452513 (blazar)
+[2027-01-02 11:42:07] -> Procesando evento de interés: 170050496079331486 (blazar)
+[2027-01-02 11:42:29] -> Procesando evento de interés: 170270398199889963 (blazar)
+[2027-01-02 11:42:44] -> Procesando evento de interés: 170046090230890501 (blazar)
+[2027-01-02 11:42:56] -> Procesando evento de interés: 170032908252217526 (blazar)
+[2027-01-02 11:43:07]       [🛡️] ALERTA TNS: 171303965927931987 interceptado. Ya es AT 2026ameh.
+[2027-01-02 11:43:07]       -> [i] TNS sin espectroscopía (AT). Se preserva clasificación: supernova.
+[2027-01-02 11:43:07] -> Procesando evento de interés: AT 2026ameh (supernova)
+[2027-01-02 11:43:16] -> Procesando evento de interés: 313980947890438270 (blazar)
+[2027-01-02 11:43:28] -> Procesando evento de interés: 170028510558552199 (agn)
+[2027-01-02 11:43:42] -> Procesando evento de interés: 313871013234344056 (blazar)
+[2027-01-02 11:44:10] -> Procesando evento de interés: 313853533166764185 (blazar)
+[2027-01-02 11:44:25] -> Procesando evento de interés: 170028510937612427 (blazar)
+[2027-01-02 11:44:42] [+] Patrullaje completado exitosamente en LSST.
