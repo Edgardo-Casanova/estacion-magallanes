@@ -10,11 +10,11 @@
     "dec_deg": 2.870268
   },
   "fechas": {
-    "emision_ficha_utc": "2027-01-01 07:53:25 UTC",
+    "emision_ficha_utc": "2027-01-02 06:11:38 UTC",
     "descubrimiento_utc": null,
     "actualizacion_tns_utc": null,
-    "mjd_ultima_fotometria": 61406.303319771076,
-    "mjd_catalogo": 61406.303319771076
+    "mjd_ultima_fotometria": 61407.23579979244,
+    "mjd_catalogo": 61407.23579979244
   },
   "clasificacion_ia": {
     "clase_alerce": "AGN",
@@ -30,12 +30,12 @@
     "motivo": null
   },
   "cinetica": {
-    "n_detecciones_reales": 253,
+    "n_detecciones_reales": 282,
     "banda_evaluada": "g",
-    "edad_historica_dias": 312.17,
+    "edad_historica_dias": 313.11,
     "salto_magnitud": 3.123,
     "tasa_historica_mag_dia": 0.0112,
-    "tasa_reciente_mag_dia": 0.0427,
+    "tasa_reciente_mag_dia": 0.0412,
     "decaimiento_rapido_detectado": true,
     "mag_pico": 19.51
   },
@@ -75,7 +75,7 @@
     "emision_halfa_activa": false,
     "lineas_detectadas": [],
     "lineas_esperadas_sin_senal": [],
-    "nota": "Error temporal de red al descargar FITS lite desde SAS SDSS",
+    "nota": "Error temporal en SkyServer SDSS: Excepción SkyServer: HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+0+AS+idx%2Cn.distance%2A60.0+AS+sep_arcsec%2Cs.plate%2Cs.mjd%2Cs.fiberID+AS+fiberid%2Cs.run2d%2Cs.survey%2Cs.instrument%2Cs.sciencePrimary+AS+science_primary%2Cs.z%2Cs.zErr+AS+z_err%2Cs.zWarning+AS+zwarning%2Cs.class+AS+sdss_class%2Cs.subClass+AS+sdss_subclass+FROM+dbo.fGetNearbySpecObjEq%28148.947912%2C2.870268%2C0.083333%29+n+JOIN+SpecObjAll+s+ON+s.specObjID%3Dn.specObjID&format=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org', port=443) at 0x77bd6ee8d590>, 'Connection to skyserver.sdss.org timed out. (connect timeout=15)'))",
     "ruta_grafico": null
   }
 }
